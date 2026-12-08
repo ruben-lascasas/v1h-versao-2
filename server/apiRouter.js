@@ -135,6 +135,10 @@ const icalExport = require('./api/ical-export');
 router.get('/ical-export', icalExport.obterLink);
 router.post('/ical-export/novo', icalExport.trocarLink);
 router.get('/ical/:listingId/:ficheiro', icalExport.calendario);
+
+// Preço sob orçamento: o anfitrião envia a proposta numa conversa.
+const orcamento = require('./api/orcamento');
+router.post('/orcamento/proposta', orcamento.proposta);
 router.post('/newsletter', newsletter);
 router.post('/report-listing', reportListing);
 router.get('/report-listing-status', reportListingStatus);

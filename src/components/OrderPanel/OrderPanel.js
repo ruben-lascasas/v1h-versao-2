@@ -46,6 +46,9 @@ import BookingModeToggle from './BookingModeToggle/BookingModeToggle';
 import ModoAluguerToggle from './ModoAluguerToggle/ModoAluguerToggle';
 import { emPreVerificacao } from '../../util/preVerificacao';
 import MultipleBookingsManager from './MultipleBookingsManager/MultipleBookingsManager';
+import PedidoOrcamentoForm from './PedidoOrcamentoForm/PedidoOrcamentoForm';
+import { sobOrcamento, acrescimoFimDeSemana } from '../../util/orcamento';
+import { useLocale } from '../../context/localeContext';
 
 import css from './OrderPanel.module.css';
 
@@ -419,7 +422,11 @@ const OrderPanel = props => {
     detailItems = [],
     description = null,
     afterDescription = null,
+    onPedirOrcamento,
   } = props;
+
+  const { locale } = useLocale();
+  const isEN = locale === 'en';
 
   const publicData = listing?.attributes?.publicData || {};
   const { listingType, unitType, transactionProcessAlias = '', priceVariants, startTimeInterval } =
@@ -513,6 +520,17 @@ const OrderPanel = props => {
     mounted && shouldHavePurchase && !naoRecebe && typeof currentStock === 'number';
 
   const showInquiryForm = mounted && !naoRecebe && isInquiry;
+
+  /**
+   * PREÇO SOB ORÇAMENTO
+   *
+   * No lugar do calendário de reserva, um pedido de orçamento. O preço do
+   * anúncio fica à vista como valor base ("desde"). O servidor recusa
+   * reservas diretas nestes anúncios, por isso isto não é só aparência.
+   */
+  const pedeOrcamento = isBooking && sobOrcamento(listing);
+  const showPedidoOrcamento = mounted && !naoRecebe && pedeOrcamento && !!onPedirOrcamento;
+  const percentagemFds = isBooking && !pedeOrcamento ? acrescimoFimDeSemana(listing) : 0;
   // if listing is a request, we show the negotiation form (reverse negotiation). User (provider) needs to make an offer first.
   const showNegotiationForm = mounted && !naoRecebe && isNegotiation && unitType === REQUEST;
   // if listing is an offer, we show the "request a quote" form as user needs to ask for a quote first from the provider.
@@ -675,6 +693,19 @@ const OrderPanel = props => {
           marketplaceCurrency={marketplaceCurrency}
           unidade={modoEscolhido}
         />
+        {pedeOrcamento ? (
+          <p className={css.notaPreco}>
+            {isEN
+              ? 'Base price. The final price is set in a quote from the host.'
+              : 'Valor base. O preço final é definido num orçamento do anfitrião.'}
+          </p>
+        ) : percentagemFds ? (
+          <p className={css.notaPreco}>
+            {isEN
+              ? `Weekends (Saturday and Sunday): +${percentagemFds}%.`
+              : `Ao fim de semana (sábado e domingo): +${percentagemFds}%.`}
+          </p>
+        ) : null}
 
         {amenityChips.length > 0 && (
           <div className={css.amenitySection}>
@@ -742,6 +773,17 @@ const OrderPanel = props => {
           <InvalidCurrency />
         ) : showInvalidPriceVariantsMessage ? (
           <InvalidPriceVariants />
+        ) : pedeOrcamento ? (
+          // Sem quem trate do pedido (ex.: na página da conversa) não se mostra
+          // nada — nunca o calendário de reserva direta, que o servidor recusa.
+          showPedidoOrcamento ? (
+            <PedidoOrcamentoForm
+              porHora={unitType === 'hour'}
+              isOwnListing={isOwnListing}
+              isEN={isEN}
+              onSubmit={onPedirOrcamento}
+            />
+          ) : null
         ) : showBookingFixedDurationForm || showBookingTimeForm || showBookingDatesForm ? (
           <div className={isHighlighted ? css.highlighted : null}>
             <ModoAluguerToggle
@@ -908,7 +950,13 @@ const OrderPanel = props => {
             )}
             disabled={isOutOfStock}
           >
-            {isBooking ? (
+            {pedeOrcamento ? (
+              isEN ? (
+                'Request a quote'
+              ) : (
+                'Pedir orçamento'
+              )
+            ) : isBooking ? (
               <FormattedMessage id="OrderPanel.ctaButtonMessageBooking" />
             ) : isOutOfStock ? (
               <FormattedMessage id="OrderPanel.ctaButtonMessageNoStock" />

@@ -1,0 +1,91 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  color: #2E2E2E;
+}
+
+.intro {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b645c;
+}
+
+.linha {
+  display: flex;
+  gap: 10px;
+}
+
+.campo,
+.campoLargo,
+.campoInteiro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.campo {
+  flex: 1 1 0;
+}
+
+.campoLargo {
+  flex: 2 1 0;
+}
+
+.campo input,
+.campoLargo input,
+.campoInteiro textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  /* 16px: abaixo disto o Safari do iPhone faz zoom ao tocar no campo. */
+  font-size: 16px;
+  font-weight: 400;
+  color: #2E2E2E;
+  border: 1px solid #D9CEC0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background-color: #ffffff;
+  min-height: 40px;
+}
+
+.campoInteiro textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.erro {
+  margin: 0;
+  font-size: 13px;
+  color: #8B2F1D;
+}
+
+.botao {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2E2E2E;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.nota {
+  margin: 0;
+  font-size: 12px;
+  color: #6b645c;
+  text-align: center;
+}

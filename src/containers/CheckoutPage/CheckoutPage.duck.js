@@ -19,16 +19,25 @@ export const initiateOrderPayloadCreator = (
   // If we already have a transaction ID, we should transition, not initiate.
   const isTransition = !!transactionId;
 
-  const { deliveryMethod, quantity, bookingDates, modoDePreco, ...otherOrderParams } = orderParams;
+  const {
+    deliveryMethod,
+    quantity,
+    bookingDates,
+    modoDePreco,
+    orcamento,
+    ...otherOrderParams
+  } = orderParams;
   const quantityMaybe = quantity ? { stockReservationQuantity: quantity } : {};
   const bookingParamsMaybe = bookingDates || {};
 
   // Parameters only for client app's server
   // O modo de aluguer sai daqui de propósito: é o nosso servidor que o usa para
   // escolher o preço, e a API da Sharetribe não sabe o que fazer com ele.
+  // O mesmo para `orcamento`: diz ao servidor que se paga uma proposta.
   const orderData = {
     ...(deliveryMethod ? { deliveryMethod } : {}),
     ...(modoDePreco ? { modoDePreco } : {}),
+    ...(orcamento ? { orcamento: true } : {}),
   };
 
   // Parameters for Marketplace API
@@ -270,6 +279,7 @@ export const speculateTransactionPayloadCreator = (
     quantity,
     bookingDates,
     modoDePreco,
+    orcamento,
     ...otherOrderParams
   } = orderParams;
   const quantityMaybe = quantity ? { stockReservationQuantity: quantity } : {};
@@ -280,6 +290,7 @@ export const speculateTransactionPayloadCreator = (
     ...(deliveryMethod ? { deliveryMethod } : {}),
     ...(priceVariantName ? { priceVariantName } : {}),
     ...(modoDePreco ? { modoDePreco } : {}),
+    ...(orcamento ? { orcamento: true } : {}),
   };
 
   // Parameters for Marketplace API

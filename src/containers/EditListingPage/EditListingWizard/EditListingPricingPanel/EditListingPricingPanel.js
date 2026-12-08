@@ -15,6 +15,7 @@ import { H3, ListingLink } from '../../../../components';
 
 // Import modules from this directory
 import EditListingPricingForm from './EditListingPricingForm';
+import OpcoesDePreco, { opcoesIniciais, publicDataDasOpcoes } from './OpcoesDePreco';
 import {
   getInitialValuesForPriceVariants,
   handleSubmitValuesForPriceVariants,
@@ -131,8 +132,27 @@ const EditListingPricingPanel = props => {
   const process = listingTypeConfig?.transactionType?.process;
   const isBooking = isBookingProcess(process);
 
-  // Note: publicData contains priceVariationsEnabled if listing is created with priceVariations enabled.
-  const isPriceVariationsInUse = isPriceVariationsEnabled(publicData, listingTypeConfig);
+  /**
+   * As variações de preço podem ser ligadas aqui, anúncio a anúncio (ver
+   * OpcoesDePreco). O estado começa no que o anúncio tem gravado; ao mudar,
+   * o formulário volta a abrir com os campos do outro modo.
+   */
+  const [usaVariantes, setUsaVariantes] = useState(() =>
+    Boolean(isPriceVariationsEnabled(publicData, listingTypeConfig))
+  );
+  const isPriceVariationsInUse = usaVariantes;
+  const [opcoes, setOpcoes] = useState(() => opcoesIniciais(publicData));
+  const mostraOpcoes = isBooking && ['day', 'hour'].includes(publicData?.unitType);
+
+  const mudarVariantes = liga => {
+    setUsaVariantes(liga);
+    setState({
+      initialValues: getInitialValues({
+        listing: getOptimisticListing(listing, { publicData: { priceVariationsEnabled: liga } }),
+        listingTypes,
+      }),
+    });
+  };
 
   const isCompatibleCurrency = isValidCurrencyForTransactionProcess(
     transactionProcessAlias,
@@ -173,8 +193,25 @@ const EditListingPricingPanel = props => {
         <EditListingPricingForm
           className={css.form}
           initialValues={initialValues}
+          key={usaVariantes ? 'variantes' : 'preco-unico'}
+          opcoesDePreco={
+            mostraOpcoes ? (
+              <OpcoesDePreco
+                valores={opcoes}
+                onChange={mudanca => setOpcoes(o => ({ ...o, ...mudanca }))}
+                usaVariantes={usaVariantes}
+                onChangeVariantes={mudarVariantes}
+                porHora={publicData?.unitType === 'hour'}
+              />
+            ) : null
+          }
           onSubmit={values => {
             const { price } = values;
+            const publicDataOpcoes = mostraOpcoes ? publicDataDasOpcoes(opcoes) : {};
+            if (publicDataOpcoes === null) {
+              // Percentagem inválida: o aviso já está à vista junto ao campo.
+              return;
+            }
 
             // New values for listing attributes
             let updateValues = {};
@@ -254,6 +291,13 @@ const EditListingPricingPanel = props => {
               const precoDoAnuncio = price || precoSegundoModo || null;
 
               updateValues = { price: precoDoAnuncio, ...publicDataMaybe };
+            }
+
+            if (mostraOpcoes) {
+              updateValues = {
+                ...updateValues,
+                publicData: { ...(updateValues.publicData || {}), ...publicDataOpcoes },
+              };
             }
 
             // Save the initialValues to state

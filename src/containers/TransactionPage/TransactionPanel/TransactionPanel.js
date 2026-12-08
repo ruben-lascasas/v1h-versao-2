@@ -540,6 +540,7 @@ export class TransactionPanelComponent extends Component {
       showBookingLocation = false,
       requestQuote,
       offer,
+      orcamento,
       activityFeed,
       translateButton,
       actionButtons,
@@ -688,6 +689,7 @@ export class TransactionPanelComponent extends Component {
 
             {requestQuote}
             {offer}
+            {orcamento}
             {/* Original transactionFields position — desktop only.
                 On mobile, this is rendered ABOVE the image (mobileTopTransactionFields). */}
             <div className={css.desktopOnlyTransactionFields}>{transactionFieldsComponent}</div>

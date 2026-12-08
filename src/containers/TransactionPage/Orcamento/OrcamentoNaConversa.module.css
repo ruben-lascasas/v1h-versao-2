@@ -1,0 +1,177 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 24px 0;
+  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  color: #2E2E2E;
+}
+
+.etiqueta {
+  margin: 0 0 6px 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7C6350;
+}
+
+.pedido,
+.proposta,
+.propostaExpirada,
+.form {
+  border: 1px solid #E4D9CB;
+  border-radius: 10px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+
+.proposta {
+  border-color: #BAA38A;
+  background-color: #FCFAF7;
+}
+
+.propostaExpirada {
+  opacity: 0.75;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.lista dt {
+  color: #6b645c;
+}
+
+.lista dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.valor {
+  margin: 0 0 4px 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.periodo {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+}
+
+.condicoes {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.validade,
+.nota,
+.espera {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b645c;
+}
+
+.espera {
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linha {
+  display: flex;
+  gap: 10px;
+}
+
+.campo {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #D9CEC0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #2E2E2E;
+  font-family: inherit;
+  /* 16px: abaixo disto o Safari do iPhone faz zoom ao tocar no campo. */
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.campo textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.botao,
+.botaoSecundario {
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao {
+  width: 100%;
+  margin-top: 6px;
+  border: none;
+  background-color: #2E2E2E;
+  color: #ffffff;
+}
+
+.acoes .botao {
+  width: auto;
+  flex: 1 1 auto;
+  margin-top: 0;
+}
+
+.botaoSecundario {
+  align-self: flex-start;
+  border: 1px solid #D9CEC0;
+  background-color: #ffffff;
+  color: #2E2E2E;
+}
+
+.botao:disabled,
+.botaoSecundario:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.erro {
+  margin: 0;
+  font-size: 13px;
+  color: #8B2F1D;
+}

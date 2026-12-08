@@ -91,6 +91,7 @@ import {
   listingImages,
   handleContactUser,
   handleSubmitInquiry,
+  handlePedidoOrcamento,
   handleNavigateToMakeOfferPage,
   handleNavigateToRequestQuotePage,
   handleSubmit,
@@ -530,6 +531,14 @@ export const ListingPageComponent = props => {
     setInitialValues,
     setInquiryModalOpen,
   });
+  // Pedido de orçamento: o mesmo caminho da conversa, com o pedido guardado nela.
+  const onPedirOrcamento = handlePedidoOrcamento({
+    ...commonParams,
+    getListing,
+    onSendInquiry,
+    currentUser,
+    location,
+  });
   // Note: this is for inquire transition to inquiry state in booking, purchase and negotiation processes.
   // Inquiry process is handled through handleSubmit.
   const onSubmitInquiry = handleSubmitInquiry({
@@ -903,6 +912,7 @@ export const ListingPageComponent = props => {
           </div>
           <div className={css.orderColumnForProductLayout}>
             <OrderPanel
+              onPedirOrcamento={onPedirOrcamento}
               className={classNames(css.productOrderPanel, {
                 [css.imagesEnabled]: showListingImage,
               })}
@@ -1180,7 +1190,8 @@ const mapDispatchToProps = dispatch => ({
   callSetInitialValues: (setInitialValues, values, saveToSessionStorage) =>
     dispatch(setInitialValues(values, saveToSessionStorage)),
   onFetchTransactionLineItems: params => dispatch(fetchTransactionLineItems(params)), // for OrderPanel
-  onSendInquiry: (listing, message) => dispatch(sendInquiry(listing, message)),
+  onSendInquiry: (listing, message, protectedData) =>
+    dispatch(sendInquiry(listing, message, protectedData)),
   onInitializeCardPaymentData: () => dispatch(initializeCardPaymentData()),
   onFetchTimeSlots: (listingId, start, end, timeZone, options) =>
     dispatch(fetchTimeSlots(listingId, start, end, timeZone, options)), // for OrderPanel

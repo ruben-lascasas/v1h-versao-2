@@ -233,6 +233,7 @@ export const EditListingPricingForm = props => (
         unitType,
         listingTypeConfig,
         isPriceVariationsInUse,
+        opcoesDePreco = null,
         listingMinimumPriceSubUnits = 0,
         listingMaximumPriceSubUnits,
         invalid,
@@ -351,6 +352,10 @@ export const EditListingPricingForm = props => (
               pristine={pristine}
             />
           ) : null}
+
+          {/* Opções do anúncio (orçamento, variações, fim de semana): ficam
+              fora do estado do formulário, mas antes do botão que as grava. */}
+          {opcoesDePreco}
 
           <Button
             className={css.submitButton}

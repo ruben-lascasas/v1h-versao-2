@@ -1,0 +1,81 @@
+.root {
+  margin: 32px 0 8px 0;
+  padding: 20px 16px;
+  border: 1px solid #E4D9CB;
+  border-radius: 10px;
+  background-color: #FCFAF7;
+  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  color: #2E2E2E;
+}
+
+.titulo {
+  margin: 0 0 4px 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.intro {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  color: #6b645c;
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.opcao input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+
+.opcao strong,
+.campo strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.explicacao {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b645c;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.percentagem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.percentagem input {
+  width: 110px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #D9CEC0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-family: inherit;
+  /* 16px: abaixo disto o Safari do iPhone faz zoom ao tocar no campo. */
+  font-size: 16px;
+}
+
+.erro {
+  font-size: 13px;
+  color: #8B2F1D;
+}

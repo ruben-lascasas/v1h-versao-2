@@ -20,6 +20,9 @@ const {
 } = require('../api-util/sdk');
 const log = require('../log');
 const { resolveCommission, hostMetadataFrom } = require('../api-util/hostCommission');
+const { sobOrcamento, propostaParaPagamento, erro400 } = require('../api-util/orcamento');
+
+const PEDIDO_APOS_CONVERSA = 'transition/request-payment-after-inquiry';
 
 // After a multi-booking transaction is created, block the dates of the
 // additional slots on the listing's availability calendar so other users
@@ -178,14 +181,41 @@ module.exports = (req, res) => {
         hostMetadataFrom(showTransactionResponse)
       );
 
+      /**
+       * PREÇO SOB ORÇAMENTO (ver api-util/orcamento.js)
+       *
+       * O valor sai da proposta gravada na transação, nunca do browser, e só
+       * se as datas pedidas forem exatamente as da proposta. Num anúncio sob
+       * orçamento é o único caminho para pagar.
+       */
+      const pagaProposta = sobOrcamento(listing) || orderData?.orcamento === true;
+      let propostaMaybe = {};
+      if (pagaProposta) {
+        if (transitionName !== PEDIDO_APOS_CONVERSA) {
+          throw erro400('orcamento-so-apos-conversa');
+        }
+        propostaMaybe = {
+          proposta: propostaParaPagamento({
+            metadata: existingMetadata,
+            bookingStart: bodyParams?.params?.bookingStart,
+            bookingEnd: bodyParams?.params?.bookingEnd,
+          }),
+        };
+      }
+
       lineItems = transactionLineItems(
         listing,
         getFullOrderData(orderData, bodyParams, currency, existingOffers),
         providerCommission,
-        customerCommission
+        customerCommission,
+        propostaMaybe
       );
 
-      metadataMaybe = getUpdatedMetadata(orderData, transitionName, existingMetadata);
+      // A proposta já está na metadata da transação e nenhuma ação deste
+      // processo a reescreve; não se manda metadata nenhuma neste caminho.
+      metadataMaybe = pagaProposta
+        ? {}
+        : getUpdatedMetadata(orderData, transitionName, existingMetadata);
 
       return getTrustedSdk(req);
     })

@@ -233,7 +233,7 @@ export const fetchTimeSlots = (listingId, start, end, timeZone, options) => (
 // Send Inquiry //
 //////////////////
 const sendInquiryPayloadCreator = (
-  { listing, message },
+  { listing, message, protectedData },
   { dispatch, rejectWithValue, extra: sdk }
 ) => {
   const processAlias = listing?.attributes?.publicData?.transactionProcessAlias;
@@ -263,10 +263,12 @@ const sendInquiryPayloadCreator = (
 
   const transitions = getProcess(processName)?.transitions;
 
+  // protectedData: o pedido de orçamento (datas, pessoas, tipo de evento), que
+  // fica na conversa para o anfitrião o ver ao preparar a proposta.
   const bodyParams = {
     transition: transitions.INQUIRE,
     processAlias,
-    params: { listingId },
+    params: { listingId, ...(protectedData ? { protectedData } : {}) },
   };
   return sdk.transactions
     .initiate(bodyParams)
@@ -289,8 +291,8 @@ export const sendInquiryThunk = createAsyncThunk(
   sendInquiryPayloadCreator
 );
 // Backward compatible wrapper for the thunk
-export const sendInquiry = (listing, message) => (dispatch, getState, sdk) => {
-  return dispatch(sendInquiryThunk({ listing, message })).unwrap();
+export const sendInquiry = (listing, message, protectedData) => (dispatch, getState, sdk) => {
+  return dispatch(sendInquiryThunk({ listing, message, protectedData })).unwrap();
 };
 
 // Helper function for loadData call.

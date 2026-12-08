@@ -166,6 +166,70 @@ export const handleSubmitInquiry = parameters => values => {
 };
 
 /**
+ * PEDIDO DE ORÇAMENTO (anúncios com publicData.precoSobOrcamento)
+ *
+ * Abre uma conversa no processo de reserva com o pedido em protectedData e um
+ * resumo legível na primeira mensagem, e leva o cliente para essa conversa —
+ * é lá que a proposta do anfitrião vai aparecer.
+ *
+ * Devolve uma promessa, para o formulário poder mostrar "a enviar" e erros.
+ */
+export const handlePedidoOrcamento = parameters => values => {
+  const { history, params, getListing, onSendInquiry, routes, currentUser, location } = parameters;
+
+  if (!currentUser) {
+    const state = { from: `${location.pathname}${location.search}${location.hash}` };
+    history.push(createResourceLocatorString('SignupPage', routes, {}, {}), state);
+    return Promise.resolve();
+  } else if (!isUserAuthorized(currentUser)) {
+    const pathParams = { missingAccessRight: NO_ACCESS_PAGE_USER_PENDING_APPROVAL };
+    history.push(createResourceLocatorString('NoAccessPage', routes, pathParams, {}));
+    return Promise.resolve();
+  } else if (!hasPermissionToInitiateTransactions(currentUser)) {
+    const pathParams = { missingAccessRight: NO_ACCESS_PAGE_INITIATE_TRANSACTIONS };
+    history.push(createResourceLocatorString('NoAccessPage', routes, pathParams, {}));
+    return Promise.resolve();
+  }
+
+  const listing = getListing(new UUID(params.id));
+  const { dataInicio, dataFim, horaInicio, horaFim, pessoas, tipo, mensagem, unidade } = values;
+  const pedidoOrcamento = {
+    unidade: unidade === 'hour' ? 'hour' : 'day',
+    dataInicio: dataInicio || null,
+    dataFim: dataFim || dataInicio || null,
+    horaInicio: horaInicio || null,
+    horaFim: horaFim || null,
+    pessoas: Number.parseInt(pessoas, 10) > 0 ? Number.parseInt(pessoas, 10) : null,
+    tipo: (tipo || '').trim() || null,
+    enviadoEm: new Date().toISOString(),
+  };
+
+  const dataPt = d => (d ? d.split('-').reverse().join('/') : '');
+  const quando =
+    pedidoOrcamento.unidade === 'hour'
+      ? `${dataPt(pedidoOrcamento.dataInicio)}${
+          horaInicio ? `, das ${horaInicio}${horaFim ? ` às ${horaFim}` : ''}` : ''
+        }`
+      : pedidoOrcamento.dataFim && pedidoOrcamento.dataFim !== pedidoOrcamento.dataInicio
+      ? `de ${dataPt(pedidoOrcamento.dataInicio)} a ${dataPt(pedidoOrcamento.dataFim)}`
+      : dataPt(pedidoOrcamento.dataInicio);
+  const resumo = [
+    'Pedido de orçamento',
+    `Data: ${quando}`,
+    pedidoOrcamento.pessoas ? `Pessoas: ${pedidoOrcamento.pessoas}` : null,
+    pedidoOrcamento.tipo ? `Tipo de evento: ${pedidoOrcamento.tipo}` : null,
+    '',
+    mensagem,
+  ]
+    .filter(l => l !== null)
+    .join('\n');
+
+  return onSendInquiry(listing, resumo, { pedidoOrcamento }).then(txId => {
+    history.push(createResourceLocatorString('OrderDetailsPage', routes, { id: txId.uuid }, {}));
+  });
+};
+
+/**
  * Handle navigation to MakeOfferPage. Returns a function that can be used as a form submit handler.
  * Note: this does not yet handle form values, it only navigates to the MakeOfferPage.
  *

@@ -405,6 +405,10 @@ export const LINE_ITEM_CUSTOMER_COMMISSION = 'line-item/customer-commission';
 export const LINE_ITEM_PROVIDER_COMMISSION = 'line-item/provider-commission';
 export const LINE_ITEM_SHIPPING_FEE = 'line-item/shipping-fee';
 export const LINE_ITEM_PICKUP_FEE = 'line-item/pickup-fee';
+// Reserva paga por orçamento: o valor acordado numa linha só (server/api-util/orcamento.js).
+export const LINE_ITEM_ORCAMENTO = 'line-item/orcamento';
+// Acréscimo de fim de semana, em linha própria (server/api-util/fimDeSemana.js).
+export const LINE_ITEM_ACRESCIMO_FDS = 'line-item/acrescimo-fim-de-semana';
 
 export const LINE_ITEMS = [
   LINE_ITEM_NIGHT,
@@ -418,6 +422,8 @@ export const LINE_ITEMS = [
   LINE_ITEM_PROVIDER_COMMISSION,
   LINE_ITEM_SHIPPING_FEE,
   LINE_ITEM_PICKUP_FEE,
+  LINE_ITEM_ORCAMENTO,
+  LINE_ITEM_ACRESCIMO_FDS,
 ];
 export const LISTING_UNIT_TYPES = [
   LINE_ITEM_NIGHT,
@@ -427,6 +433,7 @@ export const LISTING_UNIT_TYPES = [
   LINE_ITEM_ITEM,
   LINE_ITEM_OFFER,
   LINE_ITEM_REQUEST,
+  LINE_ITEM_ORCAMENTO,
 ];
 
 propTypes.lineItemUnitType = oneOf(LISTING_UNIT_TYPES);

@@ -2,12 +2,18 @@ const {
   calculateQuantityFromDates,
   calculateQuantityFromHours,
   calculateShippingFee,
+  calculateTotalFromLineItems,
   getProviderCommissionMaybe,
   getCustomerCommissionMaybe,
 } = require('./lineItemHelpers');
 const { types } = require('sharetribe-flex-sdk');
 const { Money } = types;
 const { precosDoAnuncio, modoACobrar, diasCobertos } = require('./modosDePreco');
+const { sobOrcamento, erro400 } = require('./orcamento');
+const { percentagemDoAnuncio, unidadesDeFimDeSemana } = require('./fimDeSemana');
+
+const LINE_ITEM_ORCAMENTO = 'line-item/orcamento';
+const LINE_ITEM_ACRESCIMO_FDS = 'line-item/acrescimo-fim-de-semana';
 
 const LINE_ITEM_DAY = 'line-item/day';
 
@@ -174,9 +180,17 @@ const getDateRangeQuantityAndLineItems = (orderData, code, timeZone) => {
  * @param {Money} [orderData.offer] - The offer for the offer (if transition intent is "make-offer")
  * @param {Object} providerCommission
  * @param {Object} customerCommission
+ * @param {Object} [doServidor] dados que só o servidor pode dar, nunca o browser
+ * @param {Object} [doServidor.proposta] proposta em vigor, já validada (api-util/orcamento.js)
  * @returns {Array} lineItems
  */
-exports.transactionLineItems = (listing, orderData, providerCommission, customerCommission) => {
+exports.transactionLineItems = (
+  listing,
+  orderData,
+  providerCommission,
+  customerCommission,
+  doServidor = {}
+) => {
   const publicData = listing.attributes.publicData;
   // Note: the unitType needs to be one of the following:
   // day, night, hour, fixed, or item (these are related to payment processes)
@@ -188,6 +202,36 @@ exports.transactionLineItems = (listing, orderData, providerCommission, customer
   const currency = priceAttribute?.currency || orderData.currency;
 
   const { priceVariantName, offer, modoDePreco } = orderData || {};
+  const { proposta } = doServidor || {};
+
+  /**
+   * PREÇO SOB ORÇAMENTO
+   *
+   * `proposta` nunca vem do browser — por isso chega num parâmetro à parte e
+   * não dentro de orderData, que o browser preenche. O servidor lê-a da
+   * transação (transition-privileged.js), depois de confirmar que está
+   * em vigor e que as datas são as dela. O valor é o total acordado, numa linha
+   * só, e a comissão calcula-se sobre ele como sobre qualquer reserva.
+   *
+   * Num anúncio sob orçamento não há preço de tabela para cobrar: sem
+   * proposta, recusa-se. É o que impede uma reserva direta por fora do botão.
+   */
+  if (proposta) {
+    const acordado = {
+      code: LINE_ITEM_ORCAMENTO,
+      unitPrice: new Money(proposta.valorEmCentimos, proposta.moeda || currency),
+      quantity: 1,
+      includeFor: ['customer', 'provider'],
+    };
+    return [
+      acordado,
+      ...getProviderCommissionMaybe(providerCommission, acordado, currency),
+      ...getCustomerCommissionMaybe(customerCommission, acordado, currency),
+    ];
+  }
+  if (sobOrcamento(listing)) {
+    throw erro400('orcamento-obrigatorio');
+  }
   const priceVariantConfig = priceVariants
     ? priceVariants.find(pv => pv.name === priceVariantName)
     : null;
@@ -286,13 +330,47 @@ exports.transactionLineItems = (listing, orderData, providerCommission, customer
     includeFor: ['customer', 'provider'],
   };
 
+  /**
+   * ACRÉSCIMO DE FIM DE SEMANA
+   *
+   * Só nos anúncios que o definem, e só nas reservas à hora ou ao dia. Fica
+   * numa linha à parte para o cliente ver porque paga mais; as unidades de dias
+   * úteis continuam ao preço de sempre.
+   */
+  const percentagemFds = ['day', 'hour'].includes(modo) ? percentagemDoAnuncio(listing) : 0;
+  const unidadesFds = percentagemFds
+    ? unidadesDeFimDeSemana({ modo, orderData, timeZone })
+    : 0;
+  const lugares = !!units && !!seats ? seats : 1;
+  const acrescimo =
+    unidadesFds > 0
+      ? [
+          {
+            code: LINE_ITEM_ACRESCIMO_FDS,
+            unitPrice: new Money(Math.round((unitPrice.amount * percentagemFds) / 100), currency),
+            quantity: Math.round(unidadesFds * lugares * 100) / 100,
+            includeFor: ['customer', 'provider'],
+          },
+        ]
+      : [];
+
+  // A comissão incide sobre tudo o que é preço do espaço, acréscimo incluído.
+  const baseDaComissao = acrescimo.length
+    ? {
+        code: order.code,
+        unitPrice: calculateTotalFromLineItems([order, ...acrescimo]),
+        quantity: 1,
+      }
+    : order;
+
   // Let's keep the base price (order) as first line item and provider and customer commissions as last.
   // Note: the order matters only if OrderBreakdown component doesn't recognize line-item.
   const lineItems = [
     order,
+    ...acrescimo,
     ...extraLineItems,
-    ...getProviderCommissionMaybe(providerCommission, order, currency),
-    ...getCustomerCommissionMaybe(customerCommission, order, currency),
+    ...getProviderCommissionMaybe(providerCommission, baseDaComissao, currency),
+    ...getCustomerCommissionMaybe(customerCommission, baseDaComissao, currency),
   ];
 
   return lineItems;

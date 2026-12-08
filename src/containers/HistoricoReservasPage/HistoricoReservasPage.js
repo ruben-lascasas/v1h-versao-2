@@ -9,6 +9,7 @@ import { createResourceLocatorString } from '../../util/routes';
 import { useRouteConfiguration } from '../../context/routeConfigurationContext';
 import {
   LISTING_UNIT_TYPES,
+  LINE_ITEM_ORCAMENTO,
   LINE_ITEM_HOUR,
   LINE_ITEM_FIXED,
   DATE_TYPE_DATETIME,
@@ -77,7 +78,7 @@ const BookingTimeInfoMaybe = ({ transaction }) => {
     item => LISTING_UNIT_TYPES.includes(item.code) && !item.reversal
   );
   const lineItemUnitType = unitLineItem ? unitLineItem.code : null;
-  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED].includes(lineItemUnitType)
+  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED, LINE_ITEM_ORCAMENTO].includes(lineItemUnitType)
     ? DATE_TYPE_DATETIME
     : DATE_TYPE_DATE;
   const timeZone = transaction?.listing?.attributes?.availabilityPlan?.timezone || 'Etc/UTC';

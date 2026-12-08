@@ -147,6 +147,10 @@ export const getOrderParams = (
   const modoDePreco = pageData.orderData?.modoDePreco;
   const modoDePrecoMaybe = modoDePreco ? { modoDePreco } : {};
 
+  // Pagamento de uma proposta de orçamento: só um aviso ao servidor, que lê o
+  // valor e as datas da própria conversa (server/api-util/orcamento.js).
+  const orcamentoMaybe = pageData.orderData?.orcamento === true ? { orcamento: true } : {};
+
   // Multi-booking — store all slots in protectedData so the transaction page
   // (customer + provider) can display the full set later.
   const multipleBookings = pageData.orderData?.multipleBookings;
@@ -185,6 +189,7 @@ export const getOrderParams = (
     ...bookingDatesMaybe(pageData.orderData?.bookingDates),
     ...priceVariantNameMaybe,
     ...modoDePrecoMaybe,
+    ...orcamentoMaybe,
     ...protectedDataMaybe,
     ...optionalPaymentParams,
   };

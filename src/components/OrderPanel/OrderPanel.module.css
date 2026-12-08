@@ -495,3 +495,13 @@
     padding: 0;
   }
 }
+
+/* Por baixo do preço: "valor base" nos anúncios sob orçamento, ou o
+   acréscimo de fim de semana. */
+.notaPreco {
+  margin: 4px 0 12px 0;
+  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b645c;
+}

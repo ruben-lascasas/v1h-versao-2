@@ -4,6 +4,7 @@ import {
   CONDITIONAL_RESOLVER_WILDCARD,
   ConditionalResolver,
 } from '../../transactions/transaction';
+import { sobOrcamento } from '../../util/orcamento';
 
 /**
  * Get state data against booking process for TransactionPage's UI.
@@ -37,7 +38,10 @@ export const getStateDataForBookingProcess = (txInfo, processInfo) => {
         : [];
       const requestAfterInquiry = transitions.REQUEST_PAYMENT_AFTER_INQUIRY;
       const hasCorrectNextTransition = transitionNames.includes(requestAfterInquiry);
-      const showOrderPanel = !isProviderBanned && hasCorrectNextTransition;
+      // Num anúncio sob orçamento não há reserva direta: o caminho é aceitar a
+      // proposta do anfitrião (OrcamentoNaConversa).
+      const showOrderPanel =
+        !isProviderBanned && hasCorrectNextTransition && !sobOrcamento(tx?.listing);
       return { processName, processState, showOrderPanel };
     })
     .cond([states.INQUIRY, PROVIDER], () => {

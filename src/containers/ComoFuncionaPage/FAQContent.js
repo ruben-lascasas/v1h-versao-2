@@ -155,7 +155,21 @@ const FAQ_PT = [
         q: 'Sou obrigado a aceitar todas as reservas?',
         a: (
           <>
-            <p>Não. O anfitrião controla a sua disponibilidade e pode aceitar ou recusar reservas conforme as suas regras. Pode também configurar reserva instantânea ou apenas mediante aprovação.</p>
+            <p>Não. Todas as reservas ficam à espera da sua confirmação antes de o cliente ser cobrado: aceita ou recusa conforme as suas regras e a sua disponibilidade.</p>
+          </>
+        ),
+      },
+      {
+        // As três opções de OpcoesDePreco.js (editor do anúncio, passo Preço).
+        q: 'Posso trabalhar por orçamento ou ter preços diferentes consoante o evento?',
+        a: (
+          <>
+            <p>Sim. No passo <strong>Preço</strong> do anúncio há três opções, todas desligadas por omissão:</p>
+            <ul>
+              <li><strong>Preço sob orçamento</strong> — os clientes não reservam diretamente: pedem um orçamento com as datas e o que pretendem, e o anfitrião responde na conversa com uma proposta (valor, datas, condições e validade). O cliente aceita e paga na plataforma, e a reserva segue como as outras. O preço do anúncio aparece como valor base.</li>
+              <li><strong>Preços por tipo de utilização</strong> — por exemplo “Evento privado”, “Produção fotográfica” ou “Filmagem”, cada um com o seu preço. O cliente escolhe ao reservar.</li>
+              <li><strong>Acréscimo ao fim de semana</strong> — uma percentagem somada ao preço nas horas ou dias de sábado e domingo, mostrada em linha própria no detalhe do preço.</li>
+            </ul>
           </>
         ),
       },
@@ -476,7 +490,20 @@ const FAQ_EN = [
         q: 'Am I required to accept all bookings?',
         a: (
           <>
-            <p>No. The host controls availability and can accept or decline based on their rules. You can also configure instant booking or approval-required mode.</p>
+            <p>No. Every booking waits for your confirmation before the guest is charged: you accept or decline according to your rules and availability.</p>
+          </>
+        ),
+      },
+      {
+        q: 'Can I work by quote, or charge different prices depending on the event?',
+        a: (
+          <>
+            <p>Yes. In the <strong>Price</strong> step of your listing there are three options, all off by default:</p>
+            <ul>
+              <li><strong>Price on request</strong> — guests don't book directly: they request a quote with their dates and needs, and you reply in the conversation with a proposal (amount, dates, conditions and validity). The guest accepts and pays on the platform, and the booking proceeds like any other. The listing price is shown as a starting price.</li>
+              <li><strong>Prices by type of use</strong> — for example “Private event”, “Photo shoot” or “Filming”, each with its own price. The guest chooses when booking.</li>
+              <li><strong>Weekend surcharge</strong> — a percentage added to the price for hours or days on Saturday and Sunday, shown on its own line in the price breakdown.</li>
+            </ul>
           </>
         ),
       },

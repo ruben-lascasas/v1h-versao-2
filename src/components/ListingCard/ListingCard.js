@@ -25,6 +25,7 @@ import FavoriteButton from '../FavoriteButton/FavoriteButton';
 import IconReviewStar from '../IconReviewStar/IconReviewStar';
 
 import { getListingCardTranslations } from './ListingCard.helpers';
+import { sobOrcamento } from '../../util/orcamento';
 
 import css from './ListingCard.module.css';
 
@@ -299,6 +300,13 @@ export const ListingCard = props => {
           */}
           {showPrice && segundoPrecoMessage ? (
             <div className={css.segundoPreco}>{segundoPrecoMessage}</div>
+          ) : null}
+          {/* O preço destes anúncios é um valor base: quem pesquisa tem de o
+              saber antes de abrir o anúncio. */}
+          {showPrice && sobOrcamento(listing) ? (
+            <div className={css.segundoPreco}>
+              {isEN ? 'Starting price · on request' : 'Valor base · sob orçamento'}
+            </div>
           ) : null}
           <div className={css.locationRow}>
             {cityLabel ? (

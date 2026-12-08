@@ -69,6 +69,7 @@ import CartPendingQueueBanner from '../../components/CartPendingQueueBanner/Cart
 import RequestChangesModal from './RequestChangesModal/RequestChangesModal';
 import MakeCounterOfferModal from './MakeCounterOfferModal/MakeCounterOfferModal';
 import TransactionPanel from './TransactionPanel/TransactionPanel';
+import OrcamentoNaConversa from './Orcamento/OrcamentoNaConversa';
 
 import {
   makeTransition,
@@ -78,6 +79,7 @@ import {
   fetchMoreMessages,
   fetchTimeSlots,
   fetchTransactionLineItems,
+  fetchTransaction,
 } from './TransactionPage.duck';
 import {
   decrementSaleNotificationCount,
@@ -1037,6 +1039,29 @@ export const TransactionPageComponent = props => {
           }
         />
       }
+      orcamento={
+        isBookingProcess(processName) ? (
+          <OrcamentoNaConversa
+            transaction={transaction}
+            listing={listing}
+            isProvider={isProviderRole}
+            isEN={locale === 'en'}
+            podeAceitar={!isProviderBanned}
+            onAceitar={proposta =>
+              handleSubmitOrderRequest({
+                bookingDates: {
+                  startDate: new Date(proposta.inicio),
+                  endDate: new Date(proposta.fim),
+                },
+                orcamento: true,
+              })
+            }
+            onPropostaEnviada={() =>
+              props.onRecarregarTransacao(transaction.id, transactionRole, config)
+            }
+          />
+        ) : null
+      }
       offer={
         <Offer
           transaction={transaction}
@@ -1296,6 +1321,9 @@ const mapDispatchToProps = dispatch => {
     onTransition: (txId, transitionName, params) =>
       dispatch(makeTransition(txId, transitionName, params)),
     onShowMoreMessages: (txId, config) => dispatch(fetchMoreMessages(txId, config)),
+    // Depois de o anfitrião enviar uma proposta de orçamento.
+    onRecarregarTransacao: (txId, txRole, config) =>
+      dispatch(fetchTransaction(txId, txRole, config)),
     onSendMessage: (txId, message, config) => dispatch(sendMessage(txId, message, config)),
     onSendImageMessage: (txId, files, caption, config) =>
       dispatch(sendImageMessage(txId, files, caption, config)),

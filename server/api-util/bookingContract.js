@@ -118,6 +118,32 @@ const UNIDADES = {
   hour: ['hora', 'horas'],
 };
 
+/**
+ * Duração de uma reserva por orçamento: a linha tem quantidade 1 (é o valor
+ * acordado), por isso a duração sai das datas da reserva. Dias inteiros quando
+ * o período é um múltiplo de 24 horas, horas no resto.
+ */
+const duracaoDasDatas = (inicio, fim) => {
+  const ms = new Date(fim) - new Date(inicio);
+  if (!Number.isFinite(ms) || ms <= 0) return null;
+  const horas = Math.round((ms / 3600000) * 100) / 100;
+  if (horas >= 24 && horas % 24 === 0) {
+    const dias = horas / 24;
+    return `${dias} ${dias === 1 ? 'dia' : 'dias'}`;
+  }
+  return `${String(horas).replace('.', ',')} ${horas === 1 ? 'hora' : 'horas'}`;
+};
+
+/** Soma de linhas (Money), na moeda da primeira. */
+const somar = (...linhas) => {
+  const validas = linhas.filter(l => l?.lineTotal && typeof l.lineTotal.amount === 'number');
+  if (!validas.length) return null;
+  return {
+    amount: validas.reduce((s, l) => s + l.lineTotal.amount, 0),
+    currency: validas[0].lineTotal.currency,
+  };
+};
+
 /** "1 dia", "2 horas" — e não "1 day". O contrato está em português. */
 const duracao = linha => {
   const n = quantidade(linha?.quantity);
@@ -187,6 +213,9 @@ const valores = ({ transaction, listing, host, guest, ponteiro, booking }) => {
   const fim = booking?.attributes?.end || tx.booking?.attributes?.end || null;
   const base =
     linhaDe(transaction, 'day') || linhaDe(transaction, 'night') || linhaDe(transaction, 'hour');
+  // Reserva paga por orçamento: o valor acordado faz as vezes do preço base.
+  const acordado = linhaDe(transaction, 'orcamento');
+  const acrescimoFds = linhaDe(transaction, 'acrescimo-fim-de-semana');
   const taxaCliente = linhaDe(transaction, 'customer-commission');
 
   return {
@@ -227,11 +256,13 @@ const valores = ({ transaction, listing, host, guest, ponteiro, booking }) => {
 
     START_TIME: dataHora(inicio),
     END_TIME: dataHora(fim),
-    DURATION: duracao(base),
+    DURATION: acordado && !base ? duracaoDasDatas(inicio, fim) : duracao(base),
     NUMBER_OF_GUESTS: tx.protectedData?.seats ? String(tx.protectedData.seats) : null,
     BOOKING_PURPOSE: tx.protectedData?.finalidade || null,
 
-    SPACE_PRICE: dinheiro(base?.lineTotal),
+    // O preço do espaço inclui o acréscimo de fim de semana, se houver; numa
+    // reserva por orçamento é o valor acordado.
+    SPACE_PRICE: dinheiro(somar(base || acordado, acrescimoFds)),
     // Zero, e não "não aplicável": o cliente não paga taxa nenhuma à
     // plataforma, e as contas do contrato têm de fechar — 5,00 + 0 + 0 = 5,00.
     GUEST_FEE: dinheiro(taxaCliente?.lineTotal) || ZERO,

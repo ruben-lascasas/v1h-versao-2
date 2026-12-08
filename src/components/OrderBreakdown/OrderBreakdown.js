@@ -15,10 +15,12 @@ import {
   LINE_ITEM_HOUR,
   LINE_ITEM_PROVIDER_COMMISSION,
   LISTING_UNIT_TYPES,
+  LINE_ITEM_ORCAMENTO,
   propTypes,
 } from '../../util/types';
 
 import LineItemBookingPeriod from './LineItemBookingPeriod';
+import LineItemAcrescimoFdsMaybe from './LineItemAcrescimoFdsMaybe';
 import LineItemBasePriceMaybe from './LineItemBasePriceMaybe';
 import LineItemSubTotalMaybe from './LineItemSubTotalMaybe';
 import LineItemShippingFeeMaybe from './LineItemShippingFeeMaybe';
@@ -56,7 +58,8 @@ export const OrderBreakdownComponent = props => {
   );
   // Line-item code that matches with base unit: day, night, hour, fixed, item
   const lineItemUnitType = unitLineItem?.code;
-  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED].includes(lineItemUnitType)
+  // Numa reserva por orçamento, as horas fazem parte do que foi acordado.
+  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED, LINE_ITEM_ORCAMENTO].includes(lineItemUnitType)
     ? DATE_TYPE_DATETIME
     : DATE_TYPE_DATE;
 
@@ -116,6 +119,7 @@ export const OrderBreakdownComponent = props => {
       )}
 
       <LineItemBasePriceMaybe lineItems={lineItems} code={lineItemUnitType} intl={intl} />
+      <LineItemAcrescimoFdsMaybe lineItems={lineItems} code={lineItemUnitType} intl={intl} />
       <LineItemShippingFeeMaybe lineItems={lineItems} intl={intl} />
       <LineItemPickupFeeMaybe lineItems={lineItems} intl={intl} />
       <LineItemUnknownItemsMaybe lineItems={lineItems} isProvider={isProvider} intl={intl} />

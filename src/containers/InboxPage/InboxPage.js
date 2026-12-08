@@ -19,6 +19,7 @@ import {
   LINE_ITEM_DAY,
   LINE_ITEM_HOUR,
   LISTING_UNIT_TYPES,
+  LINE_ITEM_ORCAMENTO,
   STOCK_MULTIPLE_ITEMS,
   AVAILABILITY_MULTIPLE_SEATS,
   LINE_ITEM_FIXED,
@@ -107,7 +108,7 @@ const BookingTimeInfoMaybe = props => {
     : null;
 
   const lineItemUnitType = unitLineItem ? unitLineItem.code : null;
-  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED].includes(lineItemUnitType)
+  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED, LINE_ITEM_ORCAMENTO].includes(lineItemUnitType)
     ? DATE_TYPE_DATETIME
     : DATE_TYPE_DATE;
 
