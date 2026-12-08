@@ -18,7 +18,7 @@ const { getSdk, getIntegrationSdk } = require('../api-util/sdk');
 const r2 = require('../api-util/r2');
 const emails = require('../api-util/verificationEmails');
 const { isEnglish } = require('../api-util/emailSender');
-const { collectVerificationRows } = require('../api-util/verificationList');
+const { collectVerificationRows, ressincronizarVerificacoes } = require('../api-util/verificationList');
 const { aplicarDecisao } = require('../api-util/listingApproval');
 const {
   STATUS,
@@ -74,6 +74,11 @@ const list = async (req, res) => {
   if (!sdk) return res.status(500).json({ error: 'integration-sdk-not-configured' });
 
   try {
+    // Abrir o painel também repara contas com o estado gravado desatualizado
+    // (ver ressincronizarVerificacoes). Uma falha aqui não impede a lista.
+    await ressincronizarVerificacoes(sdk).catch(e =>
+      console.error('[verification-admin] ressincronizar falhou:', e?.message || e)
+    );
     const rows = await collectVerificationRows(sdk);
     return res.json({ users: rows });
   } catch (e) {

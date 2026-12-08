@@ -389,6 +389,28 @@ if (cspEnabled) {
 }
 
 const server = app.listen(PORT, () => {
+  // Repara, uma vez por arranque, contas cuja verificação ficou mal gravada
+  // (ex.: anfitriões aprovados que a purga dos ficheiros deu como "por
+  // verificar"). Espera um minuto para não competir com o arranque.
+  setTimeout(() => {
+    try {
+      const { getIntegrationSdk } = require('./api-util/sdk');
+      const { ressincronizarVerificacoes } = require('./api-util/verificationList');
+      const sdk = getIntegrationSdk();
+      if (!sdk) return;
+      ressincronizarVerificacoes(sdk)
+        .then(r =>
+          console.log(
+            `[verificacao] ressincronizadas ${r.vistas} contas, ${r.corrigidas.length} corrigidas:`,
+            JSON.stringify(r.corrigidas)
+          )
+        )
+        .catch(e => console.error('[verificacao] ressincronizar falhou:', e?.message || e));
+    } catch (e) {
+      console.error('[verificacao] ressincronizar falhou:', e?.message || e);
+    }
+  }, 60 * 1000).unref();
+
   // Os títulos do painel SEO têm de estar em memória antes das primeiras visitas.
   try {
     require('./api-util/seoSettings').iniciar();

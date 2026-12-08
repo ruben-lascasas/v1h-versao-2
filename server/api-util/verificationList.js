@@ -12,6 +12,7 @@ const {
   readDocs,
   publicShape,
   verificationUserTypes,
+  syncPermissions,
 } = require('./verification');
 const { estaCompleta, emFaltaParaPublicar } = require('./hostDeclaration');
 
@@ -78,4 +79,56 @@ const collectVerificationRows = async sdk => {
     .sort((a, b) => String(b.lastUploadAt || '').localeCompare(String(a.lastUploadAt || '')));
 };
 
-module.exports = { collectVerificationRows, temPorRever, MAX_USERS };
+/**
+ * Volta a calcular a verificação de todas as contas sujeitas a ela.
+ *
+ * Existe para reparar contas cujo estado gravado (`podeReceberReservas`) ficou
+ * errado — foi o que aconteceu quando a purga dos ficheiros fez anfitriões
+ * aprovados passarem a "por verificar" (ver `decisaoSobrevivente` em
+ * verification.js). A sincronização normal só corre quando a própria pessoa
+ * abre a conta; quem não voltasse ao site ficava com os anúncios bloqueados.
+ *
+ * É barata quando não há nada a mudar: `syncPermissions` compara com a marca
+ * já aplicada e não faz chamadas.
+ *
+ * @param {Object} sdk Integration SDK
+ * @returns {Promise<{vistas: number, corrigidas: Array<{userId: string, status: string}>}>}
+ */
+const ressincronizarVerificacoes = async sdk => {
+  const utilizadores = [];
+  for (let page = 1; page <= Math.ceil(MAX_USERS / 100); page++) {
+    const response = await sdk.users.query({ page, perPage: 100 });
+    const batch = response?.data?.data || [];
+    utilizadores.push(...batch);
+    const totalPages = response?.data?.meta?.totalPages || 1;
+    if (page >= totalPages || batch.length === 0) break;
+  }
+
+  const sujeitos = utilizadores.filter(u =>
+    verificationUserTypes().includes(u?.attributes?.profile?.publicData?.userType)
+  );
+  const corrigidas = [];
+  for (const u of sujeitos) {
+    const verification = u.attributes.profile?.privateData?.verification || {};
+    try {
+      const r = await syncPermissions(
+        u.id.uuid,
+        readDocs(verification),
+        verification.appliedStatus,
+        u
+      );
+      if (r.changed) {
+        await sdk.users.updateProfile({
+          id: u.id.uuid,
+          privateData: { verification: { ...verification, appliedStatus: r.marca || r.status } },
+        });
+        corrigidas.push({ userId: u.id.uuid, status: r.status, verificado: r.verificado });
+      }
+    } catch (e) {
+      console.error(`[verificacao] ressincronizar ${u.id.uuid} falhou:`, e?.message || e);
+    }
+  }
+  return { vistas: sujeitos.length, corrigidas };
+};
+
+module.exports = { collectVerificationRows, ressincronizarVerificacoes, temPorRever, MAX_USERS };

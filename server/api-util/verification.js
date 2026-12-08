@@ -177,10 +177,30 @@ const readDocs = verification => {
     const doc = stored[key];
     acc[key] = doc?.key
       ? { ...doc, status: doc.status || STATUS.PENDING }
+      : decisaoSobrevivente(doc)
+      ? { ...doc }
       : { status: STATUS.MISSING };
     return acc;
   }, {});
 };
+
+/**
+ * UM DOCUMENTO APROVADO CONTINUA APROVADO DEPOIS DE O FICHEIRO SER APAGADO
+ *
+ * A retenção (jobs/purgeVerificationDocsJob.js) apaga o ficheiro e a `key`
+ * aos 90 dias e guarda de propósito a decisão: estado, data e quem decidiu.
+ * Este leitor só reconhecia documentos com `key`, por isso a partir da
+ * primeira purga (12/11/2026) cada anfitrião aprovado passava a "por enviar"
+ * na sincronização seguinte — perdia `podeReceberReservas`, os anúncios
+ * deixavam de receber reservas e entravam na contagem para fecho.
+ *
+ * Sobrevivem à purga as decisões: aprovado (a conta continua verificada) e
+ * recusado (a pessoa continua a ver o motivo e pode enviar outro). Um
+ * documento que nunca chegou a ser revisto e foi purgado por abandono volta a
+ * "por enviar", que é o que ele é.
+ */
+const decisaoSobrevivente = doc =>
+  !!doc?.purgedAt && [STATUS.APPROVED, STATUS.REJECTED].includes(doc.status);
 
 /**
  * Overall status derived from the individual documents. Rejected wins over
