@@ -115,6 +115,7 @@ import CustomListingFields from './CustomListingFields';
 import FavoriteButton from '../../components/FavoriteButton/FavoriteButton';
 import { getCategoryIcon, getCategoryLabel } from '../../components/CategoryIcons/CategoryIcons';
 import { useLocale } from '../../context/localeContext';
+import { sobOrcamento } from '../../util/orcamento';
 
 import css from './ListingPage.module.css';
 
@@ -871,7 +872,17 @@ export const ListingPageComponent = props => {
                     history.push(`${pathname}${searchString}`, state);
                   }}
                 >
-                  <FormattedMessage id="OrderPanel.ctaButtonMessageBooking" />
+                  {/* Num anúncio sob orçamento não há reserva direta: o botão
+                      abre o mesmo painel, onde está o pedido de orçamento. */}
+                  {sobOrcamento(currentListing) ? (
+                    locale === 'en' ? (
+                      'Request a quote'
+                    ) : (
+                      'Pedir orçamento'
+                    )
+                  ) : (
+                    <FormattedMessage id="OrderPanel.ctaButtonMessageBooking" />
+                  )}
                 </button>
               </div>
             ) : null}

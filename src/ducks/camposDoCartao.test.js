@@ -31,6 +31,8 @@ const NECESSARIOS = [
   'publicData.unitType',
   'publicData.transactionProcessAlias',
   'publicData.precos',
+  // "Valor base · sob orçamento" (util/orcamento.js).
+  'publicData.precoSobOrcamento',
 ];
 
 /**

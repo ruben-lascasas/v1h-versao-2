@@ -68,7 +68,7 @@ const OpcoesDePreco = props => {
       <label className={css.campo}>
         <strong>Acréscimo ao fim de semana</strong>
         <span className={css.explicacao}>
-          Percentagem a somar ao preço nas {porHora ? 'horas' : 'dias'} de sábado e domingo.
+          Percentagem a somar ao preço {porHora ? 'nas horas' : 'nos dias'} de sábado e domingo.
           Deixe vazio para cobrar o mesmo todos os dias.
         </span>
         <span className={css.percentagem}>

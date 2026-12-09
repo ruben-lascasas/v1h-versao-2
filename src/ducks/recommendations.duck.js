@@ -251,6 +251,7 @@ export const fetchRecommendationCandidates = config => async (dispatch, getState
       'publicData.featured',
       // Os dois preços, para o cartão poder dizer "ou X por hora" também aqui.
       'publicData.precos',
+      'publicData.precoSobOrcamento',
     ],
     'fields.image': [`variants.${variantPrefix}`, `variants.${variantPrefix}-2x`, `variants.${variantPrefix}-4x`],
     ...createImageVariantConfig(`${variantPrefix}`, 400, aspectRatio),

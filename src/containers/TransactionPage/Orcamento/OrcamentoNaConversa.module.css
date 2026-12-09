@@ -5,6 +5,12 @@
   margin: 0 0 24px 0;
   font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
   color: #2E2E2E;
+
+  /* Na coluna do telemóvel o painel não tem margem própria: o resto do
+     conteúdo leva 24px de cada lado, e este bloco ia de ponta a ponta. */
+  @media (max-width: 1023px) {
+    margin: 0 24px 24px 24px;
+  }
 }
 
 .etiqueta {

@@ -1112,6 +1112,8 @@ export const loadData = (params, search, config) => (dispatch, getState, sdk) =>
         // 45,00 € por hora" — nunca aparece. A lista é fechada: o que não
         // estiver aqui não chega ao browser, e não dá erro nenhum.
         'publicData.precos',
+        // Preço sob orçamento: o cartão diz "Valor base · sob orçamento".
+        'publicData.precoSobOrcamento',
       ],
       // `profile.metadata` traz `podeReceberReservas`, que o cartão usa para
       // marcar os anúncios que ainda não aceitam reservas. Sem ele o campo
