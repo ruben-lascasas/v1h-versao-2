@@ -268,7 +268,12 @@ const TopbarComponent = props => {
     });
   };
 
-  const showCreateListingsLink = showCreateListingLinkForUser(config, currentUser);
+  // Também depende do utilizador: o servidor mostrava "Publicar um novo
+  // anúncio" e o browser escondia-o a quem não pode publicar, logo na hidratação.
+  const showCreateListingsLink = showCreateListingLinkForUser(
+    config,
+    montado ? currentUser : null
+  );
   const { customer: isCustomer, provider: isProvider } = getCurrentUserTypeRoles(
     config,
     currentUser
