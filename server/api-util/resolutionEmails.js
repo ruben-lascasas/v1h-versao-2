@@ -14,6 +14,7 @@
  */
 
 const { Resend } = require('resend');
+const layoutComum = require('./emailLayout');
 const { mailFrom, isEnglish, t } = require('./emailSender');
 const { TIPOS } = require('./resolutionCase');
 
@@ -25,17 +26,14 @@ const rotuloTipo = (chave, en) => {
   return en ? tipo.labelEN : tipo.label;
 };
 
-const moldura = (titulo, corpo, botaoTexto, botaoUrl) => `
-<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#2E2E2E">
-  <h1 style="font-size:20px;margin:0 0 16px">${titulo}</h1>
-  ${corpo}
-  <p style="margin:26px 0 0">
-    <a href="${botaoUrl}" style="display:inline-block;padding:12px 22px;background:#2E2E2E;color:#fff;text-decoration:none;border-radius:6px;font-size:14px;font-weight:bold">${botaoTexto}</a>
-  </p>
-  <p style="margin-top:28px;font-size:12px;color:#8a8178">
-    Venue1Hub — Centro de Resolução
-  </p>
-</div>`;
+// A moldura é a comum a todos os emails (emailLayout.js).
+const moldura = (titulo, corpo, botaoTexto, botaoUrl, en = false) =>
+  layoutComum.moldura({
+    en,
+    titulo,
+    corpo: `${corpo}${layoutComum.botao(botaoUrl, botaoTexto)}`,
+    rodape: en ? 'Venue1Hub — Resolution Centre' : 'Venue1Hub — Centro de Resolução',
+  });
 
 /**
  * Carrega a outra parte da reserva, para lhe escrever.
@@ -119,7 +117,8 @@ const avisarCasoAberto = async (sdk, { destinatarioId, txId, caso }) => {
       t(d.en, 'Caso aberto no Centro de Resolução', 'Case opened in the Resolution Centre'),
       corpo,
       t(d.en, 'Ver o caso e responder', 'View the case and reply'),
-      url
+      url,
+      d.en
     ),
   });
 };
@@ -147,7 +146,8 @@ const avisarResposta = async (sdk, { destinatarioId, txId }) => {
       t(d.en, 'Resposta recebida', 'Reply received'),
       corpo,
       t(d.en, 'Ver a resposta', 'View the reply'),
-      url
+      url,
+      d.en
     ),
   });
 };
@@ -188,7 +188,8 @@ const avisarDecisao = async (sdk, { destinatarioId, txId, caso }) => {
       t(d.en, 'Decisão do Centro de Resolução', 'Resolution Centre decision'),
       corpo,
       t(d.en, 'Ver a decisão', 'View the decision'),
-      url
+      url,
+      d.en
     ),
   });
 };
@@ -237,7 +238,8 @@ const avisarPrazoExpirado = async (sdk, { destinatarioId, txId, caso }) => {
       t(d.en, 'Caso em análise pela Venue1Hub', 'Case under review by Venue1Hub'),
       corpo,
       t(d.en, 'Ver o caso', 'View the case'),
-      url
+      url,
+      d.en
     ),
   });
 };

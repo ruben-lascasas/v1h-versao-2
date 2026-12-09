@@ -26,6 +26,7 @@
  */
 
 const cron = require('node-cron');
+const L = require('../api-util/emailLayout');
 const { Resend } = require('resend');
 const { mailFrom } = require('../api-util/emailSender');
 const { getIntegrationSdk } = require('../api-util/sdk');
@@ -93,28 +94,32 @@ const avisarAdmin = async escalados => {
   const apiKey = process.env.RESEND_API_KEY;
   if (!para.length || !apiKey || escalados.length === 0) return false;
 
-  const linhas = escalados
-    .map(
-      e =>
-        `<li style="margin-bottom:8px"><a href="${ROOT_URL()}/reserva/${e.txId}/resolucao">${
-          e.txId
-        }</a> — sem resposta de ${e.respondePor}</li>`
-    )
-    .join('');
-
   try {
     const resend = new Resend(apiKey);
-    await resend.emails.send({
+    const envio = await resend.emails.send({
       from: mailFrom('Resolução'),
       to: para,
-      subject: `${escalados.length} caso(s) à espera de decisão`,
-      html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#2E2E2E">
-        <h1 style="font-size:18px">Prazo de resposta terminado</h1>
-        <p>Passaram para análise da Venue1Hub por falta de resposta dentro do prazo:</p>
-        <ul style="padding-left:18px">${linhas}</ul>
-        <p style="font-size:13px;color:#6b645c">Nenhum valor foi movimentado. A decisão e a eventual devolução são feitas à mão.</p>
-      </div>`,
+      subject: `${escalados.length} ${escalados.length === 1 ? 'caso' : 'casos'} à espera de decisão`,
+      html: L.moldura({
+        titulo: 'Prazo de resposta terminado',
+        corpo:
+          L.p('Passaram para análise da Venue1Hub por falta de resposta dentro do prazo:') +
+          L.listaDeLigacoes(
+            escalados.map(e => ({
+              titulo: e.txId,
+              url: `${ROOT_URL()}/reserva/${e.txId}/resolucao`,
+              detalhe: `Sem resposta de ${e.respondePor}`,
+            }))
+          ) +
+          L.p(
+            '<span style="font-size:13px;">Nenhum valor foi movimentado. A decisão e a eventual devolução são feitas à mão.</span>'
+          ),
+      }),
     });
+    if (envio?.error) {
+      console.error('[resolução-prazo] o Resend recusou o aviso:', envio.error.message || envio.error);
+      return false;
+    }
     return true;
   } catch (e) {
     console.error('[resolução-prazo] aviso ao administrador falhou:', e?.message || e);

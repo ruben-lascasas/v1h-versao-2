@@ -22,6 +22,7 @@
  */
 
 const { Resend } = require('resend');
+const layoutComum = require('./emailLayout');
 const { mailFrom, adminEmail, isEnglish, t } = require('./emailSender');
 
 const ROOT_URL = () =>
@@ -34,48 +35,16 @@ const escapeHtml = str =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const envolver = (en, titulo, blocos) => `<!DOCTYPE html>
-<html lang="${en ? 'en' : 'pt'}">
-<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
-<body style="margin:0;padding:24px;background:#F5F0EB;font-family:Arial,Helvetica,sans-serif;">
-  <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:10px;padding:32px;">
-    <h1 style="margin:0 0 16px;font-size:20px;color:#2E2E2E;">${escapeHtml(titulo)}</h1>
-    ${blocos}
-    <p style="margin:32px 0 0;font-size:12px;color:#9a938a;line-height:1.6;">
-      Venue1Hub · ${t(
-        en,
-        'esta mensagem foi enviada automaticamente.',
-        'this message was sent automatically.'
-      )}
-    </p>
-  </div>
-</body>
-</html>`;
+// A moldura é a comum a todos os emails (emailLayout.js).
+const envolver = (en, titulo, blocos) =>
+  layoutComum.moldura({ en, titulo, corpo: blocos });
 
-const p = texto =>
-  `<p style="margin:0 0 14px;font-size:15px;color:#555;line-height:1.65;">${texto}</p>`;
+const p = layoutComum.p;
 
-const botao = (href, texto) =>
-  `<p style="margin:24px 0 0;">
-     <a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 22px;background:#2E2E2E;
-        color:#ffffff;text-decoration:none;border-radius:4px;font-size:14px;font-weight:bold;">
-       ${escapeHtml(texto)}
-     </a>
-   </p>`;
+const botao = layoutComum.botao;
 
 /** Quadro com os dados da reserva. É o que a pessoa vai reler daqui a um mês. */
-const ficha = linhas => `
-  <table style="width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14px;color:#2E2E2E;">
-    ${linhas
-      .filter(l => l[1])
-      .map(
-        ([rotulo, valor]) => `<tr>
-          <td style="padding:7px 0;color:#8a8178;width:40%;">${escapeHtml(rotulo)}</td>
-          <td style="padding:7px 0;font-weight:bold;">${escapeHtml(valor)}</td>
-        </tr>`
-      )
-      .join('')}
-  </table>`;
+const ficha = layoutComum.ficha;
 
 const dinheiro = money =>
   money && typeof money.amount === 'number'
@@ -322,7 +291,7 @@ const alertaAoAdmin = async d => {
       ['Cliente paga', d.payin],
       ['Anfitrião recebe', d.payout],
       ['Comissão', d.comissao],
-      ['Transacção', d.txId],
+      ['Transação', d.txId],
     ]) + p('O anfitrião ainda tem de aceitar. Até lá não é cobrado nada.');
 
   return enviar({

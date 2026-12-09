@@ -1,5 +1,6 @@
 const { Resend } = require('resend');
 const { mailFrom, adminEmail } = require('../api-util/emailSender');
+const L = require('../api-util/emailLayout');
 
 /**
  * POST /api/feedback
@@ -38,40 +39,42 @@ module.exports = async (req, res) => {
   try {
     const resend = new Resend(apiKey);
 
-    const safeName = (name || '(anónimo)').replace(/</g, '&lt;');
-    const safeSubject = (subject || '(sem assunto)').replace(/</g, '&lt;');
-    const safeMessage = (message || '').replace(/</g, '&lt;');
 
-    const safeEmail = (email || '').replace(/</g, '&lt;');
-    const safeSatisfaction = (satisfaction || '').replace(/</g, '&lt;');
-    const safeCategory = (category || '').replace(/</g, '&lt;');
     const ratingStars = Number.isFinite(Number(rating)) && Number(rating) > 0
       ? `${Number(rating)}/5 ★`
       : '—';
 
-    await resend.emails.send({
+    const envio = await resend.emails.send({
       from: mailFrom('Feedback'),
       reply_to: email,
       to: [recipient],
-      subject: `[Venue1Hub - Feedback] ${safeSubject}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #BAA38A; border-bottom: 2px solid #BAA38A; padding-bottom: 12px;">Novo feedback recebido</h2>
-          <table style="width:100%; border-collapse:collapse; margin-top:16px;">
-            <tr><td style="padding:8px 0; color:#666; width:140px;"><strong>Satisfação:</strong></td><td style="padding:8px 0;">${safeSatisfaction || '—'}</td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Categoria:</strong></td><td style="padding:8px 0;">${safeCategory || '—'}</td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Recomendação (NPS):</strong></td><td style="padding:8px 0;">${ratingStars}</td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Email:</strong></td><td style="padding:8px 0;"><a href="mailto:${safeEmail}" style="color:#BAA38A;">${safeEmail}</a></td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Data:</strong></td><td style="padding:8px 0;">${new Date().toLocaleString('pt-PT')}</td></tr>
-          </table>
-          <div style="margin-top:24px; padding:16px; background:#faf6f0; border-left:4px solid #BAA38A; border-radius:2px;">
-            <p style="margin:0 0 8px 0; color:#666; font-size:13px;"><strong>Mensagem:</strong></p>
-            <p style="margin:0; color:#2E2E2E; line-height:1.6; white-space:pre-wrap;">${safeMessage}</p>
-          </div>
-          <p style="margin-top:24px; font-size:12px; color:#999;">Pode responder diretamente a este email para contactar o utilizador.</p>
-        </div>
-      `,
+      subject: `[Feedback] ${subject || '(sem assunto)'}`,
+      html: L.moldura({
+        titulo: 'Novo feedback',
+        preheader: subject || 'Novo feedback',
+        corpo:
+          L.ficha([
+            ['Satisfação', satisfaction || '—'],
+            ['Categoria', category || '—'],
+            ['Recomendação', ratingStars],
+            ['Email', email || '—'],
+            [
+              'Data',
+              new Date().toLocaleString('pt-PT', {
+                timeZone: 'Europe/Lisbon',
+                dateStyle: 'short',
+                timeStyle: 'short',
+              }),
+            ],
+          ]) +
+          L.caixa(L.escapeHtml(message || '').replace(/\n/g, '<br />')) +
+          L.p('<span style="font-size:13px;">Pode responder diretamente a este email.</span>'),
+      }),
     });
+    if (envio?.error) {
+      console.error('[Feedback] o Resend recusou:', envio.error.message || envio.error);
+      return res.status(500).json({ error: 'Erro ao enviar o feedback. Tente novamente.' });
+    }
 
     return res.status(200).json({ success: true });
   } catch (err) {

@@ -510,7 +510,7 @@
   "EditListingWizard.tabLabelPricingAndStock": "Preço e stock",
   "EditListingWizard.tabLabelStyle": "Estilo",
   "EmailVerificationForm.finishAccountSetup": "Precisamos de lhe enviar notificações por email. Para isso, por favor verifique o seu endereço de email {email}.",
-  "EmailVerificationForm.noPendingText": "Está tudo pronto. O seu endereço de email actual é {email}. {lineBreak} Tenha um excelente dia!",
+  "EmailVerificationForm.noPendingText": "Está tudo pronto. O seu endereço de email atual é {email}. {lineBreak} Tenha um excelente dia!",
   "EmailVerificationForm.noPendingTitle": "Não tem nenhum endereço de email pendente, {name}.",
   "EmailVerificationForm.successButtonText": "Continuar a explorar",
   "EmailVerificationForm.successText": "Está tudo pronto. Tenha um excelente dia!",

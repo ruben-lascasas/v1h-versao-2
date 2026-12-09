@@ -84,7 +84,7 @@ describe('email', () => {
     expect(subject).toBe('O seu resumo de julho de 2026');
     expect(html).toContain('Olá Rúben,');
     expect(html).toContain('Reservas');
-    expect(html).toContain('Ticket médio');
+    expect(html).toContain('Valor médio por reserva');
     expect(html).toContain('Sala Azul');
   });
 
@@ -93,7 +93,7 @@ describe('email', () => {
     expect(subject).toBe('Your July 2026 summary');
     expect(html).toContain('Hi Ruben,');
     expect(html).toContain('Average booking');
-    expect(html).not.toContain('Ticket médio');
+    expect(html).not.toContain('Valor médio por reserva');
   });
 
   it('aguenta um anfitrião sem primeiro nome', () => {

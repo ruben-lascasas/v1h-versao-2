@@ -13,6 +13,7 @@
  */
 
 const { Resend } = require('resend');
+const layoutComum = require('./emailLayout');
 const { mailFrom, isEnglish, t } = require('./emailSender');
 
 const ROOT_URL = () => (process.env.REACT_APP_MARKETPLACE_ROOT_URL || '').replace(/\/$/, '');
@@ -24,38 +25,15 @@ const escapeHtml = str =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
-const envolver = (en, titulo, blocos) => `<!DOCTYPE html>
-<html lang="${en ? 'en' : 'pt'}">
-<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
-<body style="margin:0;padding:24px;background:#F5F0EB;font-family:Arial,Helvetica,sans-serif;">
-  <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:10px;padding:32px;">
-    <h1 style="margin:0 0 16px;font-size:20px;color:#2E2E2E;">${escapeHtml(titulo)}</h1>
-    ${blocos}
-    <p style="margin:32px 0 0;font-size:12px;color:#9a938a;line-height:1.6;">
-      Venue1Hub · ${t(
-        en,
-        'esta mensagem foi enviada automaticamente.',
-        'this message was sent automatically.'
-      )}
-    </p>
-  </div>
-</body>
-</html>`;
+// A moldura é a comum a todos os emails (emailLayout.js).
+const envolver = (en, titulo, blocos) =>
+  layoutComum.moldura({ en, titulo, corpo: blocos });
 
-const p = texto =>
-  `<p style="margin:0 0 14px;font-size:15px;color:#555;line-height:1.65;">${texto}</p>`;
+const p = layoutComum.p;
 
-const botao = (href, texto) =>
-  `<p style="margin:24px 0 0;">
-     <a href="${escapeHtml(href)}" style="display:inline-block;padding:12px 22px;background:#2E2E2E;
-        color:#ffffff;text-decoration:none;border-radius:4px;font-size:14px;font-weight:bold;">
-       ${escapeHtml(texto)}
-     </a>
-   </p>`;
+const botao = layoutComum.botao;
 
-const citar = texto =>
-  `<p style="margin:0 0 14px;padding:12px 14px;background:#FCF2EE;border-left:3px solid #C98C7A;
-      font-size:14px;color:#8E3220;line-height:1.6;">${escapeHtml(texto)}</p>`;
+const citar = texto => layoutComum.caixa(escapeHtml(texto), { tom: 'alerta' });
 
 const enviar = async ({ to, subject, html }) => {
   const apiKey = process.env.RESEND_API_KEY;

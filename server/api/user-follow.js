@@ -1,5 +1,6 @@
 const { Resend } = require('resend');
 const { mailFrom } = require('../api-util/emailSender');
+const L = require('../api-util/emailLayout');
 const { getSdk, getIntegrationSdk } = require('../api-util/sdk');
 
 /**
@@ -27,35 +28,35 @@ const MAX_UNSEEN_ALERTS = 50;
 const ROOT_URL = process.env.REACT_APP_MARKETPLACE_ROOT_URL || 'https://venue1hub.com';
 
 const buildEmail = (targetProfile, fanName, fanUserId, locale) => {
-  const isEN = locale && locale.toLowerCase().startsWith('en');
-  const name = targetProfile?.firstName || (isEN ? 'there' : 'olá');
-  const safeFanName = String(fanName || (isEN ? 'A user' : 'Um utilizador')).replace(/</g, '&lt;');
-  const fanUrl = `${ROOT_URL}/u/${fanUserId}`;
+  const en = !!(locale && locale.toLowerCase().startsWith('en'));
+  const nome = targetProfile?.firstName;
+  const fa = String(fanName || L.t(en, 'Um utilizador', 'A user'));
+  const urlFa = `${L.raiz()}/u/${fanUserId}`;
 
-  const subject = isEN
-    ? `[Venue1Hub] ${safeFanName} started following you`
-    : `[Venue1Hub] ${safeFanName} começou a seguir-te`;
+  const subject = en ? `${fa} started following you` : `${fa} começou a segui-lo`;
 
-  const html = isEN
-    ? `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">You have a new follower</h2>
-        <p>Hi ${name},</p>
-        <p><a href="${fanUrl}" style="color:#5C3317;font-weight:600;">${safeFanName}</a> just started following you on Venue1Hub.</p>
-        <p style="margin-top:24px;"><a href="${fanUrl}" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">View profile</a></p>
-        <p style="margin-top:32px;font-size:12px;color:#999;">You'll only receive this email once per follower in a 24h window — no spam from people toggling follow on and off.</p>
-      </div>
-    `
-    : `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">Tens um novo seguidor</h2>
-        <p>Olá ${name},</p>
-        <p>O(A) <a href="${fanUrl}" style="color:#5C3317;font-weight:600;">${safeFanName}</a> começou a seguir-te na Venue1Hub.</p>
-        <p style="margin-top:24px;"><a href="${fanUrl}" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">Ver perfil</a></p>
-        <p style="margin-top:32px;font-size:12px;color:#999;">Só recebes este email uma vez por seguidor em cada 24h — sem spam se alguém andar a alternar follow/unfollow.</p>
-      </div>
-    `;
+  const corpo =
+    L.p(L.saudacao(en, nome)) +
+    L.p(
+      en
+        ? `<a href="${L.escapeHtml(urlFa)}" style="color:${L.COR.texto};font-weight:bold;">${L.escapeHtml(fa)}</a> started following you on Venue1Hub.`
+        : `<a href="${L.escapeHtml(urlFa)}" style="color:${L.COR.texto};font-weight:bold;">${L.escapeHtml(fa)}</a> começou a segui-lo na Venue1Hub.`
+    ) +
+    L.botao(urlFa, L.t(en, 'Ver o perfil', 'View profile')) +
+    L.p(
+      `<span style="font-size:13px;">${L.t(
+        en,
+        'Só recebe este aviso uma vez por pessoa em cada 24 horas.',
+        'You only get this notice once per person in any 24 hours.'
+      )}</span>`
+    );
 
+  const html = L.moldura({
+    en,
+    titulo: L.t(en, 'Tem um novo seguidor', 'You have a new follower'),
+    corpo,
+    preheader: subject,
+  });
   return { subject, html };
 };
 
@@ -216,3 +217,6 @@ module.exports = async (req, res) => {
     count: nextFollowedBy.length,
   });
 };
+
+// Para as pré-visualizações e os testes.
+module.exports.buildEmail = buildEmail;

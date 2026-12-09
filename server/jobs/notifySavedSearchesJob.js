@@ -6,6 +6,7 @@
  */
 
 const cron = require('node-cron');
+const L = require('../api-util/emailLayout');
 const { Resend } = require('resend');
 const { mailFrom } = require('../api-util/emailSender');
 const { getIntegrationSdk } = require('../api-util/sdk');
@@ -56,49 +57,46 @@ const fetchNewListings = async (sdk, savedSearch, sinceISO) => {
 };
 
 const buildEmail = (user, entry, listings, locale) => {
-  const isEN = locale && locale.toLowerCase().startsWith('en');
-  const name = user?.attributes?.profile?.firstName || (isEN ? 'there' : 'olá');
-  const rows = listings
-    .slice(0, 6)
-    .map(l => {
-      const title = (l?.attributes?.title || '').replace(/</g, '&lt;');
-      const slug = (l?.attributes?.title || 'listing')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/\p{M}/gu, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-      const url = `${ROOT_URL}/l/${slug}/${l.id.uuid}`;
-      const price = l?.attributes?.price?.amount
-        ? ` — ${(l.attributes.price.amount / 100).toFixed(2)}€`
-        : '';
-      return `<li style="padding:8px 0;border-bottom:1px solid #f1ece4;"><a href="${url}" style="color:#5C3317;text-decoration:none;font-weight:600;">${title}</a><span style="color:#7C6350;">${price}</span></li>`;
-    })
-    .join('');
-  const subject = isEN
-    ? `[Venue1Hub] ${listings.length} new ${listings.length === 1 ? 'result' : 'results'} for "${entry.label}"`
-    : `[Venue1Hub] ${listings.length} ${listings.length === 1 ? 'novo resultado' : 'novos resultados'} para "${entry.label}"`;
-  const html = isEN
-    ? `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">New results for your saved search</h2>
-        <p>Hi ${name},</p>
-        <p>${listings.length} new ${listings.length === 1 ? 'listing matches' : 'listings match'} <strong>"${entry.label}"</strong> on Venue1Hub.</p>
-        <ul style="list-style:none;padding:0;margin:16px 0;">${rows}</ul>
-        <p style="margin-top:24px;"><a href="${ROOT_URL}${entry.url}" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">See all results</a></p>
-        <p style="margin-top:32px;font-size:12px;color:#999;">Manage your saved searches at <a href="${ROOT_URL}/pesquisas-guardadas" style="color:#BAA38A;">Saved searches</a>.</p>
-      </div>
-    `
-    : `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">Novos resultados na tua pesquisa guardada</h2>
-        <p>Olá ${name},</p>
-        <p>Há ${listings.length} ${listings.length === 1 ? 'novo anúncio' : 'novos anúncios'} para <strong>"${entry.label}"</strong> na Venue1Hub.</p>
-        <ul style="list-style:none;padding:0;margin:16px 0;">${rows}</ul>
-        <p style="margin-top:24px;"><a href="${ROOT_URL}${entry.url}" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">Ver todos os resultados</a></p>
-        <p style="margin-top:32px;font-size:12px;color:#999;">Gere as tuas pesquisas guardadas em <a href="${ROOT_URL}/pesquisas-guardadas" style="color:#BAA38A;">Pesquisas guardadas</a>.</p>
-      </div>
-    `;
+  const en = !!(locale && locale.toLowerCase().startsWith('en'));
+  const nome = user?.attributes?.profile?.firstName;
+  const n = listings.length;
+
+  const itens = listings.slice(0, 6).map(l => {
+    const amount = l?.attributes?.price?.amount;
+    return {
+      titulo: l?.attributes?.title || L.t(en, 'Anúncio', 'Listing'),
+      url: L.urlAnuncio(l.id.uuid, l?.attributes?.title),
+      detalhe: amount ? `${(amount / 100).toFixed(2).replace('.', ',')} €` : '',
+    };
+  });
+
+  const subject = en
+    ? `${n} new ${n === 1 ? 'result' : 'results'} for "${entry.label}"`
+    : `${n} ${n === 1 ? 'novo resultado' : 'novos resultados'} para "${entry.label}"`;
+
+  const corpo =
+    L.p(L.saudacao(en, nome)) +
+    L.p(
+      en
+        ? `${n} new ${n === 1 ? 'listing matches' : 'listings match'} <strong>"${L.escapeHtml(entry.label)}"</strong>.`
+        : `Há ${n} ${n === 1 ? 'anúncio novo' : 'anúncios novos'} para <strong>"${L.escapeHtml(entry.label)}"</strong>.`
+    ) +
+    L.listaDeLigacoes(itens) +
+    L.botao(`${L.raiz()}${entry.url}`, L.t(en, 'Ver todos os resultados', 'See all results')) +
+    L.p(
+      `<span style="font-size:13px;">${L.t(
+        en,
+        `Pode gerir as suas pesquisas guardadas em <a href="${L.raiz()}/pesquisas-guardadas" style="color:${L.COR.texto};">Pesquisas guardadas</a>.`,
+        `You can manage your saved searches in <a href="${L.raiz()}/pesquisas-guardadas" style="color:${L.COR.texto};">Saved searches</a>.`
+      )}</span>`
+    );
+
+  const html = L.moldura({
+    en,
+    titulo: L.t(en, 'Novos resultados na sua pesquisa guardada', 'New results for your saved search'),
+    corpo,
+    preheader: subject,
+  });
   return { subject, html };
 };
 
@@ -196,4 +194,4 @@ const start = () => {
   }
 };
 
-module.exports = { start, runOnce };
+module.exports = { start, runOnce, buildEmail };

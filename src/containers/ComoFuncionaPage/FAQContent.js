@@ -309,7 +309,7 @@ const FAQ_PT = [
         q: 'Como elimino a minha conta e os meus dados?',
         a: (
           <>
-            <p>Pode pedir a eliminação da sua conta a qualquer momento em <strong>Configurações da conta → Eliminar conta</strong>. A eliminação é processada nos termos do Artigo 17.º do RGPD (direito a ser esquecido), salvo quando a conservação seja exigida por lei (por exemplo, dados fiscais associados a reservas concluídas). Para qualquer dúvida sobre o processo, contacte <strong>admin@v1h.net</strong>.</p>
+            <p>Pode pedir a eliminação da sua conta a qualquer momento em <strong>Configurações da conta → Eliminar conta</strong>. A eliminação é processada nos termos do Artigo 17.º do RGPD (direito a ser esquecido), salvo quando a conservação seja exigida por lei (por exemplo, dados fiscais associados a reservas concluídas). Para qualquer dúvida sobre o processo, contacte <strong>mail@venue1hub.com</strong>.</p>
           </>
         ),
       },
@@ -317,7 +317,7 @@ const FAQ_PT = [
         q: 'Posso obter uma cópia dos meus dados?',
         a: (
           <>
-            <p>Sim. Tem o direito de pedir uma cópia dos dados pessoais que tratamos sobre si, num formato estruturado e legível por máquina, nos termos do Artigo 20.º do RGPD (direito à portabilidade). Envie o pedido para <strong>admin@v1h.net</strong> a partir do email associado à sua conta. Respondemos no prazo máximo de 30 dias.</p>
+            <p>Sim. Tem o direito de pedir uma cópia dos dados pessoais que tratamos sobre si, num formato estruturado e legível por máquina, nos termos do Artigo 20.º do RGPD (direito à portabilidade). Envie o pedido para <strong>mail@venue1hub.com</strong> a partir do email associado à sua conta. Respondemos no prazo máximo de 30 dias.</p>
           </>
         ),
       },
@@ -643,7 +643,7 @@ const FAQ_EN = [
         q: 'How do I delete my account and my data?',
         a: (
           <>
-            <p>You can request the deletion of your account at any time in <strong>Account settings → Delete account</strong>. Deletion is processed under Article 17 GDPR (right to be forgotten), except where retention is legally required (for example, tax records linked to completed bookings). For any question about the process, contact <strong>admin@v1h.net</strong>.</p>
+            <p>You can request the deletion of your account at any time in <strong>Account settings → Delete account</strong>. Deletion is processed under Article 17 GDPR (right to be forgotten), except where retention is legally required (for example, tax records linked to completed bookings). For any question about the process, contact <strong>mail@venue1hub.com</strong>.</p>
           </>
         ),
       },
@@ -651,7 +651,7 @@ const FAQ_EN = [
         q: 'Can I get a copy of my data?',
         a: (
           <>
-            <p>Yes. You have the right to request a copy of the personal data we process about you, in a structured, machine-readable format, under Article 20 GDPR (right to data portability). Send the request to <strong>admin@v1h.net</strong> from the email associated with your account. We respond within 30 days at most.</p>
+            <p>Yes. You have the right to request a copy of the personal data we process about you, in a structured, machine-readable format, under Article 20 GDPR (right to data portability). Send the request to <strong>mail@venue1hub.com</strong> from the email associated with your account. We respond within 30 days at most.</p>
           </>
         ),
       },

@@ -63,7 +63,7 @@ const activateDestaque = async session => {
     },
   });
 
-  console.log(`[stripe-webhook] destaque activo → ${listingId}`);
+  console.log(`[stripe-webhook] destaque ativo → ${listingId}`);
 
   // Confirmação por email. Best-effort: o destaque já está activo, e uma
   // falha de correio não pode fazer o Stripe repetir o evento.

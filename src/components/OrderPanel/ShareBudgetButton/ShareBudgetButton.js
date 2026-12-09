@@ -39,7 +39,7 @@ const STRINGS = {
     priceTitle: 'Detalhe de Preço',
     estimatedTotal: 'Total estimado',
     disclaimer: 'Este orçamento é uma estimativa e está sujeito a confirmação de disponibilidade.',
-    contact: 'Para efectuar a reserva aceda a <strong>venue1hub.com</strong> ou contacte <strong>admin@v1h.net</strong>.',
+    contact: 'Para efetuar a reserva aceda a <strong>venue1hub.com</strong> ou contacte <strong>mail@venue1hub.com</strong>.',
     lineItems: {
       'line-item/hour': 'Reserva por hora',
       'line-item/day': 'Reserva por dia',
@@ -61,7 +61,7 @@ const STRINGS = {
     priceTitle: 'Price Breakdown',
     estimatedTotal: 'Estimated total',
     disclaimer: 'This quote is an estimate and is subject to availability confirmation.',
-    contact: 'To make a booking visit <strong>venue1hub.com</strong> or contact <strong>admin@v1h.net</strong>.',
+    contact: 'To make a booking visit <strong>venue1hub.com</strong> or contact <strong>mail@venue1hub.com</strong>.',
     lineItems: {
       'line-item/hour': 'Hourly booking',
       'line-item/day': 'Daily booking',

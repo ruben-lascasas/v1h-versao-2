@@ -33,6 +33,7 @@
  */
 
 const cron = require('node-cron');
+const L = require('../api-util/emailLayout');
 const { Resend } = require('resend');
 const { enviarEmail, isEnglish, t } = require('../api-util/emailSender');
 const { getIntegrationSdk } = require('../api-util/sdk');
@@ -107,34 +108,30 @@ const emailDeInteresse = ({ nome, anuncio, vistas, favoritos, en }) => ({
     `Houve interesse em "${anuncio}" — falta a verificação`,
     `There was interest in "${anuncio}" — verification pending`
   ),
-  html: `
-  <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;line-height:1.6;">
-    <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;margin-bottom:24px;">
-      ${t(en, 'Há quem esteja a ver o seu espaço', 'People are looking at your space')}
-    </h2>
-    <p style="margin:0 0 16px;">${t(en, `Olá ${nome},`, `Hi ${nome},`)}</p>
-    <p style="margin:0 0 16px;">
-      ${t(en, 'Desde o último aviso,', 'Since we last wrote,')}
-      <strong>${frasePro({ vistas, favoritos, en })}</strong>
-      ${t(en, 'em', 'on')} <strong>${anuncio}</strong>.
-    </p>
-    <p style="margin:0 0 16px;">
-      ${t(
-        en,
-        'Neste momento não podem reservar nem enviar-lhe mensagem: isso só abre quando a conta estiver verificada. São alguns documentos, e demora o tempo de os fotografar.',
-        'Right now they cannot book it or message you: that only opens once your account is verified. It is a few documents, and it takes as long as photographing them.'
-      )}
-    </p>
-    <p style="margin:24px 0;">
-      <a href="${ROOT_URL.replace(
-        /\/$/,
-        ''
-      )}/verificacao" style="background:#2E2E2E;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;display:inline-block;">
-        ${t(en, 'Concluir verificação', 'Complete verification')}
-      </a>
-    </p>
-    <p style="margin:32px 0 0;font-size:13px;color:#7C6350;">Venue1Hub</p>
-  </div>`,
+  html: L.moldura({
+    en,
+    titulo: t(en, 'Há quem esteja a ver o seu espaço', 'People are looking at your space'),
+    corpo:
+      L.p(t(en, `Olá ${nome},`, `Hi ${nome},`)) +
+      L.p(
+        `${t(en, 'Desde o último aviso,', 'Since we last wrote,')} <strong>${frasePro({
+          vistas,
+          favoritos,
+          en,
+        })}</strong> ${t(en, 'em', 'on')} <strong>${anuncio}</strong>.`
+      ) +
+      L.p(
+        t(
+          en,
+          'Neste momento não podem reservar nem enviar-lhe mensagem: isso só fica disponível quando a conta estiver verificada. São alguns documentos, e demora o tempo de os fotografar.',
+          'Right now they cannot book it or message you: that only opens once your account is verified. It is a few documents, and it takes as long as photographing them.'
+        )
+      ) +
+      L.botao(
+        `${ROOT_URL.replace(/\/$/, '')}/verificacao`,
+        t(en, 'Concluir verificação', 'Complete verification')
+      ),
+  }),
 });
 
 /**
@@ -234,4 +231,4 @@ const start = () => {
   console.log(`[interesse] agendado (${expressao})`);
 };
 
-module.exports = { start, correr, frasePro };
+module.exports = { start, correr, frasePro, emailDeInteresse };

@@ -1,5 +1,6 @@
 const { Resend } = require('resend');
 const { mailFrom, adminEmail } = require('../api-util/emailSender');
+const L = require('../api-util/emailLayout');
 
 /**
  * POST /api/contact
@@ -31,27 +32,32 @@ module.exports = async (req, res) => {
   try {
     const resend = new Resend(apiKey);
 
-    await resend.emails.send({
+    // O nome, o assunto e a mensagem vêm do formulário: tudo escapado.
+    const envio = await resend.emails.send({
       from: mailFrom('Contacto'),
       reply_to: email,
       to: [recipient],
-      subject: `[Venue1Hub - Contacto] ${subject}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #1a1a1a; border-bottom: 2px solid #BAA38A; padding-bottom: 12px;">Nova mensagem de contacto</h2>
-          <table style="width:100%; border-collapse:collapse; margin-top:16px;">
-            <tr><td style="padding:8px 0; color:#666; width:100px;"><strong>Nome:</strong></td><td style="padding:8px 0;">${name}</td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Email:</strong></td><td style="padding:8px 0;"><a href="mailto:${email}" style="color:#BAA38A;">${email}</a></td></tr>
-            ${phone ? `<tr><td style="padding:8px 0; color:#666;"><strong>Telefone:</strong></td><td style="padding:8px 0;">${phonePrefix || '+351'} ${phone}</td></tr>` : ''}
-            <tr><td style="padding:8px 0; color:#666;"><strong>Assunto:</strong></td><td style="padding:8px 0;">${subject}</td></tr>
-          </table>
-          <div style="margin-top:24px; padding:16px; background:#f9f7f5; border-left:4px solid #BAA38A; border-radius:2px;">
-            <p style="margin:0; color:#2E2E2E; line-height:1.6; white-space:pre-wrap;">${message}</p>
-          </div>
-          <p style="margin-top:24px; font-size:12px; color:#999;">Mensagem enviada através do formulário de contacto da Venue1Hub</p>
-        </div>
-      `,
+      subject: `[Contacto] ${subject}`,
+      html: L.moldura({
+        titulo: 'Nova mensagem de contacto',
+        preheader: `${name}: ${subject}`,
+        corpo:
+          L.ficha([
+            ['Nome', name],
+            ['Email', email],
+            ['Telefone', phone ? `${phonePrefix || '+351'} ${phone}` : null],
+            ['Assunto', subject],
+          ]) +
+          L.caixa(L.escapeHtml(message || '').replace(/\n/g, '<br />')) +
+          L.p('<span style="font-size:13px;">Pode responder diretamente a este email.</span>'),
+      }),
     });
+    // O Resend recusa sem lançar exceção: sem isto a pessoa via "enviado" e a
+    // mensagem perdia-se.
+    if (envio?.error) {
+      console.error('[ContactForm] o Resend recusou:', envio.error.message || envio.error);
+      return res.status(500).json({ error: 'Erro ao enviar a mensagem. Tente novamente.' });
+    }
 
     return res.status(200).json({ success: true });
   } catch (err) {

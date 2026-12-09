@@ -8,11 +8,12 @@
  * Enviado pelo webhook, depois de o pagamento estar confirmado — nunca a partir
  * do regresso do Checkout, que não prova pagamento nenhum.
  *
- * Best-effort: o destaque já está activo quando isto corre, por isso uma falha
+ * Best-effort: o destaque já está ativo quando isto corre, por isso uma falha
  * de correio não pode fazer o Stripe repetir o evento.
  */
 
 const { Resend } = require('resend');
+const L = require('./emailLayout');
 const { mailFrom, isEnglish, t } = require('./emailSender');
 
 const ROOT_URL = () => (process.env.REACT_APP_MARKETPLACE_ROOT_URL || '').replace(/\/$/, '');
@@ -44,87 +45,50 @@ const formatarTotal = (session, en) => {
   }
 };
 
-const construir = ({ nome, titulo, total, en }) => {
+const construir = ({ nome, titulo, total, en, listingId }) => {
   const dias = DIAS();
-  const safeNome = nome ? escapeHtml(nome) : null;
-  const safeTitulo = escapeHtml(titulo || t(en, 'o seu anúncio', 'your listing'));
-  const saudacao = t(
-    en,
-    `Olá${safeNome ? ' ' + safeNome : ''},`,
-    `Hello${safeNome ? ' ' + safeNome : ''},`
-  );
+  const nomeAnuncio = titulo || t(en, 'o seu anúncio', 'your listing');
 
-  const subject = t(
-    en,
-    `Destaque activo — ${safeTitulo}`,
-    `Feature active — ${safeTitulo}`
-  );
+  // O assunto é texto simples: sem escapar (um "&" apareceria como "&amp;").
+  const subject = t(en, `Destaque ativo: ${nomeAnuncio}`, `Feature active: ${nomeAnuncio}`);
 
-  const html = `<!DOCTYPE html>
-<html lang="${en ? 'en' : 'pt'}">
-<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
-<body style="margin:0;padding:24px;background:#F5F0EB;font-family:Arial,Helvetica,sans-serif;">
-  <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:10px;padding:32px;">
-    <h1 style="margin:0 0 16px;font-size:20px;color:#2E2E2E;">
-      ${t(en, 'O seu anúncio está em destaque', 'Your listing is now featured')}
-    </h1>
-    <p style="margin:0 0 14px;font-size:15px;color:#555;line-height:1.65;">${saudacao}</p>
-    <p style="margin:0 0 14px;font-size:15px;color:#555;line-height:1.65;">
-      ${t(
-        en,
-        `O pagamento foi confirmado e <strong>${safeTitulo}</strong> já aparece na secção de destaques da página principal.`,
-        `Your payment went through and <strong>${safeTitulo}</strong> now appears in the featured section on the home page.`
-      )}
-    </p>
-    <table style="width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;color:#555;">
-      <tr>
-        <td style="padding:8px 12px;background:#F5F0EB;font-weight:bold;width:45%;">
-          ${t(en, 'Anúncio', 'Listing')}
-        </td>
-        <td style="padding:8px 12px;border-bottom:1px solid #eee;">${safeTitulo}</td>
-      </tr>
-      <tr>
-        <td style="padding:8px 12px;background:#F5F0EB;font-weight:bold;">
-          ${t(en, 'Duração', 'Duration')}
-        </td>
-        <td style="padding:8px 12px;border-bottom:1px solid #eee;">
-          ${dias} ${t(en, 'dias', 'days')}
-        </td>
-      </tr>
-      ${
-        total
-          ? `<tr>
-        <td style="padding:8px 12px;background:#F5F0EB;font-weight:bold;">
-          ${t(en, 'Valor pago', 'Amount paid')}
-        </td>
-        <td style="padding:8px 12px;border-bottom:1px solid #eee;">${escapeHtml(total)}</td>
-      </tr>`
-          : ''
-      }
-    </table>
-    <p style="margin:0 0 14px;font-size:15px;color:#555;line-height:1.65;">
-      ${t(
-        en,
-        `É um pagamento único — não há renovação automática. Avisamos por email três dias antes de o destaque terminar.`,
-        `This is a one-off payment — there is no automatic renewal. We'll email you three days before the feature ends.`
-      )}
-    </p>
-    <p style="margin:24px 0 0;">
-      <a href="${ROOT_URL()}/" style="display:inline-block;padding:12px 22px;background:#2E2E2E;
-         color:#ffffff;text-decoration:none;border-radius:4px;font-size:14px;font-weight:bold;">
-        ${t(en, 'Ver o meu anúncio', 'View my listing')}
-      </a>
-    </p>
-    <p style="margin:32px 0 0;font-size:12px;color:#9a938a;line-height:1.6;">
-      Venue1Hub · ${t(
-        en,
-        'esta mensagem foi enviada automaticamente. O recibo do pagamento é enviado pelo Stripe.',
-        'this message was sent automatically. Your payment receipt comes from Stripe.'
-      )}
-    </p>
-  </div>
-</body>
-</html>`;
+  // O botão levava à página inicial. Vai ao anúncio quando sabemos qual é.
+  const destino = listingId ? L.urlAnuncio(listingId, titulo) : `${ROOT_URL()}/listings`;
+
+  const html = L.moldura({
+    en,
+    titulo: t(en, 'O seu anúncio está em destaque', 'Your listing is now featured'),
+    preheader: subject,
+    corpo:
+      L.p(L.saudacao(en, nome)) +
+      L.p(
+        t(
+          en,
+          `O pagamento foi confirmado e <strong>${escapeHtml(nomeAnuncio)}</strong> já aparece na secção de destaques da página principal.`,
+          `Your payment went through and <strong>${escapeHtml(nomeAnuncio)}</strong> now appears in the featured section on the home page.`
+        )
+      ) +
+      L.ficha([
+        [t(en, 'Anúncio', 'Listing'), nomeAnuncio],
+        [t(en, 'Duração', 'Duration'), `${dias} ${t(en, 'dias', 'days')}`],
+        [t(en, 'Valor pago', 'Amount paid'), total || null],
+      ]) +
+      L.p(
+        t(
+          en,
+          'É um pagamento único, sem renovação automática. Avisamos por email três dias antes de o destaque terminar.',
+          "This is a one-off payment with no automatic renewal. We'll email you three days before the feature ends."
+        )
+      ) +
+      L.botao(destino, t(en, 'Ver o meu anúncio', 'View my listing')) +
+      L.p(
+        `<span style="font-size:13px;">${t(
+          en,
+          'O recibo do pagamento é enviado pelo Stripe.',
+          'Your payment receipt comes from Stripe.'
+        )}</span>`
+      ),
+  });
 
   return { subject, html };
 };
@@ -181,6 +145,7 @@ const sendDestaqueConfirmation = async ({ sdk, userId, listingId, session }) => 
     titulo,
     total: formatarTotal(session, en),
     en,
+    listingId,
   });
 
   try {

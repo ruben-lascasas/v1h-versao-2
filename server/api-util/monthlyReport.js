@@ -10,6 +10,7 @@
  */
 
 const { detailedMetrics, isCancelled } = require('./hostMetrics');
+const L = require('./emailLayout');
 
 const MONTHS_PT = [
   'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
@@ -75,64 +76,61 @@ const buildReport = (transactions = [], listingsMap = {}, reference = new Date()
 const renderEmail = (report, locale = 'pt', name = null) => {
   const isEN = String(locale).toLowerCase().startsWith('en');
   const monthName = (isEN ? MONTHS_EN : MONTHS_PT)[report.monthIndex];
-  const greeting = name ? `${isEN ? 'Hi' : 'Olá'} ${name},` : isEN ? 'Hi,' : 'Olá,';
+  const mesAno = isEN
+    ? `${monthName} ${report.year}`
+    : `${monthName.charAt(0).toUpperCase()}${monthName.slice(1)} de ${report.year}`;
 
   const subject = isEN
     ? `Your ${monthName} ${report.year} summary`
     : `O seu resumo de ${monthName} de ${report.year}`;
 
-  const row = (label, value) => `
-    <tr>
-      <td style="padding:8px 0;color:#6B6B6B;font-size:14px;">${label}</td>
-      <td style="padding:8px 0;text-align:right;color:#3F3131;font-size:14px;font-weight:bold;">${value}</td>
-    </tr>`;
-
-  const listingRows = (report.byListing || [])
+  const C = L.COR;
+  const porEspaco = (report.byListing || [])
     .map(
-      l => `
-      <tr>
-        <td style="padding:6px 0;color:#3F3131;font-size:13px;">${l.title || (isEN ? 'Removed listing' : 'Anúncio removido')}</td>
-        <td style="padding:6px 0;text-align:right;color:#6B6B6B;font-size:13px;">${l.bookings}</td>
-        <td style="padding:6px 0;text-align:right;color:#3F3131;font-size:13px;font-weight:bold;">${money(l.revenue, isEN)}</td>
+      l => `<tr>
+        <td style="padding:8px 0;border-bottom:1px solid ${C.linha};color:${C.texto};font-size:14px;">${L.escapeHtml(
+          l.title || (isEN ? 'Removed listing' : 'Anúncio removido')
+        )}</td>
+        <td style="padding:8px 8px;border-bottom:1px solid ${C.linha};text-align:right;color:${C.discreto};font-size:14px;white-space:nowrap;">${l.bookings}</td>
+        <td style="padding:8px 0;border-bottom:1px solid ${C.linha};text-align:right;color:${C.texto};font-size:14px;font-weight:bold;white-space:nowrap;">${money(l.revenue, isEN)}</td>
       </tr>`
     )
     .join('');
 
-  const html = `
-    <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px;">
-      <h2 style="color:#3F3131;font-size:20px;margin:0 0 4px 0;">
-        ${isEN ? `${monthName} ${report.year}` : `${monthName.charAt(0).toUpperCase()}${monthName.slice(1)} de ${report.year}`}
-      </h2>
-      <p style="color:#6B6B6B;font-size:14px;margin:0 0 20px 0;">${greeting}</p>
+  const corpo =
+    L.p(L.saudacao(isEN, name)) +
+    L.p(isEN ? `Here is how ${mesAno} went on Venue1Hub:` : `Este foi o seu mês de ${mesAno.toLowerCase().replace(/ de \d+$/, '')} na Venue1Hub:`) +
+    L.ficha([
+      [isEN ? 'Bookings' : 'Reservas', String(report.bookings)],
+      [isEN ? 'Revenue' : 'Receita', money(report.revenue, isEN)],
+      [isEN ? 'Average booking' : 'Valor médio por reserva', money(report.avgTicket, isEN)],
+      [
+        isEN ? 'Cancellation rate' : 'Taxa de cancelamento',
+        report.cancellationRate == null ? '—' : `${report.cancellationRate}%`,
+      ],
+    ]) +
+    (porEspaco
+      ? `<p style="margin:20px 0 6px;font-size:15px;font-weight:bold;color:${C.texto};">${
+          isEN ? 'By venue' : 'Por espaço'
+        }</p>
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;font-family:${L.FONTE};margin:0 0 16px;">
+          <tr>
+            <td style="padding:0 0 6px;font-size:12px;color:${C.discreto};">${isEN ? 'Listing' : 'Anúncio'}</td>
+            <td style="padding:0 8px 6px;font-size:12px;color:${C.discreto};text-align:right;">${isEN ? 'Bookings' : 'Reservas'}</td>
+            <td style="padding:0 0 6px;font-size:12px;color:${C.discreto};text-align:right;">${isEN ? 'Revenue' : 'Receita'}</td>
+          </tr>
+          ${porEspaco}
+        </table>`
+      : '') +
+    L.p(
+      `<span style="font-size:13px;">${
+        isEN
+          ? 'You receive this because your plan includes monthly reports.'
+          : 'Recebe este resumo porque o seu plano inclui relatórios mensais.'
+      }</span>`
+    );
 
-      <table style="width:100%;border-collapse:collapse;border-bottom:1px solid #EDE6DD;margin-bottom:20px;">
-        ${row(isEN ? 'Bookings' : 'Reservas', report.bookings)}
-        ${row(isEN ? 'Revenue' : 'Receita', money(report.revenue, isEN))}
-        ${row(isEN ? 'Average booking' : 'Ticket médio', money(report.avgTicket, isEN))}
-        ${row(
-          isEN ? 'Cancellation rate' : 'Taxa de cancelamento',
-          report.cancellationRate == null ? '—' : `${report.cancellationRate}%`
-        )}
-      </table>
-
-      ${
-        listingRows
-          ? `<h3 style="color:#3F3131;font-size:15px;margin:0 0 8px 0;">${
-              isEN ? 'By venue' : 'Por espaço'
-            }</h3>
-             <table style="width:100%;border-collapse:collapse;">${listingRows}</table>`
-          : ''
-      }
-
-      <p style="color:#6B6B6B;font-size:12px;margin:24px 0 0 0;">
-        ${
-          isEN
-            ? 'You receive this because your plan includes monthly reports.'
-            : 'Recebe isto porque o seu plano inclui relatórios mensais.'
-        }
-      </p>
-    </div>`;
-
+  const html = L.moldura({ en: isEN, titulo: mesAno, corpo, preheader: subject });
   return { subject, html };
 };
 

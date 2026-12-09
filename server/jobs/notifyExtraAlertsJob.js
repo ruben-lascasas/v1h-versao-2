@@ -27,6 +27,7 @@
  */
 
 const cron = require('node-cron');
+const L = require('../api-util/emailLayout');
 const { Resend } = require('resend');
 const { mailFrom } = require('../api-util/emailSender');
 const { getIntegrationSdk } = require('../api-util/sdk');
@@ -240,43 +241,38 @@ const newAlert = obj => ({
 
 // ─── Email for "review-received" ────────────────────────────────────────
 const buildReviewReceivedEmail = (subject, review, locale) => {
-  const isEN = locale && locale.toLowerCase().startsWith('en');
-  const name = subject?.attributes?.profile?.firstName || (isEN ? 'there' : 'olá');
-  const reviewer =
-    review?.author?.attributes?.profile?.displayName || (isEN ? 'Someone' : 'Alguém');
+  const en = !!(locale && locale.toLowerCase().startsWith('en'));
+  const nome = subject?.attributes?.profile?.firstName;
+  const autor =
+    review?.author?.attributes?.profile?.displayName || L.t(en, 'Alguém', 'Someone');
   const rating = review?.attributes?.rating;
-  const content = String(review?.attributes?.content || '').replace(/</g, '&lt;');
-  const listingTitle = review?.listing?.attributes?.title || '';
+  const conteudo = String(review?.attributes?.content || '');
+  const anuncio = review?.listing?.attributes?.title || '';
+  const estrelas = rating ? '★'.repeat(rating) + '☆'.repeat(Math.max(0, 5 - rating)) : '';
 
-  const subjectLine = isEN
-    ? `[Venue1Hub] ${reviewer} left you a new review`
-    : `[Venue1Hub] ${reviewer} deixou-te uma nova avaliação`;
+  const subjectLine = en
+    ? `${autor} left you a new review`
+    : `${autor} deixou-lhe uma avaliação`;
 
-  const stars = rating
-    ? '★'.repeat(rating) + '☆'.repeat(Math.max(0, 5 - rating))
-    : '';
+  const corpo =
+    L.p(L.saudacao(en, nome)) +
+    L.p(
+      en
+        ? `<strong>${L.escapeHtml(autor)}</strong> left you a review${anuncio ? ` for <em>${L.escapeHtml(anuncio)}</em>` : ''}.`
+        : `<strong>${L.escapeHtml(autor)}</strong> deixou-lhe uma avaliação${anuncio ? ` sobre <em>${L.escapeHtml(anuncio)}</em>` : ''}.`
+    ) +
+    (rating
+      ? `<p style="margin:0 0 14px;font-size:22px;letter-spacing:2px;color:${L.COR.realce};">${estrelas} <span style="font-size:14px;letter-spacing:0;color:${L.COR.discreto};">(${rating}/5)</span></p>`
+      : '') +
+    (conteudo ? L.caixa(`<em>${L.escapeHtml(conteudo)}</em>`) : '') +
+    L.botao(`${L.raiz()}/profile-settings`, L.t(en, 'Ver o meu perfil', 'View my profile'));
 
-  const html = isEN
-    ? `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">New review for you</h2>
-        <p>Hi ${name},</p>
-        <p><strong>${reviewer}</strong> just left you a review${listingTitle ? ` on <em>${listingTitle}</em>` : ''}.</p>
-        ${rating ? `<p style="font-size:20px;color:#f5c518;letter-spacing:2px;">${stars} <span style="color:#7C6350;font-size:14px;">(${rating}/5)</span></p>` : ''}
-        ${content ? `<blockquote style="border-left:3px solid #BAA38A;padding:8px 16px;margin:16px 0;color:#5C3317;font-style:italic;">${content}</blockquote>` : ''}
-        <p style="margin-top:24px;"><a href="${ROOT_URL}/profile-settings" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">View your profile</a></p>
-      </div>
-    `
-    : `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">Nova avaliação para ti</h2>
-        <p>Olá ${name},</p>
-        <p><strong>${reviewer}</strong> acabou de te deixar uma avaliação${listingTitle ? ` em <em>${listingTitle}</em>` : ''}.</p>
-        ${rating ? `<p style="font-size:20px;color:#f5c518;letter-spacing:2px;">${stars} <span style="color:#7C6350;font-size:14px;">(${rating}/5)</span></p>` : ''}
-        ${content ? `<blockquote style="border-left:3px solid #BAA38A;padding:8px 16px;margin:16px 0;color:#5C3317;font-style:italic;">${content}</blockquote>` : ''}
-        <p style="margin-top:24px;"><a href="${ROOT_URL}/profile-settings" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">Ver o teu perfil</a></p>
-      </div>
-    `;
+  const html = L.moldura({
+    en,
+    titulo: L.t(en, 'Recebeu uma nova avaliação', 'You received a new review'),
+    corpo,
+    preheader: subjectLine,
+  });
   return { subject: subjectLine, html };
 };
 
@@ -487,4 +483,4 @@ const start = () => {
   }
 };
 
-module.exports = { start, runOnce };
+module.exports = { start, runOnce, buildReviewReceivedEmail };

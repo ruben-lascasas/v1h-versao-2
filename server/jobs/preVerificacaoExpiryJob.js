@@ -38,6 +38,7 @@
  */
 
 const cron = require('node-cron');
+const L = require('../api-util/emailLayout');
 const { Resend } = require('resend');
 const { enviarEmail, isEnglish, t } = require('../api-util/emailSender');
 const { getIntegrationSdk } = require('../api-util/sdk');
@@ -103,12 +104,8 @@ const carimbar = async (sdk, id, publicData) => {
 
 const escapar = v => String(v || '').replace(/</g, '&lt;');
 
-const moldura = (titulo, corpo) => `
-  <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;line-height:1.6;">
-    <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;margin-bottom:24px;">${titulo}</h2>
-    ${corpo}
-    <p style="margin:32px 0 0;font-size:13px;color:#7C6350;">Venue1Hub</p>
-  </div>`;
+// A moldura é a comum a todos os emails (api-util/emailLayout.js).
+const moldura = (titulo, corpo, en = false) => L.moldura({ en, titulo, corpo });
 
 const emailDeAviso = ({ nome, anuncio, prazo, en }) => ({
   subject: t(
@@ -126,8 +123,8 @@ const emailDeAviso = ({ nome, anuncio, prazo, en }) => ({
      )}</p>
      <p style="margin:0 0 16px;">${t(
        en,
-       `Tem <strong>${prazo} dias</strong> para concluir a verificação. Se não o fizer, retiramos o anúncio da plataforma — não o apagamos, fica guardado como está e volta a aparecer assim que a verificação estiver feita.`,
-       `You have <strong>${prazo} days</strong> to complete it. If you do not, we will take the listing down — we will not delete it: it stays as you left it and comes back as soon as you are verified.`
+       `Tem <strong>${prazo} dias</strong> para concluir a verificação. Se não o fizer, retiramos o anúncio da plataforma. Não o apagamos: fica guardado como está, e pode voltar a abri-lo em «Os meus anúncios» depois de verificar a conta.`,
+       `You have <strong>${prazo} days</strong> to complete it. If you do not, we will take the listing down. We will not delete it: it stays as you left it, and you can reopen it from "My listings" once your account is verified.`
      )}</p>
      <p style="margin:24px 0;"><a href="${ROOT_URL.replace(
        /\/$/,
@@ -136,7 +133,8 @@ const emailDeAviso = ({ nome, anuncio, prazo, en }) => ({
       en,
       'Concluir verificação',
       'Complete verification'
-    )}</a></p>`
+    )}</a></p>`,
+    en
   ),
 });
 
@@ -156,8 +154,8 @@ const emailDeFecho = ({ nome, anuncio, en }) => ({
      )}</p>
      <p style="margin:0 0 16px;">${t(
        en,
-       'Não foi apagado. Está guardado exactamente como o deixou e volta a aparecer assim que a conta estiver verificada.',
-       'It has not been deleted. It is saved exactly as you left it and comes back as soon as your account is verified.'
+       'Não foi apagado: está guardado exatamente como o deixou. Depois de verificar a conta, pode voltar a abri-lo em «Os meus anúncios».',
+       'It has not been deleted: it is saved exactly as you left it. Once your account is verified, you can reopen it from "My listings".'
      )}</p>
      <p style="margin:24px 0;"><a href="${ROOT_URL.replace(
        /\/$/,
@@ -166,7 +164,8 @@ const emailDeFecho = ({ nome, anuncio, en }) => ({
       en,
       'Concluir verificação',
       'Complete verification'
-    )}</a></p>`
+    )}</a></p>`,
+    en
   ),
 });
 
@@ -288,4 +287,4 @@ const start = () => {
   console.log(`[pre-verificacao] agendado (${expressao})`);
 };
 
-module.exports = { start, correr, autorPorVerificar };
+module.exports = { start, correr, autorPorVerificar, emailDeAviso, emailDeFecho };

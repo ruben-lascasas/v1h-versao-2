@@ -1,5 +1,6 @@
 const { Resend } = require('resend');
 const { mailFrom, adminEmail } = require('../api-util/emailSender');
+const { paraEquipa, paraDenunciante } = require('../api-util/denunciaEmails');
 const { getSdk, getIntegrationSdk } = require('../api-util/sdk');
 
 /**
@@ -147,9 +148,6 @@ module.exports = async (req, res) => {
   try {
     const resend = new Resend(apiKey);
 
-    const safeDescription = (description || '(sem descrição adicional)').replace(/</g, '&lt;');
-    const safeTitle = (listingTitle || '(sem título)').replace(/</g, '&lt;');
-    const safeReason = (reasonLabel || reasonKey).replace(/</g, '&lt;');
 
     const safeAttachments = Array.isArray(attachments)
       ? attachments
@@ -162,82 +160,48 @@ module.exports = async (req, res) => {
           .filter(Boolean)
       : [];
 
-    await resend.emails.send({
+    const motivo = reasonLabel || reasonKey;
+    const equipa = paraEquipa({
+      tipo: 'anuncio',
+      alvo: listingTitle,
+      alvoId: listingId,
+      alvoUrl: listingUrl,
+      motivo,
+      descricao: description,
+      denuncianteEmail: reporterEmail,
+      denuncianteId: reporterId,
+    });
+    const envio = await resend.emails.send({
       from: mailFrom('Denúncias'),
       reply_to: reporterEmail,
       to: [recipient],
-      subject: `[Venue1Hub - Denúncia Anúncio] ${safeTitle} — ${safeReason}`,
+      subject: equipa.subject,
       attachments: safeAttachments,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #c62828; border-bottom: 2px solid #c62828; padding-bottom: 12px;">Nova denúncia de anúncio</h2>
-          <table style="width:100%; border-collapse:collapse; margin-top:16px;">
-            <tr><td style="padding:8px 0; color:#666; width:120px;"><strong>Anúncio:</strong></td><td style="padding:8px 0;">${safeTitle}</td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>ID:</strong></td><td style="padding:8px 0;"><code>${listingId}</code></td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Link:</strong></td><td style="padding:8px 0;"><a href="${listingUrl}" style="color:#BAA38A;">${listingUrl}</a></td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Motivo:</strong></td><td style="padding:8px 0;"><strong>${safeReason}</strong></td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Denunciante:</strong></td><td style="padding:8px 0;"><a href="mailto:${reporterEmail}" style="color:#BAA38A;">${reporterEmail}</a> <code style="font-size:11px;color:#999;">(${reporterId})</code></td></tr>
-            <tr><td style="padding:8px 0; color:#666;"><strong>Data:</strong></td><td style="padding:8px 0;">${new Date().toLocaleString('pt-PT')}</td></tr>
-          </table>
-          <div style="margin-top:24px; padding:16px; background:#fff5f5; border-left:4px solid #c62828; border-radius:2px;">
-            <p style="margin:0 0 8px 0; color:#666; font-size:13px;"><strong>Descrição:</strong></p>
-            <p style="margin:0; color:#2E2E2E; line-height:1.6; white-space:pre-wrap;">${safeDescription}</p>
-          </div>
-          <p style="margin-top:24px; font-size:12px; color:#999;">Para tomar medidas, aceda ao Sharetribe Console e gerencie o anúncio. Pode responder a este email para contactar o denunciante.</p>
-        </div>
-      `,
+      html: equipa.html,
     });
+    // O Resend recusa sem lançar exceção. Sem isto, quem denunciava via
+    // "enviado" e a equipa nunca recebia nada.
+    if (envio?.error) {
+      console.error('[ReportListing] o Resend recusou a denúncia:', envio.error.message || envio.error);
+      return res.status(500).json({ error: 'Erro ao enviar a denúncia. Tente novamente.' });
+    }
 
-    // ─── 5. Confirmation email to reporter ─────────────────────────────
+    // Confirmação para quem denunciou. Se falhar, a equipa já tem a denúncia.
     const isEN = (locale || 'pt').toLowerCase().startsWith('en');
-    const reporterSubject = isEN
-      ? `[Venue1Hub] We received your report — ${safeTitle}`
-      : `[Venue1Hub] Recebemos a sua denúncia — ${safeTitle}`;
-    const reporterHtml = isEN
-      ? `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #2E2E2E;">
-          <h2 style="color: #5C3317; border-bottom: 2px solid #BAA38A; padding-bottom: 12px;">Thank you for your report</h2>
-          <p style="line-height: 1.6;">Hi,</p>
-          <p style="line-height: 1.6;">We've received your report and our team will review it shortly. We may follow up by email if we need more information. Otherwise, you don't have to do anything else.</p>
-          <h3 style="color: #5C3317; margin-top: 28px; font-size: 16px;">Summary of your report</h3>
-          <table style="width:100%; border-collapse:collapse;">
-            <tr><td style="padding:6px 0; color:#666; width:140px;"><strong>Reported listing:</strong></td><td style="padding:6px 0;">${safeTitle}</td></tr>
-            <tr><td style="padding:6px 0; color:#666;"><strong>Reason:</strong></td><td style="padding:6px 0;">${safeReason}</td></tr>
-            <tr><td style="padding:6px 0; color:#666;"><strong>Date:</strong></td><td style="padding:6px 0;">${new Date().toLocaleString('en-GB')}</td></tr>
-          </table>
-          <div style="margin-top:18px; padding:14px; background:#f6f0e8; border-left:4px solid #BAA38A; border-radius:2px;">
-            <p style="margin:0 0 6px 0; color:#666; font-size:13px;"><strong>Description you sent:</strong></p>
-            <p style="margin:0; line-height:1.6; white-space:pre-wrap;">${safeDescription}</p>
-          </div>
-          <p style="margin-top:24px; font-size:12px; color:#999;">If you didn't send this report, please reply to this email so we can investigate. — Venue1Hub Trust &amp; Safety</p>
-        </div>
-      `
-      : `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #2E2E2E;">
-          <h2 style="color: #5C3317; border-bottom: 2px solid #BAA38A; padding-bottom: 12px;">Recebemos a sua denúncia</h2>
-          <p style="line-height: 1.6;">Olá,</p>
-          <p style="line-height: 1.6;">Obrigado por nos ter contactado. A sua denúncia foi recebida e a nossa equipa vai analisá-la em breve. Se for necessária mais informação, entraremos em contacto consigo por email. Caso contrário, não tem de fazer mais nada.</p>
-          <h3 style="color: #5C3317; margin-top: 28px; font-size: 16px;">Resumo da sua denúncia</h3>
-          <table style="width:100%; border-collapse:collapse;">
-            <tr><td style="padding:6px 0; color:#666; width:160px;"><strong>Anúncio denunciado:</strong></td><td style="padding:6px 0;">${safeTitle}</td></tr>
-            <tr><td style="padding:6px 0; color:#666;"><strong>Motivo:</strong></td><td style="padding:6px 0;">${safeReason}</td></tr>
-            <tr><td style="padding:6px 0; color:#666;"><strong>Data:</strong></td><td style="padding:6px 0;">${new Date().toLocaleString('pt-PT')}</td></tr>
-          </table>
-          <div style="margin-top:18px; padding:14px; background:#f6f0e8; border-left:4px solid #BAA38A; border-radius:2px;">
-            <p style="margin:0 0 6px 0; color:#666; font-size:13px;"><strong>Descrição enviada:</strong></p>
-            <p style="margin:0; line-height:1.6; white-space:pre-wrap;">${safeDescription}</p>
-          </div>
-          <p style="margin-top:24px; font-size:12px; color:#999;">Se não foi o autor desta denúncia, responda a este email para podermos investigar. — Equipa Venue1Hub</p>
-        </div>
-      `;
-
+    const confirmacao = paraDenunciante({
+      en: isEN,
+      tipo: 'anuncio',
+      alvo: listingTitle,
+      motivo,
+      descricao: description,
+    });
     try {
       await resend.emails.send({
         from: mailFrom(),
         reply_to: recipient,
         to: [reporterEmail],
-        subject: reporterSubject,
-        html: reporterHtml,
+        subject: confirmacao.subject,
+        html: confirmacao.html,
       });
     } catch (err) {
       console.error('[ReportListing] Reporter confirmation email failed:', err?.message || err);

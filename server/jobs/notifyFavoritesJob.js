@@ -10,6 +10,7 @@
  */
 
 const cron = require('node-cron');
+const L = require('../api-util/emailLayout');
 const { Resend } = require('resend');
 const { mailFrom } = require('../api-util/emailSender');
 const { getIntegrationSdk } = require('../api-util/sdk');
@@ -37,54 +38,50 @@ const fetchAllUsersWithDigest = async sdk => {
 };
 
 const buildEmail = (user, digest, locale) => {
-  const isEN = locale && locale.toLowerCase().startsWith('en');
-  const name = user?.attributes?.profile?.firstName || (isEN ? 'there' : 'olá');
+  const en = !!(locale && locale.toLowerCase().startsWith('en'));
+  const nome = user?.attributes?.profile?.firstName;
   const entries = Object.entries(digest.listings || {});
   const total = entries.reduce((n, [, v]) => n + (v?.count || 0), 0);
 
-  const rows = entries
-    .slice(0, 10)
-    .map(([listingId, info]) => {
-      const title = String(info.title || 'Anúncio').replace(/</g, '&lt;');
-      const slug = title
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/\p{M}/gu, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-      const url = `${ROOT_URL}/l/${slug}/${listingId}`;
-      const countLabel = isEN
-        ? `${info.count} new ${info.count === 1 ? 'favourite' : 'favourites'}`
-        : `${info.count} ${info.count === 1 ? 'novo favorito' : 'novos favoritos'}`;
-      return `<li style="padding:8px 0;border-bottom:1px solid #f1ece4;"><a href="${url}" style="color:#5C3317;text-decoration:none;font-weight:600;">${title}</a> — <span style="color:#7C6350;">${countLabel}</span></li>`;
-    })
-    .join('');
+  const itens = entries.slice(0, 10).map(([listingId, info]) => ({
+    titulo: info.title || L.t(en, 'Anúncio', 'Listing'),
+    url: L.urlAnuncio(listingId, info.title),
+    detalhe: en
+      ? `${info.count} new ${info.count === 1 ? 'favourite' : 'favourites'}`
+      : `${info.count} ${info.count === 1 ? 'novo favorito' : 'novos favoritos'}`,
+  }));
 
-  const subject = isEN
-    ? `[Venue1Hub] ${total} new ${total === 1 ? 'favourite' : 'favourites'} on your listings`
-    : `[Venue1Hub] ${total} ${total === 1 ? 'novo favorito' : 'novos favoritos'} nos teus anúncios`;
+  const subject = en
+    ? `${total} new ${total === 1 ? 'favourite' : 'favourites'} on your listings`
+    : `${total} ${total === 1 ? 'novo favorito' : 'novos favoritos'} nos seus anúncios`;
 
-  const html = isEN
-    ? `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">Your listings got new favourites today</h2>
-        <p>Hi ${name},</p>
-        <p>Today ${total} new ${total === 1 ? 'person added a listing of yours to their favourites' : 'people added your listings to their favourites'}:</p>
-        <ul style="list-style:none;padding:0;margin:16px 0;">${rows}</ul>
-        <p style="margin-top:24px;"><a href="${ROOT_URL}/your-listings" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">View your listings</a></p>
-        <p style="margin-top:32px;font-size:12px;color:#999;">One email per day, only when there's something new — no spam.</p>
-      </div>
-    `
-    : `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#2E2E2E;">
-        <h2 style="color:#5C3317;border-bottom:2px solid #BAA38A;padding-bottom:12px;">Os teus anúncios receberam novos favoritos hoje</h2>
-        <p>Olá ${name},</p>
-        <p>Hoje ${total === 1 ? 'uma pessoa adicionou um anúncio teu aos favoritos dela' : `${total} pessoas adicionaram os teus anúncios aos favoritos`}:</p>
-        <ul style="list-style:none;padding:0;margin:16px 0;">${rows}</ul>
-        <p style="margin-top:24px;"><a href="${ROOT_URL}/your-listings" style="color:#ffffff;background:#2E2E2E;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;">Ver os teus anúncios</a></p>
-        <p style="margin-top:32px;font-size:12px;color:#999;">Um email por dia, só quando há novidade — nada de spam.</p>
-      </div>
-    `;
+  const corpo =
+    L.p(L.saudacao(en, nome)) +
+    L.p(
+      en
+        ? total === 1
+          ? 'Today one person added a listing of yours to their favourites:'
+          : `Today ${total} people added your listings to their favourites:`
+        : total === 1
+        ? 'Hoje uma pessoa adicionou um anúncio seu aos favoritos:'
+        : `Hoje ${total} pessoas adicionaram os seus anúncios aos favoritos:`
+    ) +
+    L.listaDeLigacoes(itens) +
+    L.botao(`${L.raiz()}/listings`, L.t(en, 'Ver os meus anúncios', 'View my listings')) +
+    L.p(
+      `<span style="font-size:13px;">${L.t(
+        en,
+        'Um email por dia, só quando há novidades.',
+        'One email per day, only when there is something new.'
+      )}</span>`
+    );
+
+  const html = L.moldura({
+    en,
+    titulo: L.t(en, 'Os seus anúncios receberam novos favoritos', 'Your listings got new favourites'),
+    corpo,
+    preheader: subject,
+  });
   return { subject, html };
 };
 
@@ -160,4 +157,4 @@ const start = () => {
   }
 };
 
-module.exports = { start, runOnce };
+module.exports = { start, runOnce, buildEmail };
