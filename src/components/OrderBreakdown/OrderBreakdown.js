@@ -15,12 +15,12 @@ import {
   LINE_ITEM_HOUR,
   LINE_ITEM_PROVIDER_COMMISSION,
   LISTING_UNIT_TYPES,
-  LINE_ITEM_ORCAMENTO,
   propTypes,
 } from '../../util/types';
 
 import LineItemBookingPeriod from './LineItemBookingPeriod';
 import LineItemAcrescimoFdsMaybe from './LineItemAcrescimoFdsMaybe';
+import { codigoParaDatas } from '../../util/orcamento';
 import LineItemBasePriceMaybe from './LineItemBasePriceMaybe';
 import LineItemSubTotalMaybe from './LineItemSubTotalMaybe';
 import LineItemShippingFeeMaybe from './LineItemShippingFeeMaybe';
@@ -58,8 +58,9 @@ export const OrderBreakdownComponent = props => {
   );
   // Line-item code that matches with base unit: day, night, hour, fixed, item
   const lineItemUnitType = unitLineItem?.code;
-  // Numa reserva por orçamento, as horas fazem parte do que foi acordado.
-  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED, LINE_ITEM_ORCAMENTO].includes(lineItemUnitType)
+  // Reserva por orçamento: mostra-se como ao dia ou à hora conforme o período.
+  const codigoDatas = codigoParaDatas(lineItemUnitType, booking, timeZone);
+  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED].includes(codigoDatas)
     ? DATE_TYPE_DATETIME
     : DATE_TYPE_DATE;
 
@@ -112,7 +113,7 @@ export const OrderBreakdownComponent = props => {
       {props.hideBookingPeriod ? null : (
         <LineItemBookingPeriod
           booking={booking}
-          code={lineItemUnitType}
+          code={codigoDatas}
           dateType={dateType}
           timeZone={timeZone}
         />

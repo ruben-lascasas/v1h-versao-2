@@ -19,11 +19,11 @@ import {
   LINE_ITEM_DAY,
   LINE_ITEM_HOUR,
   LISTING_UNIT_TYPES,
-  LINE_ITEM_ORCAMENTO,
   STOCK_MULTIPLE_ITEMS,
   AVAILABILITY_MULTIPLE_SEATS,
   LINE_ITEM_FIXED,
 } from '../../util/types';
+import { codigoParaDatas } from '../../util/orcamento';
 import { subtractTime } from '../../util/dates';
 import { createResourceLocatorString } from '../../util/routes';
 import { isTransactionSeen } from '../../util/seenTransactions';
@@ -107,8 +107,13 @@ const BookingTimeInfoMaybe = props => {
       )
     : null;
 
-  const lineItemUnitType = unitLineItem ? unitLineItem.code : null;
-  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED, LINE_ITEM_ORCAMENTO].includes(lineItemUnitType)
+  // Reserva por orçamento: ao dia ou à hora conforme o período (util/orcamento.js).
+  const lineItemUnitType = codigoParaDatas(
+    unitLineItem ? unitLineItem.code : null,
+    transaction?.booking,
+    transaction?.listing?.attributes?.availabilityPlan?.timezone
+  );
+  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED].includes(lineItemUnitType)
     ? DATE_TYPE_DATETIME
     : DATE_TYPE_DATE;
 

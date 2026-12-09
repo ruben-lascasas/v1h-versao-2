@@ -6,6 +6,31 @@
  * decide o que mostrar.
  */
 
+import moment from 'moment-timezone/builds/moment-timezone-with-data-10-year-range.min';
+
+/**
+ * Como mostrar as datas de uma reserva paga por orçamento.
+ *
+ * A linha `line-item/orcamento` não diz se a reserva é ao dia ou à hora. Se
+ * começa e acaba à meia-noite do espaço, mostra-se como as reservas ao dia
+ * (datas, com o último dia incluído: "19/12 a 20/12"); senão, com horas. Para
+ * as outras linhas devolve o código tal como veio.
+ *
+ * @returns {string} o código de linha a usar para decidir as datas
+ */
+export const codigoParaDatas = (codigo, booking, timeZone) => {
+  if (codigo !== 'line-item/orcamento') return codigo;
+  const { start, end, displayStart, displayEnd } = booking?.attributes || {};
+  const ini = displayStart || start;
+  const fim = displayEnd || end;
+  if (!ini || !fim) return 'line-item/hour';
+  const meiaNoite = d => {
+    const m = moment.tz(d, timeZone || 'Etc/UTC');
+    return m.hours() === 0 && m.minutes() === 0;
+  };
+  return meiaNoite(ini) && meiaNoite(fim) ? 'line-item/day' : 'line-item/hour';
+};
+
 /** O anúncio só se reserva por orçamento. */
 export const sobOrcamento = listing => listing?.attributes?.publicData?.precoSobOrcamento === true;
 

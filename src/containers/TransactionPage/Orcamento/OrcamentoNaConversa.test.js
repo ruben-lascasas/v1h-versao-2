@@ -145,3 +145,25 @@ describe('OpcoesDePreco', () => {
     expect(publicDataDasOpcoes({ acrescimoFimDeSemana: '7.5' })).toBeNull();
   });
 });
+
+describe('codigoParaDatas', () => {
+  const { codigoParaDatas } = require('../../../util/orcamento');
+  const reserva = (start, end) => ({ attributes: { start: new Date(start), end: new Date(end) } });
+
+  it('uma reserva por orçamento de meia-noite a meia-noite mostra-se como ao dia', () => {
+    expect(
+      codigoParaDatas('line-item/orcamento', reserva('2026-12-19T00:00:00Z', '2026-12-21T00:00:00Z'), 'Europe/Lisbon')
+    ).toBe('line-item/day');
+    // Verão: a meia-noite em Lisboa são 23:00 UTC.
+    expect(
+      codigoParaDatas('line-item/orcamento', reserva('2026-07-09T23:00:00Z', '2026-07-10T23:00:00Z'), 'Europe/Lisbon')
+    ).toBe('line-item/day');
+  });
+
+  it('com horas mostra-se com horas, e as outras linhas ficam como estão', () => {
+    expect(
+      codigoParaDatas('line-item/orcamento', reserva('2026-12-19T19:00:00Z', '2026-12-20T01:00:00Z'), 'Europe/Lisbon')
+    ).toBe('line-item/hour');
+    expect(codigoParaDatas('line-item/day', null, 'Europe/Lisbon')).toBe('line-item/day');
+  });
+});

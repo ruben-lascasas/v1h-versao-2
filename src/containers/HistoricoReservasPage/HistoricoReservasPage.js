@@ -9,12 +9,12 @@ import { createResourceLocatorString } from '../../util/routes';
 import { useRouteConfiguration } from '../../context/routeConfigurationContext';
 import {
   LISTING_UNIT_TYPES,
-  LINE_ITEM_ORCAMENTO,
   LINE_ITEM_HOUR,
   LINE_ITEM_FIXED,
   DATE_TYPE_DATETIME,
   DATE_TYPE_DATE,
 } from '../../util/types';
+import { codigoParaDatas } from '../../util/orcamento';
 import { subtractTime } from '../../util/dates';
 import { getCurrentUserTypeRoles } from '../../util/userHelpers';
 import { useConfiguration } from '../../context/configurationContext';
@@ -77,8 +77,13 @@ const BookingTimeInfoMaybe = ({ transaction }) => {
   const unitLineItem = lineItems.find(
     item => LISTING_UNIT_TYPES.includes(item.code) && !item.reversal
   );
-  const lineItemUnitType = unitLineItem ? unitLineItem.code : null;
-  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED, LINE_ITEM_ORCAMENTO].includes(lineItemUnitType)
+  // Reserva por orçamento: ao dia ou à hora conforme o período (util/orcamento.js).
+  const lineItemUnitType = codigoParaDatas(
+    unitLineItem ? unitLineItem.code : null,
+    transaction?.booking,
+    transaction?.listing?.attributes?.availabilityPlan?.timezone
+  );
+  const dateType = [LINE_ITEM_HOUR, LINE_ITEM_FIXED].includes(lineItemUnitType)
     ? DATE_TYPE_DATETIME
     : DATE_TYPE_DATE;
   const timeZone = transaction?.listing?.attributes?.availabilityPlan?.timezone || 'Etc/UTC';
