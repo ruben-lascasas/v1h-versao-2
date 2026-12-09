@@ -126,3 +126,21 @@ describe('POST /api/orcamento/proposta', () => {
     expect(texto).toContain('Aceitar e pagar');
   });
 });
+
+describe('periodo da proposta', () => {
+  const { periodo } = require('./orcamento');
+  it('num aluguer ao dia diz as datas e o número de dias, sem 00:00', () => {
+    expect(periodo('2026-12-19T00:00:00Z', '2026-12-21T00:00:00Z', 'Europe/Lisbon')).toBe(
+      'De 19/12/2026 a 20/12/2026 (2 dias)'
+    );
+    // Verão em Lisboa: a meia-noite local são 23:00 UTC.
+    expect(periodo('2026-07-09T23:00:00Z', '2026-07-10T23:00:00Z', 'Europe/Lisbon')).toBe(
+      'No dia 10/07/2026 (1 dia)'
+    );
+  });
+  it('com horas, diz as horas', () => {
+    expect(periodo('2026-12-19T19:00:00Z', '2026-12-20T01:00:00Z', 'Europe/Lisbon')).toBe(
+      'De 19/12/2026, 19:00 a 20/12/2026, 01:00'
+    );
+  });
+});

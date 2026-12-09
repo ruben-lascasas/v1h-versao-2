@@ -47,10 +47,47 @@ const quando = (iso, timeZone) => {
   }
 };
 
+/**
+ * O período como se diz a uma pessoa. Um aluguer ao dia vai da meia-noite à
+ * meia-noite do dia a seguir ao último; escrever "de 19/12 00:00 a 21/12
+ * 00:00" é exato e confunde toda a gente. Quando começa e acaba à meia-noite
+ * do espaço, diz-se "de 19/12/2026 a 20/12/2026 (2 dias)".
+ */
+const periodo = (inicio, fim, timeZone) => {
+  const partes = iso => {
+    const p = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+      .formatToParts(new Date(iso))
+      .reduce((acc, x) => ({ ...acc, [x.type]: x.value }), {});
+    return { data: `${p.day}/${p.month}/${p.year}`, meiaNoite: p.hour === '00' && p.minute === '00' };
+  };
+  try {
+    const i = partes(inicio);
+    const f = partes(fim);
+    const dias = Math.round((new Date(fim) - new Date(inicio)) / 86400000);
+    if (i.meiaNoite && f.meiaNoite && dias >= 1) {
+      const ultimo = partes(new Date(new Date(fim).getTime() - 12 * 3600000).toISOString()).data;
+      return dias === 1
+        ? `No dia ${i.data} (1 dia)`
+        : `De ${i.data} a ${ultimo} (${dias} dias)`;
+    }
+  } catch (_) {
+    // segue para o formato com horas
+  }
+  return `De ${quando(inicio, timeZone)} a ${quando(fim, timeZone)}`;
+};
+
 const mensagemDaProposta = (p, timeZone) =>
   [
     `Proposta de orçamento: ${euros(p.valorEmCentimos, p.moeda)}.`,
-    `De ${quando(p.inicio, timeZone)} a ${quando(p.fim, timeZone)}.`,
+    `${periodo(p.inicio, p.fim, timeZone)}.`,
     `Válida até ${quando(p.validaAte, timeZone)}.`,
     p.condicoes ? `Condições: ${p.condicoes}` : null,
     'Para aceitar, abra esta conversa na Venue1Hub e carregue em «Aceitar e pagar».',
@@ -111,4 +148,4 @@ const proposta = async (req, res) => {
   }
 };
 
-module.exports = { proposta, mensagemDaProposta };
+module.exports = { proposta, mensagemDaProposta, periodo };

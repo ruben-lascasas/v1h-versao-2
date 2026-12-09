@@ -53,6 +53,26 @@ const quando = (iso, timeZone, isEN, soData = false) => {
   }
 };
 
+/**
+ * O período como se diz a uma pessoa: num aluguer ao dia, "sáb., 19/12/2026 a
+ * dom., 20/12/2026 · 2 dias", em vez de "00:00 → 00:00 do dia seguinte ao
+ * último". Igual à mensagem que o servidor escreve (api/orcamento.js).
+ */
+const periodoLegivel = (inicio, fim, timeZone, isEN) => {
+  const i = moment.tz(inicio, timeZone);
+  const f = moment.tz(fim, timeZone);
+  const meiaNoite = m => m.hours() === 0 && m.minutes() === 0;
+  const dias = Math.round(f.diff(i, 'hours', true) / 24);
+  if (meiaNoite(i) && meiaNoite(f) && dias >= 1) {
+    const ultimo = f.clone().subtract(12, 'hours').toISOString();
+    const de = quando(i.toISOString(), timeZone, isEN, true);
+    const ate = quando(ultimo, timeZone, isEN, true);
+    const n = isEN ? `${dias} ${dias === 1 ? 'day' : 'days'}` : `${dias} ${dias === 1 ? 'dia' : 'dias'}`;
+    return dias === 1 ? `${de} · ${n}` : `${de} ${isEN ? 'to' : 'a'} ${ate} · ${n}`;
+  }
+  return `${quando(inicio, timeZone, isEN)} → ${quando(fim, timeZone, isEN)}`;
+};
+
 /** "1.250,50" ou "1250.5" → cêntimos. */
 const paraCentimos = texto => {
   const limpo = String(texto || '')
@@ -215,7 +235,7 @@ const OrcamentoNaConversa = props => {
           </p>
           <p className={css.valor}>{euros(proposta.valorEmCentimos, proposta.moeda, isEN)}</p>
           <p className={css.periodo}>
-            {quando(proposta.inicio, timeZone, isEN)} → {quando(proposta.fim, timeZone, isEN)}
+            {periodoLegivel(proposta.inicio, proposta.fim, timeZone, isEN)}
           </p>
           {proposta.condicoes ? <p className={css.condicoes}>{proposta.condicoes}</p> : null}
           <p className={css.validade}>

@@ -80,6 +80,7 @@ import {
   fetchTimeSlots,
   fetchTransactionLineItems,
   fetchTransaction,
+  fetchMessages,
 } from './TransactionPage.duck';
 import {
   decrementSaleNotificationCount,
@@ -1322,8 +1323,13 @@ const mapDispatchToProps = dispatch => {
       dispatch(makeTransition(txId, transitionName, params)),
     onShowMoreMessages: (txId, config) => dispatch(fetchMoreMessages(txId, config)),
     // Depois de o anfitrião enviar uma proposta de orçamento.
+    // A mensagem da proposta é escrita pelo servidor: sem voltar a pedir as
+    // mensagens, a conversa só a mostrava depois de recarregar a página.
     onRecarregarTransacao: (txId, txRole, config) =>
-      dispatch(fetchTransaction(txId, txRole, config)),
+      Promise.all([
+        dispatch(fetchTransaction(txId, txRole, config)),
+        dispatch(fetchMessages(txId, 1, config)),
+      ]),
     onSendMessage: (txId, message, config) => dispatch(sendMessage(txId, message, config)),
     onSendImageMessage: (txId, files, caption, config) =>
       dispatch(sendImageMessage(txId, files, caption, config)),
