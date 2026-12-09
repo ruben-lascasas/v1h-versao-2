@@ -31,8 +31,6 @@
    :actions
    [{:name :action/calculate-full-refund}
     {:name :action/stripe-refund-payment}
-    ;; Keep this action last in the list of actions for
-    ;; the transition
     {:name :action/decline-booking}],
    :from :state/pending-payment,
    :to :state/payment-expired}
@@ -60,8 +58,6 @@
    :actions
    [{:name :action/calculate-full-refund}
     {:name :action/stripe-refund-payment}
-    ;; Keep this action last in the list of actions for
-    ;; the transition
     {:name :action/decline-booking}],
    :from :state/preauthorized,
    :to :state/declined}
@@ -70,8 +66,6 @@
    :actions
    [{:name :action/calculate-full-refund}
     {:name :action/stripe-refund-payment}
-    ;; Keep this action last in the list of actions for
-    ;; the transition
     {:name :action/decline-booking}],
    :from :state/preauthorized,
    :to :state/declined}
@@ -87,8 +81,6 @@
    :actions
    [{:name :action/calculate-full-refund}
     {:name :action/stripe-refund-payment}
-    ;; Keep this action last in the list of actions for
-    ;; the transition
     {:name :action/decline-booking}],
    :from :state/preauthorized,
    :to :state/expired}
@@ -109,8 +101,6 @@
    :actions
    [{:name :action/calculate-full-refund}
     {:name :action/stripe-refund-payment}
-    ;; Keep this action last in the list of actions for
-    ;; the transition
     {:name :action/cancel-booking}],
    :from :state/accepted,
    :to :state/cancelled}
@@ -160,38 +150,14 @@
    :from :state/reviewed-by-provider,
    :to :state/reviewed}],
  :notifications
- [{:name :notification/booking-new-request,
-   :on :transition/confirm-payment,
-   :to :actor.role/provider,
-   :template :booking-new-request}
-  {:name :notification/booking-accepted-request,
-   :on :transition/accept,
-   :to :actor.role/customer,
-   :template :booking-accepted-request}
-  {:name :notification/booking-operator-accepted-request-to-customer,
-   :on :transition/operator-accept,
-   :to :actor.role/customer,
-   :template :booking-accepted-request}
-  {:name :notification/booking-operator-accepted-request-to-provider,
+ [{:name :notification/booking-operator-accepted-request-to-provider,
    :on :transition/operator-accept,
    :to :actor.role/provider,
    :template :booking-operator-accepted-request}
-  {:name :notification/booking-declined-request,
-   :on :transition/decline,
-   :to :actor.role/customer,
-   :template :booking-declined-request}
-  {:name :notification/booking-operator-declined-request-to-customer,
-   :on :transition/operator-decline,
-   :to :actor.role/customer,
-   :template :booking-declined-request}
   {:name :notification/booking-operator-declined-request-to-provider,
    :on :transition/operator-decline,
    :to :actor.role/provider,
    :template :booking-operator-declined-request}
-  {:name :notification/booking-expired-request,
-   :on :transition/expire,
-   :to :actor.role/customer,
-   :template :booking-expired-request}
   {:name :notification/booking-money-paid,
    :on :transition/complete,
    :to :actor.role/provider,
