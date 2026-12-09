@@ -8,7 +8,9 @@ module.exports = async (req, res) => {
     const sdk = getSdk(req, res);
 
     const response = await sdk.transactions.query({
-      only: 'provider',
+      // A API só aceita 'sale' (sou o anfitrião) ou 'order' (sou o cliente).
+      // Com 'provider' respondia 400 e o painel dava sempre erro.
+      only: 'sale',
       perPage: 100,
       include: ['listing', 'booking'],
       'fields.transaction': ['processName', 'lastTransition', 'payinTotal', 'createdAt'],
@@ -51,7 +53,7 @@ module.exports = async (req, res) => {
       mTxs.forEach(t => {
         const bookingRel = t.relationships?.booking?.data;
         if (bookingRel) {
-          const booking = bookingsMap[bookingRel.uuid];
+          const booking = bookingsMap[bookingRel.id?.uuid];
           if (booking?.attributes?.start && booking?.attributes?.end) {
             const start = new Date(booking.attributes.start);
             const end = new Date(booking.attributes.end);
@@ -93,11 +95,12 @@ module.exports = async (req, res) => {
       const bookingRel = t.relationships?.booking?.data;
       const listingRel = t.relationships?.listing?.data;
       if (!bookingRel) return;
-      const booking = bookingsMap[bookingRel.uuid];
+      const booking = bookingsMap[bookingRel.id?.uuid];
       if (!booking?.attributes?.start || !booking?.attributes?.end) return;
       const end = new Date(booking.attributes.end);
       if (end < calendarStart) return;
-      const listing = listingRel ? listingsMap[listingRel.uuid] : null;
+      // As relações vêm como { id: UUID, type }: o uuid está em .id.uuid.
+      const listing = listingRel ? listingsMap[listingRel.id?.uuid] : null;
       upcomingBookings.push({
         start: booking.attributes.start,
         end: booking.attributes.end,

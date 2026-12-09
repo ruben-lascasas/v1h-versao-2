@@ -41,6 +41,11 @@ const denormalizeListings = response => {
 const EXPIRY_MS = 30 * 24 * 60 * 60 * 1000;
 const isExpired = entry => Date.now() - entry.viewedAt > EXPIRY_MS;
 
+// Só UUIDs: chegou a ficar guardado "availability" (um segmento de URL), e a
+// Sharetribe responde 400 a esse pedido em todas as páginas, para sempre.
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const idValido = id => typeof id === 'string' && UUID_RE.test(id);
+
 const recentlyViewedSlice = createSlice({
   name: 'recentlyViewed',
   initialState: {
@@ -65,7 +70,7 @@ const recentlyViewedSlice = createSlice({
         const allEntries = [...serverEntries, ...state.entries];
         const seen = new Set();
         const merged = allEntries
-          .filter(e => e && e.id && !isExpired(e))
+          .filter(e => e && idValido(e.id) && !isExpired(e))
           .sort((a, b) => b.viewedAt - a.viewedAt)
           .filter(e => (seen.has(e.id) ? false : seen.add(e.id)))
           .slice(0, MAX_RECENTLY_VIEWED);
@@ -75,7 +80,7 @@ const recentlyViewedSlice = createSlice({
     },
     addToRecentlyViewed: (state, action) => {
       const id = action.payload;
-      if (!id) return;
+      if (!idValido(id)) return;
       state.entries = state.entries.filter(e => e.id !== id);
       state.entries.unshift({ id, viewedAt: Date.now() });
       if (state.entries.length > MAX_RECENTLY_VIEWED) {
@@ -86,6 +91,12 @@ const recentlyViewedSlice = createSlice({
       // Merge rather than replace so partial fetches never clear previously loaded listings
       Object.assign(state.listings, action.payload);
     },
+    // Anúncios que já não existem (apagados ou fechados): saem da lista, senão
+    // voltavam a ser pedidos — e a dar 404 — em cada página.
+    removeRecentlyViewed: (state, action) => {
+      const ids = new Set(action.payload || []);
+      state.entries = state.entries.filter(e => !ids.has(e.id));
+    },
     clearRecentlyViewed: state => {
       state.entries = [];
       state.currentUserId = null;
@@ -94,7 +105,13 @@ const recentlyViewedSlice = createSlice({
   },
 });
 
-export const { initializeRecentlyViewed, addToRecentlyViewed, setRecentlyViewedListings, clearRecentlyViewed } = recentlyViewedSlice.actions;
+export const {
+  initializeRecentlyViewed,
+  addToRecentlyViewed,
+  setRecentlyViewedListings,
+  removeRecentlyViewed,
+  clearRecentlyViewed,
+} = recentlyViewedSlice.actions;
 
 const selectEntries = state => state.recentlyViewed?.entries;
 let _lastEntries = null;
@@ -194,8 +211,10 @@ export const fetchRecentlyViewedListings = config => async (dispatch, getState, 
 
   // Only fetch listings not already loaded — safe to call on every entries change
   const loadedIds = new Set(Object.keys(state.recentlyViewed?.listings || {}));
-  const idsToFetch = ids.filter(id => !loadedIds.has(id));
-  if (idsToFetch.length === 0) return;
+  const invalidos = ids.filter(id => !idValido(id));
+  const idsToFetch = ids.filter(id => idValido(id) && !loadedIds.has(id));
+  const inexistentes = [...invalidos];
+  if (idsToFetch.length === 0 && inexistentes.length === 0) return;
 
   const {
     aspectWidth = 1,
@@ -229,6 +248,9 @@ export const fetchRecentlyViewedListings = config => async (dispatch, getState, 
             showWithRetry(id, attempt + 1)
           );
         }
+        // 404/400: o anúncio não existe (ou o id não presta). Outros erros
+        // (rede, 5xx) não provam nada e o id fica para a próxima vez.
+        if (err && (err.status === 404 || err.status === 400)) inexistentes.push(id);
         return null;
       });
 
@@ -247,6 +269,17 @@ export const fetchRecentlyViewedListings = config => async (dispatch, getState, 
   }
   if (Object.keys(allListings).length > 0) {
     dispatch(setRecentlyViewedListings(allListings));
+  }
+  if (inexistentes.length > 0) {
+    dispatch(removeRecentlyViewed(inexistentes));
+    const st = getState();
+    if (st.auth?.isAuthenticated) {
+      sdk.currentUser
+        .updateProfile({ privateData: { recentlyViewed: st.recentlyViewed?.entries || [] } })
+        .catch(() => {});
+    } else {
+      saveSessionEntries(st.recentlyViewed?.entries || []);
+    }
   }
 };
 
