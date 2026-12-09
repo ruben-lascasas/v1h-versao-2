@@ -2,6 +2,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory, useLocation } from 'react-router-dom';
 import classNames from 'classnames';
+import { useLocale } from '../../context/localeContext';
 
 import {
   selectIsFavorite,
@@ -39,6 +40,7 @@ const FavoriteButton = props => {
   // being able to like themselves.
   const { listingId, className, initialCount, readOnly = false } = props;
   const dispatch = useDispatch();
+  const { locale } = useLocale();
   const history = useHistory();
   const location = useLocation();
   const isAuthenticated = useSelector(state => state.auth?.isAuthenticated);
@@ -72,6 +74,9 @@ const FavoriteButton = props => {
     dispatch(toggleFavoriteAndSync(listingId));
   };
 
+  // O nome do botão é o que um leitor de ecrã diz; estava sempre em inglês.
+  const isEN = locale === 'en';
+
   return (
     <button
       type="button"
@@ -84,10 +89,16 @@ const FavoriteButton = props => {
       aria-pressed={readOnly ? undefined : isFavorite}
       aria-label={
         readOnly
-          ? `${numericCount} favourites`
+          ? isEN
+            ? `${numericCount} favourites`
+            : `${numericCount} ${numericCount === 1 ? 'favorito' : 'favoritos'}`
           : isFavorite
-            ? 'Remove from favorites'
-            : 'Add to favorites'
+            ? isEN
+              ? 'Remove from favourites'
+              : 'Remover dos favoritos'
+            : isEN
+              ? 'Add to favourites'
+              : 'Adicionar aos favoritos'
       }
       tabIndex={readOnly ? -1 : 0}
     >

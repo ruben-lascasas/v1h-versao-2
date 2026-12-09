@@ -431,7 +431,7 @@ const SectionHighlightedListing = props => {
           className={css.navArrow}
           onClick={() => setCurrentImageIndex(i => Math.max(0, i - 1))}
           disabled={currentImageIndex === 0}
-          aria-label="Previous image"
+          aria-label="Imagem anterior"
         >‹</button>
         <div className={css.imageCounter}>
           {currentImageIndex + 1} {isEN ? 'of' : 'de'} {imgTotal}
@@ -440,7 +440,7 @@ const SectionHighlightedListing = props => {
           className={css.navArrow}
           onClick={() => setCurrentImageIndex(i => Math.min(imgTotal - 1, i + 1))}
           disabled={currentImageIndex === imgTotal - 1}
-          aria-label="Next image"
+          aria-label="Imagem seguinte"
         >›</button>
       </div>
     );
@@ -803,7 +803,7 @@ const SectionHighlightedListing = props => {
           >
             <button
               className={css.outerArrow}
-              aria-label="Previous listing"
+              aria-label="Anúncio anterior"
               onClick={() => {
                 setCurrentSlideIndex(i => (i - 1 + totalSlides) % totalSlides);
                 setCurrentImageIndex(0);
@@ -825,7 +825,7 @@ const SectionHighlightedListing = props => {
             </div>
             <button
               className={css.outerArrow}
-              aria-label="Next listing"
+              aria-label="Anúncio seguinte"
               onClick={() => {
                 setCurrentSlideIndex(i => (i + 1) % totalSlides);
                 setCurrentImageIndex(0);

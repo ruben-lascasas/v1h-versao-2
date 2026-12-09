@@ -12,7 +12,7 @@ import css from './BookingModeToggle.module.css';
 const BookingModeToggle = props => {
   const { mode, onChange } = props;
   return (
-    <div className={css.root} role="tablist" aria-label="Booking mode">
+    <div className={css.root} role="tablist" aria-label="Modo de reserva">
       <button
         type="button"
         role="tab"

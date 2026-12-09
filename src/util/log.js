@@ -146,5 +146,5 @@ export const onRecoverableError = (e, componentStack) => {
   }
 
   // Replace with your error monitoring service.
-  error(error, 'recoverable-error', data);
+  error(e, 'recoverable-error', data);
 };

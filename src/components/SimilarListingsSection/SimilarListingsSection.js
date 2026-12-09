@@ -70,7 +70,7 @@ const SimilarListingsSection = ({ currentListingId, categoryLevel1 }) => {
           className={css.arrowLeft}
           onClick={() => scroll('left')}
           disabled={!canScrollLeft}
-          aria-label="Scroll left"
+          aria-label="Ver anteriores"
         >
           <span>‹</span>
         </button>
@@ -85,7 +85,7 @@ const SimilarListingsSection = ({ currentListingId, categoryLevel1 }) => {
           className={css.arrowRight}
           onClick={() => scroll('right')}
           disabled={!canScrollRight}
-          aria-label="Scroll right"
+          aria-label="Ver seguintes"
         >
           <span>›</span>
         </button>

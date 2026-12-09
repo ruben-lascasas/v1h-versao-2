@@ -175,6 +175,15 @@ const TopbarComponent = props => {
     routeConfiguration,
   } = props;
 
+  // O servidor desenha a página sem o utilizador (o currentUser só chega no
+  // browser). Se o avatar e o ponto de notificações aparecessem logo na
+  // hidratação, o HTML do servidor não batia certo e o React deitava-o fora e
+  // redesenhava a página inteira — em todas as páginas, para quem tem sessão.
+  // O TopbarDesktop já faz o mesmo com o seu `mounted`.
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
+  const utilizadorNoBrowser = montado && isAuthenticated ? currentUser : null;
+
   // Sync the search-history "active user" with the currently authenticated
   // user so all search bars across the site (topbar, hero, 404, profile…)
   // see only this user's recent searches and don't leak between accounts.
@@ -301,7 +310,8 @@ const TopbarComponent = props => {
   const customLinks = getResolvedCustomLinks(sortedCustomLinks, routeConfiguration);
   const resolvedCurrentPage = currentPage || getResolvedCurrentPage(location, routeConfiguration);
 
-  const notificationDot = notificationCount > 0 ? <div className={css.notificationDot} /> : null;
+  const notificationDot =
+    montado && notificationCount > 0 ? <div className={css.notificationDot} /> : null;
 
   const hasMatchMedia = typeof window !== 'undefined' && window?.matchMedia;
   const isMobileLayout = hasMatchMedia
@@ -449,10 +459,10 @@ const TopbarComponent = props => {
             // ignoram.
             aria-label={intl.formatMessage({ id: 'Topbar.accountIcon' })}
           >
-            {isAuthenticated && currentUser ? (
+            {utilizadorNoBrowser ? (
               <Avatar
                 className={css.accountMenuAvatar}
-                user={currentUser}
+                user={utilizadorNoBrowser}
                 disableProfileLink
               />
             ) : (

@@ -174,7 +174,7 @@ const ReportUserModal = ({ isOpen, onClose, user }) => {
           <h2 className={css.title}>
             <FormattedMessage id="ReportUserModal.title" />
           </h2>
-          <button type="button" className={css.close} onClick={onClose} aria-label="Close">×</button>
+          <button type="button" className={css.close} onClick={onClose} aria-label="Fechar">×</button>
         </div>
 
         <div className={css.scrollArea}>
@@ -288,7 +288,7 @@ const ReportUserModal = ({ isOpen, onClose, user }) => {
                         type="button"
                         className={css.thumbRemove}
                         onClick={() => handleRemoveAttachment(i)}
-                        aria-label="Remove"
+                        aria-label="Remover"
                       >×</button>
                     </div>
                   ))}

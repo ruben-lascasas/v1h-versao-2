@@ -162,7 +162,7 @@ const DatePickerHeader = props => {
               })}
               disabled={isYearBeforeMin(viewYear - 1)}
               onClick={() => setViewYear(y => y - 1)}
-              aria-label="Previous year"
+              aria-label="Ano anterior"
             >
               <PrevIcon />
             </button>
@@ -174,7 +174,7 @@ const DatePickerHeader = props => {
               })}
               disabled={isYearAfterMax(viewYear + 1)}
               onClick={() => setViewYear(y => y + 1)}
-              aria-label="Next year"
+              aria-label="Ano seguinte"
             >
               <NextIcon />
             </button>
