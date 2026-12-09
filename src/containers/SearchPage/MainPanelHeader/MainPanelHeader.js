@@ -41,8 +41,10 @@ const MainPanelHeader = props => {
   return (
     <div className={classes}>
       <div className={css.searchOptions}>
-        <h1 className={css.searchResultSummary}>
-          <span className={css.resultsFound}>
+        {/* O h1 é só a contagem: com o botão lá dentro, o título da página
+            ficava "6 resultadosGuardar esta pesquisa". */}
+        <div className={css.searchResultSummary}>
+          <h1 className={css.resultsFound}>
             {searchInProgress ? (
               <FormattedMessage id="MainPanelHeader.loadingResults" />
             ) : (
@@ -51,9 +53,9 @@ const MainPanelHeader = props => {
                 values={{ count: resultsCount }}
               />
             )}
-          </span>
+          </h1>
           {listingsAreLoaded && !searchInProgress ? <SaveSearchButton /> : null}
-        </h1>
+        </div>
         {isSortByActive ? (
           <div className={css.sortyByWrapper}>
             <span className={css.sortyBy}>

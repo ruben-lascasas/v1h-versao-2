@@ -53,6 +53,11 @@ const TermsOfServicePageComponent = props => {
   return (
     <Page
       title={isEN ? 'Terms of Service | Venue1Hub' : 'Termos de Serviço | Venue1Hub'}
+      description={
+        isEN
+          ? 'The rules for using Venue1Hub: accounts, bookings, payments, cancellations and responsibilities of clients and hosts.'
+          : 'As regras de utilização da Venue1Hub: contas, reservas, pagamentos, cancelamentos e responsabilidades de clientes e anfitriões.'
+      }
       scrollingDisabled={scrollingDisabled}
     >
       <LayoutSingleColumn hideRecentlyViewed topbar={<TopbarContainer />} footer={<FooterContainer />}>

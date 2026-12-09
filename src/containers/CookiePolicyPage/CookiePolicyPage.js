@@ -51,6 +51,11 @@ const CookiePolicyPageComponent = props => {
   return (
     <Page
       title={isEN ? 'Cookie Policy | Venue1Hub' : 'Política de Cookies | Venue1Hub'}
+      description={
+        isEN
+          ? 'Which cookies Venue1Hub uses, what they are for and how to accept or refuse them.'
+          : 'Que cookies a Venue1Hub usa, para que servem e como os aceitar ou recusar.'
+      }
       scrollingDisabled={scrollingDisabled}
     >
       <LayoutSingleColumn hideRecentlyViewed topbar={<TopbarContainer />} footer={<FooterContainer />}>

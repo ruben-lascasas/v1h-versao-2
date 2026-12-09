@@ -15,6 +15,8 @@
 
 .searchResultSummary {
   composes: textSmall from global;
+  /* Vinha do elemento h1, quando o h1 era este contentor. */
+  font-family: var(--fontFamilyHeading);
 
   font-size: 16px;
   line-height: 20px;
@@ -43,6 +45,11 @@
 }
 
 .resultsFound {
+  /* É o h1 da página, mas com o aspeto do texto à volta. */
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  display: inline;
   white-space: normal;
   flex: 1 1 auto;
   min-width: 0;

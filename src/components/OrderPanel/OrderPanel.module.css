@@ -35,6 +35,8 @@
 }
 
 .heading {
+  /* É um h2 com o aspeto de h1: a letra de título vinha do elemento h1. */
+  font-family: var(--fontFamilyHeading);
   color: var(--colorGrey700);
   width: 100%;
   margin-top: 0;

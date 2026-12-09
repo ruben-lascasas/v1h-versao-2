@@ -37,7 +37,13 @@ const defaultConfig = {
   listingMaximumPriceSubUnits: 1000000,
 
   // Marketplace name is needed for microcopy (aka marketplace texts) and in meta tags (bots and social media sharing reads those)
-  marketplaceName: process.env.REACT_APP_MARKETPLACE_NAME || '[Marketplace Name]',
+  // No Render a variável está como "VENUE1HUB", e era assim que o nome aparecia
+  // nas pré-visualizações de partilha, nos dados estruturados do Google e em
+  // frases como "Iniciar sessão em VENUE1HUB". A marca escreve-se Venue1Hub.
+  marketplaceName:
+    (process.env.REACT_APP_MARKETPLACE_NAME || '').trim().toUpperCase() === 'VENUE1HUB'
+      ? 'Venue1Hub'
+      : process.env.REACT_APP_MARKETPLACE_NAME || '[Marketplace Name]',
 
   // Modify Stripe configuration in configStripe.js
   // - picks REACT_APP_STRIPE_PUBLISHABLE_KEY from environment variables

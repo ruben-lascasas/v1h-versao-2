@@ -245,6 +245,10 @@ app.get('/robots.txt', robotsTxtRoute);
 // Handle different sitemap-* resources. E.g. /sitemap-index.xml
 app.get('/sitemap-:resource', sitemapResourceRoute);
 
+// /p/about é a página de exemplo da Sharetribe ("About us", em inglês) que
+// continua na Console e estava indexada pelo sitemap. A nossa é /sobre-nos.
+app.get('/p/about', (req, res) => res.redirect(301, '/sobre-nos'));
+
 // Generate web app manifest
 // When developing with "yarn run dev",
 // you can reach the manifest from http://localhost:3500/site.webmanifest

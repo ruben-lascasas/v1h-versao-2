@@ -785,6 +785,17 @@
   color: var(--colorGrey700);
 }
 
+.tituloComoH1 {
+  /* Repõe o que o elemento h1 dava a este título, agora que é um h2. */
+  line-height: 24px;
+  padding: 3px 0;
+
+  @media (--viewportMedium) {
+    line-height: 64px;
+    padding: 0;
+  }
+}
+
 .orderPanelTitle {
   /* Font */
   font-family: 'Britannic Bold', 'Impact', sans-serif;

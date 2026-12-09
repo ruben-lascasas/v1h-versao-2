@@ -964,9 +964,11 @@ export const ListingPageComponent = props => {
                       </span>
                     ) : null}
                   </div>
-                  <h1 className={css.orderPanelTitle}>
+                  {/* h2: o h1 da página é o título móvel, mais acima. Com três
+                      h1 com o mesmo texto, o Google não sabe qual é o título. */}
+                  <h2 className={classNames(css.orderPanelTitle, css.tituloComoH1)}>
                     <FormattedMessage id="ListingPage.orderTitle" values={{ title: richTitle }} />
-                  </h1>
+                  </h2>
                 </div>
               }
               payoutDetailsWarning={payoutDetailsWarning}

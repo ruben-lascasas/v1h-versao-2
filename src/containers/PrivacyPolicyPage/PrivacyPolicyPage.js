@@ -43,6 +43,11 @@ const PrivacyPolicyPageComponent = props => {
   return (
     <Page
       title={isEN ? 'Privacy Policy | Venue1Hub' : 'Política de Privacidade | Venue1Hub'}
+      description={
+        isEN
+          ? 'How Venue1Hub collects, uses and protects your personal data, and how to exercise your rights under the GDPR.'
+          : 'Como a Venue1Hub recolhe, usa e protege os seus dados pessoais, e como exercer os seus direitos ao abrigo do RGPD.'
+      }
       scrollingDisabled={scrollingDisabled}
     >
       <LayoutSingleColumn hideRecentlyViewed topbar={<TopbarContainer />} footer={<FooterContainer />}>

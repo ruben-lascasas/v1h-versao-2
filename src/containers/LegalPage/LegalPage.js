@@ -19,7 +19,11 @@ import css from './LegalPage.module.css';
 const Indice = ({ doc, isEN }) => {
   const seccoes = doc.blocos
     .map((b, i) => ({ ...b, i }))
-    .filter(b => b.tipo === 'h2' || b.tipo === 'h3');
+    .filter(b => b.tipo === 'h2' || b.tipo === 'h3')
+    // Nas cláusulas numeradas ("1.1.", "1.2.") o título é só o número: no
+    // índice dava dezenas de linhas vazias. E o "VENUE1HUB" que abre vários
+    // documentos é a marca, não uma secção.
+    .filter(b => !/^[\d.\s]*$/.test(b.texto) && b.texto.trim().toUpperCase() !== 'VENUE1HUB');
 
   if (seccoes.length < 4) return null;
 
@@ -87,7 +91,15 @@ export const LegalPageComponent = props => {
   if (!meta) return <NotFoundPage staticContext={props.staticContext} />;
 
   return (
-    <Page title={`${meta.curto} | Venue1Hub`} scrollingDisabled={scrollingDisabled}>
+    <Page
+      title={`${meta.curto} | Venue1Hub`}
+      description={
+        isEN
+          ? `${meta.curto} (Venue1Hub), version ${meta.versao}, in force since ${dataPorExtenso(meta.entradaEmVigor, true)}. Full text in Portuguese.`
+          : `${meta.curto} da Venue1Hub, versão ${meta.versao}, em vigor desde ${dataPorExtenso(meta.entradaEmVigor, false)}. Texto integral no Centro Jurídico.`
+      }
+      scrollingDisabled={scrollingDisabled}
+    >
       <LayoutSingleColumn hideRecentlyViewed topbar={<TopbarContainer />} footer={<FooterContainer />}>
         <div className={css.content}>
           <NamedLink name="LegalCentrePage" className={css.voltar}>

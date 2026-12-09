@@ -51,7 +51,20 @@ const defaultPublicPaths = {
   signup: { url: '/signup' },
   login: { url: '/login' },
   search: { url: '/s' },
+  comoFunciona: { url: '/como-funciona' },
+  sobreNos: { url: '/sobre-nos' },
+  contacto: { url: '/contact' },
+  cookies: { url: '/cookie-policy' },
+  centroJuridico: { url: '/legal' },
+  // Os documentos do Centro Jurídico (/legal/:slug).
+  ...Object.fromEntries(
+    require('../../src/config/legalDocuments.json').map(d => [`legal-${d.slug}`, { url: `/legal/${d.slug}` }])
+  ),
 };
+
+// Páginas da Console que não devem ir para o sitemap: /p/about é o exemplo
+// em inglês da Sharetribe e redireciona para /sobre-nos.
+const paginasForaDoSitemap = ['about'];
 
 // Time-to-live (ttl) is set to one day aka 86400 seconds
 const ttl = 86400; // seconds
@@ -270,7 +283,9 @@ const sitemapPages = (req, res, rootUrl, sdk) => {
         const assetFileName = asset.attributes?.assetPath?.slice(pathPrefix.length);
         const assetName = assetFileName.split('.')[0];
         const permanentPaths = ['landing-page', 'terms-of-service', 'privacy-policy'];
-        return permanentPaths.includes(assetName) ? picked : [...picked, `p/${assetName}`];
+        return permanentPaths.includes(assetName) || paginasForaDoSitemap.includes(assetName)
+          ? picked
+          : [...picked, `p/${assetName}`];
       }, []);
 
       const smStream = new SitemapStream({ hostname: rootUrl });
