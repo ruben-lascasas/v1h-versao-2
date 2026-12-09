@@ -227,7 +227,7 @@
   "BookingMoneyPaid.ContentForDaily": "Enviámos-lhe {amount,number,::.00} {currency} pela reserva de {listingTitle} feita por {customerDisplayName}, de {dateStart,date,::YYYYMMMd} a {dateEnd,date,::YYYYMMMd}. O valor pode demorar até sete dias a chegar à sua conta bancária.",
   "PurchaseOrderOperatorMarkedAsDelivered.ContentDelivered": "{marketplaceName} support marked an order for {listingTitle} by {customerDisplayName} as delivered on your behalf.",
   "InquiryNewInquiry.MessageTitle": "Mensagem:",
-  "UserJoined.ContactUsParagraph": "Se tiver alguma dúvida ou precisar de ajuda, responda a este email ou escreva-nos para mail@venue1hub.com.",
+  "UserJoined.ContactUsParagraph": "Se tiver alguma dúvida ou precisar de ajuda, escreva-nos para mail@venue1hub.com.",
   "PurchaseOrderCanceledFromDisputedCustomer.Content": "You earlier disputed your order for {listingTitle}. The dispute has been resolved in your favor. The order has now been canceled. You will receive a full refund.",
   "InquiryNewInquiry.Subject": "{customerDisplayName} enviou-lhe um pedido sobre {listingTitle}",
   "BookingReviewByOtherPartyUnpublished.Title": "Avalie {otherPartyDisplayName} para ver a avaliação que recebeu",
