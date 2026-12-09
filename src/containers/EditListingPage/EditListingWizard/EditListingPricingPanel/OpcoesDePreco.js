@@ -29,7 +29,8 @@ const OpcoesDePreco = props => {
     <section className={css.root}>
       <h3 className={css.titulo}>Mais opções de preço</h3>
       <p className={css.intro}>
-        Opcionais. Se não ligar nenhuma, o anúncio reserva-se como até aqui.
+        Opcionais. Se não selecionar nenhuma das opções abaixo, o anúncio reserva-se como
+        até aqui.
       </p>
 
       <label className={css.opcao}>
