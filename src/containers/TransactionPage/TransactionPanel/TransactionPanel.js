@@ -70,14 +70,14 @@ const MobileListingSummary = ({ listing, intl, className, showTitle, showPriceRo
         })
       : null;
 
-  // Find the first numeric custom field (typically "número de pessoas")
-  const numericEntry = Object.entries(publicData).find(
-    ([key, value]) =>
-      typeof value === 'number' &&
-      key !== 'price' &&
-      !['categoryLevel1', 'categoryLevel2', 'unitType'].includes(key)
-  );
-  const capacity = numericEntry ? numericEntry[1] : null;
+  // A capacidade lê-se do campo dela. Antes era "o primeiro número que
+  // aparecer em publicData" — e quando os anúncios passaram a ter
+  // `acrescimoFimDeSemana`, um salão de 80 pessoas aparecia com 20.
+  const capacity = Number(publicData.numero_pessoas) > 0
+    ? Number(publicData.numero_pessoas)
+    : Number(publicData.capacidade) > 0
+    ? Number(publicData.capacidade)
+    : null;
 
   return (
     <div className={className || css.mobileListingSummary}>

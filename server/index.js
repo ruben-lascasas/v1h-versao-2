@@ -166,6 +166,21 @@ if (TRUST_PROXY === 'true') {
 }
 
 app.use(compression());
+
+// O service worker tem de ser servido da raiz (o seu âmbito é o da pasta de
+// onde vem) e nunca de cache, senão uma versão nova demora dias a chegar.
+// Estava no build mas não havia rota: o pedido caía na renderização da app e
+// devolvia 404, por isso o registo falhava em todas as páginas e o botão
+// "Instalar app" nunca podia funcionar.
+app.get('/service-worker.js', (req, res) => {
+  res.set({
+    'Content-Type': 'application/javascript; charset=utf-8',
+    'Cache-Control': 'no-cache',
+    'Service-Worker-Allowed': '/',
+  });
+  res.sendFile(path.join(buildPath, 'service-worker.js'));
+});
+
 app.use(
   '/static',
   express.static(path.join(buildPath, 'static'), {

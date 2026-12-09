@@ -94,13 +94,19 @@ export const getListingCardTranslations = (listing, config, intl) => {
    */
   const segundoPrecoMessage = showPrice && isBookable ? segundoPrecoMensagem(listing, intl) : null;
 
-  const cardAriaLabel =
-    priceMessage.length > 0
-      ? intl.formatMessage(
-          { id: 'ListingCard.screenreader.label' },
-          { listingTitle: title, formattedPrice: priceMessage }
-        )
-      : title;
+  // O nome do cartão para leitores de ecrã tem de ser texto. `priceMessage`
+  // leva elementos React (para o estilo do preço), e passá-lo aqui dava
+  // "Sala, ,[object Object], ,[object Object]".
+  const precoEmTexto =
+    showPrice && formattedPrice != null
+      ? [formattedPrice, isBookable ? perUnitString : ''].filter(Boolean).join(' ')
+      : '';
+  const cardAriaLabel = precoEmTexto
+    ? intl.formatMessage(
+        { id: 'ListingCard.screenreader.label' },
+        { listingTitle: title, formattedPrice: precoEmTexto }
+      )
+    : title;
 
   return {
     titlePlain: title,

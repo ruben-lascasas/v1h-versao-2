@@ -1164,6 +1164,8 @@ export const TransactionPageComponent = props => {
               servidor que quem pede é parte da reserva. */}
           {transaction?.id?.uuid ? (
             <div className={css.ligacoesJuridicas}>
+              {/* Numa conversa que ainda não é reserva não há contrato. */}
+              {transaction?.booking?.id ? (
               <NamedLink
                 name="BookingContractPage"
                 params={{ id: transaction.id.uuid }}
@@ -1171,6 +1173,7 @@ export const TransactionPageComponent = props => {
               >
                 {intl.locale?.startsWith('en') ? 'Booking contract' : 'Contrato da reserva'}
               </NamedLink>
+              ) : null}
               <NamedLink
                 name="ResolutionPage"
                 params={{ id: transaction.id.uuid }}

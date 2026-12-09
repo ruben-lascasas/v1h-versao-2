@@ -1880,7 +1880,7 @@
   "TransactionPage.loadingOrderData": "A carregar os dados do pedido.",
   "TransactionPage.loadingSaleData": "A carregar os dados da venda.",
   "TransactionPage.messageSenderBanned": "Esta mensagem está oculta por motivos de segurança.",
-  "TransactionPage.schemaTitle": "Detalhes da venda: {title} | {h1}",
+  "TransactionPage.schemaTitle": "{title} | {h1}",
   "TransactionPage.unknownTransactionProcess": "Os processos da plataforma parecem estar desatualizados. Por favor, contacte o operador da plataforma.",
   "TransactionPanel.activityHeading": "Atividade",
   "TransactionPanel.bookingLocationHeading": "Localização",
