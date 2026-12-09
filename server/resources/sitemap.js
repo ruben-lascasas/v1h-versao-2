@@ -63,8 +63,8 @@ const defaultPublicPaths = {
 };
 
 // Páginas da Console que não devem ir para o sitemap: /p/about é o exemplo
-// em inglês da Sharetribe e redireciona para /sobre-nos.
-const paginasForaDoSitemap = ['about'];
+// em inglês da Sharetribe (→ /sobre-nos) e /p/tendencias um rascunho (→ /s).
+const paginasForaDoSitemap = ['about', 'tendencias'];
 
 // Time-to-live (ttl) is set to one day aka 86400 seconds
 const ttl = 86400; // seconds

@@ -248,6 +248,10 @@ app.get('/sitemap-:resource', sitemapResourceRoute);
 // /p/about é a página de exemplo da Sharetribe ("About us", em inglês) que
 // continua na Console e estava indexada pelo sitemap. A nossa é /sobre-nos.
 app.get('/p/about', (req, res) => res.redirect(301, '/sobre-nos'));
+// /p/tendencias era um rascunho na Console (título "Tendencias", sem conteúdo
+// próprio além da grelha de anúncios). Tirado do site a pedido do Rúben; quem
+// lá chegar vai para a pesquisa, que mostra os mesmos anúncios.
+app.get('/p/tendencias', (req, res) => res.redirect(301, '/s'));
 
 // Generate web app manifest
 // When developing with "yarn run dev",
