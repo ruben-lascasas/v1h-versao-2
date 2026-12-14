@@ -885,7 +885,15 @@ const validUserFields = (userFields, userTypesInUse) => {
   const scopeOptions = ['public', 'private', 'protected', 'metadata'];
   const validSchemaTypes = ['enum', 'multi-enum', 'text', 'long', 'boolean', 'youtubeVideoUrl'];
 
-  return userFields.reduce((acc, data) => {
+  // Campos com scope "metadata" só podem ser escritos pela equipa/servidor: os
+  // formulários genéricos do modelo nunca os poderiam guardar. A Profissão é
+  // um deles (tipo "shortText", que este modelo nem conhece) e tem tratamento
+  // próprio — ProfessionField no registo e /api/profile-metadata. Ficavam
+  // descartados de qualquer forma, mas com um aviso em cada página renderizada,
+  // que enchia o registo do Render.
+  const camposDoModelo = (userFields || []).filter(f => f?.scope !== 'metadata');
+
+  return camposDoModelo.reduce((acc, data) => {
     const schemaType = data.schemaType;
 
     const validationData = Object.entries(data).reduce(

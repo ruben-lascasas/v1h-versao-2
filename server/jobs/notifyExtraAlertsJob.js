@@ -29,7 +29,7 @@
 const cron = require('node-cron');
 const L = require('../api-util/emailLayout');
 const { Resend } = require('resend');
-const { mailFrom } = require('../api-util/emailSender');
+const { enviarEmail } = require('../api-util/emailSender');
 const { getIntegrationSdk } = require('../api-util/sdk');
 
 const PER_PAGE = 100;
@@ -113,13 +113,78 @@ const fetchListingsUpdatedSince = (sdk, since) =>
     })
   );
 
-const fetchReviewsCreatedSince = (sdk, since) =>
-  fetchUntilCutoff(
-    sdk.reviews.query.bind(sdk.reviews),
-    { state: 'public', include: ['author', 'subject', 'listing'] },
-    since,
-    'createdAt'
-  );
+// A Integration API não tem `reviews` (o sdk.reviews era undefined e o tick
+// inteiro rebentava a cada 5 minutos com "reading 'query'", antes de gravar
+// fosse o que fosse — nem os alertas de edição chegavam a sair). As avaliações
+// lêem-se pelos eventos. Uma avaliação conta quando fica pública: ao ser criada
+// já pública, ou quando passa de "pending" a "public" (a primeira das duas
+// avaliações de uma reserva só se publica depois).
+const uuidDe = ref => {
+  if (!ref) return null;
+  if (typeof ref === 'string') return ref;
+  if (ref.uuid) return String(ref.uuid);
+  if (ref.id) return uuidDe(ref.id);
+  if (ref.data) return uuidDe(ref.data);
+  return null;
+};
+
+// O recurso do evento vem no formato da API ({ attributes, relationships }),
+// mas aceitamos também a forma achatada ({ rating, author: { id } }) que a CLI
+// mostra. Devolve uma avaliação com a forma que o resto do tick já usa.
+const avaliacaoDoEvento = evento => {
+  const a = evento?.attributes || {};
+  const r = a.resource || {};
+  const attrs = r.attributes || r;
+  const rel = r.relationships || {};
+  const ref = nome => uuidDe(rel[nome]) || uuidDe(r[nome]);
+  const id = uuidDe(r.id) || uuidDe(a.resourceId);
+  if (!id) return null;
+  const comoRel = uuid => (uuid ? { data: { id: { uuid } } } : undefined);
+  return {
+    id: { uuid: id },
+    attributes: {
+      rating: attrs.rating,
+      content: attrs.content,
+      state: attrs.state,
+      createdAt: attrs.createdAt,
+    },
+    relationships: {
+      author: comoRel(ref('author')),
+      subject: comoRel(ref('subject')),
+      listing: comoRel(ref('listing')),
+    },
+    _eventType: a.eventType,
+    _estadoAnterior: a.previousValues?.attributes?.state || a.previousValues?.state,
+  };
+};
+
+const ficouPublica = av =>
+  av &&
+  av.attributes.state === 'public' &&
+  (av._eventType === 'review/created' || av._estadoAnterior !== 'public');
+
+const MAX_EVENT_PAGES = 20;
+const fetchReviewsCreatedSince = async (sdk, since) => {
+  const porId = new Map();
+  let startAfterSequenceId;
+  for (let pagina = 0; pagina < MAX_EVENT_PAGES; pagina++) {
+    const params = {
+      eventTypes: 'review/created,review/updated',
+      ...(startAfterSequenceId != null ? { startAfterSequenceId } : { createdAtStart: since }),
+    };
+    // eslint-disable-next-line no-await-in-loop
+    const res = await sdk.events.query(params);
+    const eventos = res?.data?.data || [];
+    eventos.forEach(ev => {
+      const av = avaliacaoDoEvento(ev);
+      if (ficouPublica(av)) porId.set(av.id.uuid, av);
+    });
+    if (eventos.length < 100) break;
+    startAfterSequenceId = eventos[eventos.length - 1]?.attributes?.sequenceId;
+    if (startAfterSequenceId == null) break;
+  }
+  return [...porId.values()];
+};
 
 // Fetch every user (we need their follow/favorite arrays to know who to
 // notify). Capped at MAX_USER_PAGES to stop a runaway from blowing through
@@ -405,21 +470,13 @@ const runOnce = async () => {
             },
             locale
           );
-          try {
-            await resend.emails.send({
-              from: mailFrom(),
-              to: [email],
-              subject: subj,
-              html,
-            });
-          } catch (e) {
-            console.error(
-              '[extraAlerts] review email failed for',
-              email,
-              ':',
-              e?.message || e
-            );
-          }
+          // eslint-disable-next-line no-await-in-loop
+          await enviarEmail(resend, {
+            para: email,
+            subject: subj,
+            html,
+            contexto: '[extraAlerts]',
+          });
         }
       }
 
@@ -483,4 +540,10 @@ const start = () => {
   }
 };
 
-module.exports = { start, runOnce, buildReviewReceivedEmail };
+module.exports = {
+  start,
+  runOnce,
+  buildReviewReceivedEmail,
+  fetchReviewsCreatedSince,
+  avaliacaoDoEvento,
+};
