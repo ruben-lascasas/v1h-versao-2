@@ -80,7 +80,19 @@ export const isFieldFor = (entityTypeKey, entityType, fieldConfig) => {
 
 export const isFieldForUserType = (userType, fieldConfig) =>
   isFieldFor('userType', userType, fieldConfig);
+/**
+ * Campos que só descrevem um espaço. Na Console estão para "todos os tipos de
+ * anúncio" e não há forma de os tirar só aos serviços sem os partir para os
+ * espaços — por isso quem anunciava um serviço (fotógrafo, catering...) via
+ * "Usos do espaço", "Número de pessoas que o espaço pode acolher" e as
+ * comodidades. Excluímo-los aqui, que é o sítio único que decide que campos
+ * valem para cada tipo: formulário, gravação, página do anúncio e filtros.
+ */
+const SERVICE_LISTING_TYPE = 'servico';
+const CAMPOS_SO_DE_ESPACO = ['usos', 'numero_pessoas', 'comodidades'];
+
 export const isFieldForListingType = (listingType, fieldConfig) =>
+  !(listingType === SERVICE_LISTING_TYPE && CAMPOS_SO_DE_ESPACO.includes(fieldConfig?.key)) &&
   isFieldFor('listingType', listingType, fieldConfig);
 export const isFieldForCategory = (categories, fieldConfig) =>
   isFieldFor('category', categories, fieldConfig);
