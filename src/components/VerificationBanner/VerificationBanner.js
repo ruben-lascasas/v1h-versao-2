@@ -62,10 +62,18 @@ const VerificationBanner = () => {
     const previous = el.previousElementSibling;
     const isDetached =
       previous && ['fixed', 'absolute'].includes(getComputedStyle(previous).position);
-    el.style.marginTop = isDetached ? `${previous.getBoundingClientRect().height}px` : '';
-    document.documentElement.style.setProperty(
-      '--verificationBannerHeight',
-      `${el.getBoundingClientRect().height}px`
+    const topbarHeight = isDetached ? previous.getBoundingClientRect().height : 0;
+    el.style.marginTop = isDetached ? `${topbarHeight}px` : '';
+    const bannerHeight = el.getBoundingClientRect().height;
+    const root = document.documentElement.style;
+    root.setProperty('--verificationBannerHeight', `${bannerHeight}px`);
+    // Espaço que o aviso já ocupa no fluxo (a margem da barra fixa + ele
+    // próprio). A pesquisa reservava a barra + o aviso por conta própria e,
+    // com o aviso também no fluxo, o mesmo espaço ficava contado duas vezes:
+    // um vazio da altura da barra + aviso por cima dos resultados.
+    root.setProperty(
+      '--verificationBannerFlow',
+      isDetached ? `${topbarHeight + bannerHeight}px` : '0px'
     );
   }, []);
 
@@ -75,6 +83,7 @@ const VerificationBanner = () => {
     return () => {
       window.removeEventListener('resize', syncOffset);
       document.documentElement.style.removeProperty('--verificationBannerHeight');
+      document.documentElement.style.removeProperty('--verificationBannerFlow');
     };
   });
 
