@@ -56,7 +56,7 @@
   background: none;
   border: none;
   padding: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 600;
   color: #7C6350;
@@ -98,7 +98,7 @@
   border: 1.5px solid #BAA38A;
   border-radius: 4px;
   color: #2E2E2E;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -349,7 +349,8 @@
   composes: h3 from global;
   display: block;
   margin-bottom: 0;
-  font-family: 'Britannic Bold', 'Georgia', serif;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   color: #3F3131;
 }
 
@@ -458,7 +459,7 @@
 }
 
 .providerName {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 16px;
   font-weight: 700;
   color: #3F3131;
@@ -467,7 +468,7 @@
 }
 
 .providerLastOnline {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #BAA38A;
   font-style: italic;
@@ -478,7 +479,7 @@
   display: flex;
   align-items: flex-start;
   gap: 3px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #7C6350;
   line-height: 1.4;
@@ -487,7 +488,7 @@
 }
 
 .followButton {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -509,7 +510,7 @@
 }
 
 .followingButton {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -546,7 +547,8 @@
 .detailCardTitle {
   margin-top: 0;
   margin-bottom: 10px;
-  font-family: 'Britannic Bold', 'Georgia', serif;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   color: #3F3131;
 
   @media (--viewportLarge) {
@@ -557,7 +559,7 @@
 
 .detailCardSubtitle {
   composes: h5 from global;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #7C6350;
 
   margin-top: 0;
@@ -610,7 +612,7 @@
 .orderBreakdownTitle {
   letter-spacing: 1px;
   font-weight: var(--fontWeightMedium);
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #7C6350;
   margin: 0 24px;
 
@@ -647,7 +649,7 @@
 }
 
 .chatPrompt {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 18px;
   font-weight: 700;
   color: var(--colorBlack);
@@ -739,15 +741,16 @@
 
 .sendingMessageNotAllowed {
   color: var(--colorGrey600);
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   margin: 0;
   padding: 12px 0 0;
 }
 
 .chatCardTitle {
-  font-family: 'Britannic Bold', 'Georgia', serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 24px;
   color: var(--colorBlack);
   margin: 24px 24px 16px 24px;
@@ -812,7 +815,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
   font-size: 15px;
   color: var(--colorBlack);
@@ -822,7 +825,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 400;
   color: #BAA38A;
@@ -835,13 +838,13 @@
 }
 
 .chatCardOnline {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #7C6350;
 }
 
 .chatCardFollowBtn {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -859,7 +862,7 @@
 }
 
 .chatCardFollowingBtn {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -893,7 +896,7 @@
 }
 
 .chatCardError {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: var(--colorFail);
   margin: 0 0 8px;
@@ -960,7 +963,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 
   @media (--viewportLarge) {
     display: none;
@@ -1018,7 +1021,7 @@
 
 .summarySectionTitle {
   margin: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1048,8 +1051,8 @@
 }
 .summaryTitle {
   margin: 0 0 4px 0;
-  font-family: 'Britannic Bold', 'Georgia', serif;
-  font-weight: var(--fontWeightBold);
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 22px;
   line-height: 1.2;
   color: #3F3131;
@@ -1077,9 +1080,10 @@
    so the price sits right under the capacity row instead of below the form
    header. */
 .summaryPrice {
-  font-family: 'Britannic Bold', 'Georgia', serif;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: var(--fontWeightHeading);
   color: #3F3131;
   margin-top: 6px;
 }
@@ -1129,7 +1133,7 @@
        Bottom margin stays small so the OrderPanel form hugs the capacity
        row in the customer-inquiry state. */
     margin: 8px 48px 12px 48px;
-    font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+    font-family: var(--fontFamily);
 
     /* Tighter capacity spacing than mobile — pull it closer to the location */
     & .summaryCapacity {

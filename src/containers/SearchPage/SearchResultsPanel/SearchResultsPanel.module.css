@@ -79,7 +79,7 @@
 
 .showingRange {
   text-align: center;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   color: var(--colorGrey700);

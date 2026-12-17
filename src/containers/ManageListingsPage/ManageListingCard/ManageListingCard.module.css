@@ -346,7 +346,7 @@
 
   /* Font */
   font-family: var(--fontFamilyHeading);
-  font-weight: var(--fontWeightSemiBold);
+  font-weight: var(--fontWeightHeading);
   line-height: 24px;
 
   color: var(--colorGrey700);

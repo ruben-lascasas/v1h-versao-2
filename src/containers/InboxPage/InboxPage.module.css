@@ -97,8 +97,8 @@
   padding: 0px 0 8px 0;
   margin-top: 0;
   margin-bottom: 0;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 20px;
   line-height: 1.3;
   white-space: nowrap;
@@ -124,8 +124,8 @@
 /* Page title in the content column, on the same scale as the other app
    pages (cart, profile, account settings). */
 .pageHeading {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 34px;
   line-height: 1.15;
   color: var(--colorBlack);
@@ -346,7 +346,7 @@
 .itemUsername {
   grid-area: name;
 
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
   font-size: 14px;
   color: var(--colorBlack);
@@ -363,7 +363,7 @@
 }
 .itemTitle {
   grid-area: item;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: var(--colorGrey700);
 
@@ -373,7 +373,7 @@
 
 .itemDetails {
   grid-area: details;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: var(--colorGrey700);
 
@@ -383,7 +383,7 @@
 
 .itemSeats {
   grid-area: seats;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: var(--colorGrey700);
 
@@ -394,7 +394,7 @@
 .itemState {
   grid-area: state;
 
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 18px;
   font-weight: var(--fontWeightMedium);
@@ -616,7 +616,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: #7C6350;
@@ -653,7 +653,7 @@
   display: inline-block;
   width: 80px;
   text-align: center;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -667,7 +667,7 @@
 }
 
 .bookingCardProviderName {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   color: #3F3131;
@@ -677,7 +677,7 @@
 }
 
 .bookingCardProviderOnline {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   color: #7C6350;
   font-style: italic;
@@ -690,7 +690,7 @@
 
 .bookingCardFollowBtn,
 .bookingCardFollowingBtn {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -825,7 +825,7 @@
 }
 
 .messageCardName {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
   font-size: 14px;
   color: var(--colorBlack);
@@ -841,7 +841,7 @@
 }
 
 .messageCardListing {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: var(--colorGrey600);
   margin: 0;
@@ -857,7 +857,7 @@
 .messageCardMeta {
   display: flex;
   align-items: center;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: var(--colorGrey500);
   margin: 0;

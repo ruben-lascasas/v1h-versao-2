@@ -38,7 +38,7 @@
 }
 
 .heading {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: #2E2E2E;
@@ -47,7 +47,7 @@
 }
 
 .body {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #6B6B6B;
   line-height: 1.45;
@@ -62,7 +62,7 @@
   background-color: #2E2E2E;
   border: none;
   border-radius: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;

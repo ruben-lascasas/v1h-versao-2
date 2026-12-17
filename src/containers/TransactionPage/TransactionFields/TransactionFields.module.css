@@ -21,7 +21,7 @@
 }
 
 .defaultMessageLabel {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 16px;
   font-weight: 700;
   color: var(--colorBlack);

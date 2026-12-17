@@ -408,7 +408,7 @@
   margin: 0;
   color: var(--colorBlack);
   word-break: break-word;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   letter-spacing: 0.02em;
 }
 
@@ -631,7 +631,7 @@
 }
 
 .ratingValue {
-  font-family: 'Red Hat Text', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 300;
   font-style: italic;
   font-size: 12px;
@@ -1130,8 +1130,9 @@
 
 .verMaisText {
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: var(--fontWeightHeading);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #2E2E2E;

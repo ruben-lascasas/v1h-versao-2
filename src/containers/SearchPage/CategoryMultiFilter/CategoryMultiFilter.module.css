@@ -43,10 +43,11 @@
 }
 
 .label {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 18px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   margin-top: 0;
   margin-bottom: 12px;
   color: var(--colorBlack);
@@ -57,7 +58,9 @@
 }
 
 .labelSelected {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 18px;
   color: var(--colorBlack);
 }
@@ -254,7 +257,7 @@
   box-sizing: border-box;
   padding: 12px 24px;
 
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;

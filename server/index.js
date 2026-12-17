@@ -195,7 +195,11 @@ app.use(
         /^\/.*static\/scripts\/mapbox\/mapbox-sdk@0.16.2\/mapbox-sdk\.min\.js$/g
       );
 
-      if (isMain || isChunk || isMapboxSDK) {
+      // As fontes levam a versão no nome (sora-latin-600-v531.woff2): uma versão
+      // nova é um ficheiro novo, por isso podem ficar um ano em cache.
+      const isFonte = path.match(/^\/.*static\/fonts\/.*-v\d+\.woff2$/g);
+
+      if (isMain || isChunk || isMapboxSDK || isFonte) {
         // cache for one year
         res.setHeader('Cache-Control', 'public, max-age=31557600');
       }

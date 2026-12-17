@@ -24,8 +24,8 @@
 }
 
 .number {
-  font-family: 'Britannic Bold', 'Impact', serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 100px;
   line-height: 1;
   color: #BAA38A;
@@ -38,7 +38,7 @@
 }
 
 .heading {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
   font-size: 22px;
   color: var(--colorBlack);

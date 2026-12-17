@@ -57,7 +57,7 @@
   font-weight: 700;
   color: var(--colorGrey500);
   margin: 6px 0 0 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 }
 
 .tab {
@@ -66,8 +66,8 @@
   margin-top: 0;
   margin-bottom: 0;
   font-size: 26px;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   letter-spacing: 0;
   color: var(--colorBlack);
 

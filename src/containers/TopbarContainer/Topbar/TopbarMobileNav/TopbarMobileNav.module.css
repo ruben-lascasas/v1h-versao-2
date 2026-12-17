@@ -42,9 +42,10 @@
 
 .langOption {
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: var(--fontWeightHeading);
+  letter-spacing: 0;
   color: #6B6B6B;
   background: transparent;
   border: 1.5px solid rgba(46, 46, 46, 0.25);
@@ -94,9 +95,10 @@
   justify-content: center;
   gap: 6px;
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: var(--fontWeightHeading);
+  letter-spacing: 0;
   color: #6B6B6B;
   background: transparent;
   border: 1.5px solid rgba(46, 46, 46, 0.25);
@@ -139,9 +141,10 @@
   & a {
     display: block;
     font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
     font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-weight: var(--fontWeightHeading);
+    letter-spacing: 0;
     color: #2E2E2E;
     text-decoration: none;
     padding: 15px 0;
@@ -181,9 +184,10 @@
   border-bottom: 1px solid rgba(46, 46, 46, 0.07);
   padding: 15px 0;
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: var(--fontWeightHeading);
+  letter-spacing: 0;
   color: #2E2E2E;
   cursor: pointer;
   transition: color 0.2s ease;

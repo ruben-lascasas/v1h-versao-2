@@ -47,8 +47,8 @@
   }
 
   @media (--viewportLarge) {
-    font-family: 'Britannic Bold', 'Impact', sans-serif;
-    font-weight: 400;
+    font-family: var(--fontFamilyHeading);
+    font-weight: var(--fontWeightHeading);
     /* Matches the search sidebar's filter headings so every sidebar in the
        app shares one type scale. */
     font-size: 18px;

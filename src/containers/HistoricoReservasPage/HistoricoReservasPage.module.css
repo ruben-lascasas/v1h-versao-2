@@ -37,7 +37,8 @@
 
 .title {
   margin: 0;
-  font-family: 'Britannic Bold', 'Georgia', serif;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   color: #2E2E2E;
 }
 
@@ -297,7 +298,7 @@
   border-radius: 999px;
   background-color: #BAA38A;
   color: #ffffff;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -412,7 +413,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: #7C6350;
@@ -454,7 +455,7 @@
   display: inline-block;
   width: 80px;
   text-align: center;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -468,7 +469,7 @@
 }
 
 .bookingCardProviderName {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   color: #3F3131;
@@ -478,7 +479,7 @@
 }
 
 .bookingCardProviderOnline {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   color: #7C6350;
   font-style: italic;
@@ -491,7 +492,7 @@
 
 .bookingCardFollowBtn,
 .bookingCardFollowingBtn {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -535,7 +536,7 @@
   border-radius: 8px;
   background-color: #fff0f0;
   color: #c62828;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 }
 
 .empty {
@@ -545,7 +546,7 @@
   border-radius: 10px;
   text-align: center;
   color: #7C6350;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
 }
 
@@ -605,7 +606,7 @@
   /* 44px de alvo de toque, como o resto do site. */
   min-height: 44px;
   padding: 0 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #8a8178;
   text-decoration: none;

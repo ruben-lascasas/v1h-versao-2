@@ -41,7 +41,7 @@
 }
 
 .count {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   color: #2E2E2E;

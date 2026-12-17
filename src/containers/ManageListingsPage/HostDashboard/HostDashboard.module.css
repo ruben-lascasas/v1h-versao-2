@@ -519,7 +519,7 @@
 }
 
 .byListingTitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   color: #3F3131;
@@ -539,7 +539,7 @@
   align-items: baseline;
   padding: 10px 0;
   border-bottom: 1px solid #EDE6DD;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
 
   @media (--viewportMedium) {

@@ -1,7 +1,7 @@
 @import '../../styles/customMediaQueries.css';
 
 /* Páginas de documentos jurídicos.
-   Segue a identidade do site: 'Britannic Bold' nos títulos, 'Century Gothic' no
+   Segue a identidade do site: Sora nos títulos, Inter no
    texto, paleta quente da marca (#2E2E2E, #BAA38A, #5C3317, #F5F0EB).
 
    A prioridade aqui é legibilidade em texto longo: 660 páginas de contrato não
@@ -22,7 +22,7 @@
   align-items: center;
   /* 44px de alvo de toque, como o resto do site depois da auditoria. */
   min-height: 44px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #8a8178;
   text-decoration: none;
@@ -35,7 +35,8 @@
 
 .titulo {
   margin: 8px 0 10px;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 27px;
   line-height: 1.18;
   color: #2E2E2E;
@@ -47,7 +48,7 @@
 
 .meta {
   margin: 0 0 22px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #8a8178;
 }
@@ -59,7 +60,7 @@
   border: 1px solid #EDE4D8;
   border-left: 3px solid #BAA38A;
   border-radius: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.55;
   color: #5C4A3A;
@@ -83,7 +84,7 @@
 
 .indiceTitulo {
   margin: 0 0 10px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamilyMono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -111,7 +112,7 @@
      44px cada tornaria o índice inutilizável. 32px é o compromisso, acima do
      mínimo de 24px das WCAG. */
   padding: 7px 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.35;
   color: #5C4A3A;
@@ -126,7 +127,7 @@
 /* ── Documento ───────────────────────────────────────────────────────── */
 
 .documento {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #3a3a3a;
 }
 
@@ -139,7 +140,8 @@
 
 .h2 {
   margin: 38px 0 12px;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 20px;
   line-height: 1.25;
   color: #2E2E2E;
@@ -285,7 +287,7 @@
 /* Documento dentro de outra moldura (modal do registo, páginas históricas).
    Sem os espaçamentos de página — quem o envolve é que os define. */
 .documentoInline {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 }
 
 /* Aviso de que o documento é um modelo, e não uma política em vigor.
@@ -298,7 +300,7 @@
   border: 1px solid #E8D5B8;
   border-left: 3px solid #C9982F;
   border-radius: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.6;
   color: #6B5320;

@@ -213,7 +213,7 @@
 }
 
 .selectCardRatingValue {
-  font-family: 'Red Hat Text', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 300;
   font-style: italic;
   font-size: 12px;
@@ -623,7 +623,7 @@
 }
 
 .previewRatingValue {
-  font-family: 'Red Hat Text', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 300;
   font-style: italic;
   font-size: 12px;
@@ -643,7 +643,7 @@
   line-height: 1.2;
   margin: 0;
   color: var(--colorText);
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 }
 
 .previewTagsContainer {
@@ -700,7 +700,7 @@
 }
 
 .previewAmenityChip {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #2E2E2E;
   background-color: rgba(186, 163, 138, 0.1);
@@ -1072,7 +1072,7 @@
   font-weight: 700;
   line-height: 1.2;
   color: var(--colorText);
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   border: none;
   border-bottom: 2px solid var(--colorSuccess);
   outline: none;

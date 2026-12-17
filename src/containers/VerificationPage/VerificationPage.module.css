@@ -18,7 +18,7 @@
 }
 
 .intro {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #6B6B6B;
   line-height: 1.7;
@@ -26,13 +26,13 @@
 }
 
 .muted {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #6B6B6B;
 }
 
 .error {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #B4432A;
   margin: 0 0 16px 0;
@@ -41,7 +41,7 @@
 /* Formatos e tamanho, imediatamente antes da lista: o utilizador lê a regra
    antes de abrir o seletor de ficheiros, e nao so quando o envio falha. */
 .limits {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #6B6B6B;
   line-height: 1.6;
@@ -80,7 +80,7 @@
 }
 
 .docLabel {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: #2E2E2E;
@@ -88,7 +88,7 @@
 }
 
 .docHint {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #6B6B6B;
   line-height: 1.6;
@@ -99,7 +99,7 @@
   flex-shrink: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -125,7 +125,7 @@
 }
 
 .reason {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #8E3220;
   line-height: 1.6;
@@ -133,7 +133,7 @@
 }
 
 .filename {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #6B6B6B;
   margin: 12px 0 0 0;
@@ -150,7 +150,7 @@
   background-color: #2E2E2E;
   border: none;
   border-radius: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -170,7 +170,7 @@
 }
 
 .footnote {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #6B6B6B;
   line-height: 1.7;
@@ -187,14 +187,16 @@
 
 .declaracaoTitulo {
   margin: 0 0 8px;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 19px;
   color: #2E2E2E;
 }
 
 .declaracaoIntro {
   margin: 0 0 20px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.6;
   color: #6b645c;
@@ -210,7 +212,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   color: #2E2E2E;
@@ -222,7 +224,7 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: 11px 14px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 16px;
   font-weight: 400;
   color: #2E2E2E;
@@ -244,7 +246,7 @@
   gap: 11px;
   min-height: 44px;
   padding: 4px 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.55;
   color: #3a3a3a;
@@ -266,7 +268,7 @@
   border: 1px solid #E8D5B8;
   border-left: 3px solid #C9982F;
   border-radius: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.6;
   color: #6B5320;
@@ -288,7 +290,7 @@
   color: #ffffff;
   border: none;
   border-radius: 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -315,7 +317,7 @@
   color: #5C3317;
   border: 1.5px solid #BAA38A;
   border-radius: 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -327,14 +329,14 @@
 
 .declaracaoErro {
   margin: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #B3261E;
 }
 
 .declaracaoFeita {
   margin: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #2E7D32;
 }

@@ -29,10 +29,10 @@
   justify-content: space-between;
   gap: 12px;
 
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 18px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   margin-bottom: 12px;
   color: var(--colorBlack);
 
@@ -124,7 +124,7 @@
   box-sizing: border-box;
   padding: 12px 24px;
 
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;

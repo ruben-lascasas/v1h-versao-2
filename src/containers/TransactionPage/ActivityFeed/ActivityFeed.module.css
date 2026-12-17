@@ -39,7 +39,7 @@
 }
 
 .messageContent {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   background-color: #f5f0eb;
   color: #2E2E2E;
@@ -55,7 +55,7 @@
 }
 
 .ownMessageContent {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   background-color: #3F3131;
   color: #ffffff;
@@ -83,7 +83,7 @@
 
 .messageDate,
 .ownMessageDate {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   color: #BAA38A;
   display: block;
@@ -117,7 +117,7 @@
 }
 
 .transitionContent {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #7C6350;
   margin: 0;
@@ -128,7 +128,7 @@
 }
 
 .transitionDate {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   color: #BAA38A;
   margin: 5px 0 0 0;
@@ -360,7 +360,7 @@
   left: 50%;
   transform: translateX(-50%);
   color: #ffffff;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   background: rgba(0, 0, 0, 0.4);
   padding: 6px 14px;

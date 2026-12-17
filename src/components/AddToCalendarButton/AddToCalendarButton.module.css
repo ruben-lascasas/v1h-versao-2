@@ -18,7 +18,7 @@
   border: 1.5px solid #BAA38A;
   border-radius: 4px;
   color: #2E2E2E;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;

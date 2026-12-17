@@ -30,7 +30,7 @@
   height: 100%;
 
   /* Font */
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 600;
   font-size: 14px;
   line-height: 24px;

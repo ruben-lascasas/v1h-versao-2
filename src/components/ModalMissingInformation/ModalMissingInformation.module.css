@@ -25,13 +25,13 @@
 
 /* Title */
 .modalTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 22px;
   line-height: 1.25;
   color: #3F3131;
   margin: 0 0 16px 0;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 
   @media (--viewportMedium) {
     font-size: 26px;
@@ -40,7 +40,7 @@
 
 /* Body paragraphs */
 .modalMessage {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.65;
   font-weight: 400;
@@ -69,7 +69,7 @@
 
 /* Helper line text */
 .helperText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.5;
   color: #7C6350;
@@ -78,7 +78,7 @@
 
 /* Inline links — match the sign-in page link style */
 .helperLink {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.5;
   font-weight: 700;
@@ -100,7 +100,7 @@
 
 /* Error message */
 .error {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #e53e3e;
   margin: 8px 0 0 0;

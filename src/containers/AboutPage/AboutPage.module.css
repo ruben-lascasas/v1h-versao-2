@@ -2,6 +2,8 @@
 
 .root {
   flex-grow: 1;
+  /* É filho de uma grelha: sem isto, um conteúdo largo alarga a página. */
+  min-width: 0;
   background-color: #F8F7F5;
 }
 
@@ -18,12 +20,13 @@
 
 /* Same page-title scale as the app pages (cart, profile, account). */
 .title {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 34px;
   color: #3F3131;
   margin: 0 0 24px 0;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 
   @media (--viewportMedium) {
     font-size: 40px;
@@ -31,7 +34,7 @@
 }
 
 .intro {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #7C6350;
   line-height: 1.8;
@@ -175,8 +178,8 @@
 }
 
 .cardTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 16px;
   color: #ffffff;
   letter-spacing: 0.08em;
@@ -186,7 +189,7 @@
 }
 
 .cardText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #EEDED1;
   line-height: 1.75;
@@ -219,8 +222,9 @@
 }
 
 .teamTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 40px;
   color: #3F3131;
   margin: 0 0 14px 0;
@@ -231,7 +235,7 @@
 }
 
 .teamSubtitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   color: #7C6350;
   line-height: 1.7;
@@ -289,7 +293,7 @@
 }
 
 .teamName {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   color: #2E2E2E;
@@ -297,7 +301,7 @@
 }
 
 .teamRole {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   /* The brand tan (#BAA38A) is only 2.26:1 on this background. Reuse the
      brown already used for body copy on this page instead. */
@@ -328,8 +332,9 @@
 }
 
 .valuesTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 40px;
   color: #3F3131;
   margin: 0 0 40px 0;
@@ -347,12 +352,15 @@
   gap: 24px;
 
   @media (min-width: 600px) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
   }
 
-  @media (--viewportLarge) {
-    grid-template-columns: repeat(5, 1fr);
+  /* minmax(0, ...) e só a partir de 1200px: com "1fr" cada coluna não
+     encolhia abaixo da palavra mais comprida e, a 1024px, as cinco colunas
+     empurravam a página toda para fora do ecrã. */
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 24px;
   }
 }
@@ -389,15 +397,16 @@
 }
 
 .valueTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 22px;
   color: #3F3131;
   margin: 0 0 10px 0;
 }
 
 .valueText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #7C6350;
   line-height: 1.6;
@@ -412,7 +421,7 @@
 }
 
 .ctaText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 16px;
   color: #7C6350;
   margin: 0 0 28px 0;
@@ -424,7 +433,7 @@
   background-color: #2E2E2E;
   border: none;
   border-radius: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;

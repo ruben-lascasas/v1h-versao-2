@@ -10,7 +10,7 @@
 
 .titulo {
   margin: 0 0 10px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 600;
   color: #2e2e2e;
@@ -52,14 +52,14 @@
 }
 
 .nome {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 600;
   color: #2e2e2e;
 }
 
 .preco {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #7c6350;
 }

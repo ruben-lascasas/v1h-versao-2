@@ -38,7 +38,7 @@
   background: #f6f0e8;
   border: 1px solid #e5d8c4;
   border-radius: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #5C3317;
 }

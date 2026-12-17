@@ -40,8 +40,9 @@
 
 .text {
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: var(--fontWeightHeading);
   letter-spacing: 0.10em;
   color: #2E2E2E;
   text-transform: uppercase;

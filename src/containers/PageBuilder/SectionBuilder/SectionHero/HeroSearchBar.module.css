@@ -8,7 +8,7 @@
   margin: 36px auto 0;
   width: 100%;
   max-width: 920px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 }
 
 /* Shared box style for location + category fields. Matches the button height */
@@ -115,7 +115,7 @@
   max-height: 360px;
   overflow-x: hidden;
   overflow-y: auto;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 }
 
 /* Predictions list */

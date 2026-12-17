@@ -4,7 +4,7 @@
   border: 1px solid #E4D9CB;
   border-radius: 10px;
   background-color: #FCFAF7;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #2E2E2E;
 }
 

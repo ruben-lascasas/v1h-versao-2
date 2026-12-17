@@ -35,7 +35,7 @@
   align-items: center;
   justify-content: center;
   min-height: 300px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   color: #7C6350;
   font-style: italic;
@@ -88,7 +88,7 @@
 
 .countBadge {
   flex-shrink: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   color: #ffffff;
@@ -122,7 +122,7 @@
 }
 
 .label {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: #2E2E2E;
@@ -131,7 +131,7 @@
 }
 
 .savedAt {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #BAA38A;
   font-style: italic;
@@ -144,7 +144,7 @@
 }
 
 .repeatButton {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -165,7 +165,7 @@
 }
 
 .removeButton {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -188,7 +188,7 @@
 }
 
 .browseLink {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;

@@ -195,7 +195,7 @@
   display: flex;
   align-items: flex-start;
   gap: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #7C6350;
   /* Allow long addresses to wrap inside the flex row instead of forcing the
@@ -208,7 +208,7 @@
 
 .lastOnline {
   display: block;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #BAA38A;
   font-style: italic;
@@ -223,7 +223,7 @@
   align-items: center;
   gap: 0 8px;
   margin-top: 10px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.4;
 }
@@ -275,7 +275,7 @@
 }
 
 .followButton {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -295,7 +295,7 @@
 }
 
 .followingButton {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;

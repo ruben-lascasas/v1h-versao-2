@@ -29,10 +29,10 @@
   justify-content: space-between;
   gap: 12px;
 
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 18px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   margin-bottom: 12px;
   color: var(--colorBlack);
 

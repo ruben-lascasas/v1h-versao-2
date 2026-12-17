@@ -254,6 +254,11 @@
   white-space: nowrap;
   transition: opacity 0.4s ease;
   z-index: 1;
+  /* Em ecrãs de 1024–1279px a caixa é estreita: acaba em "…" em vez de
+     cortar a meio de uma palavra. */
+  right: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
   @media (--viewportMedium) {
     line-height: var(--topbarHeightDesktop);

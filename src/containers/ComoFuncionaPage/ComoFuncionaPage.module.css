@@ -20,12 +20,13 @@
 
 /* Same page-title scale as the app pages (cart, profile, account). */
 .heroTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 34px;
   color: #3F3131;
   margin: 0 0 20px 0;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 
   @media (--viewportMedium) {
     font-size: 40px;
@@ -33,7 +34,7 @@
 }
 
 .heroSubtitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   color: #7C6350;
   line-height: 1.8;
@@ -147,7 +148,7 @@
    readable tone — and it echoes the icon discs on the step cards. */
 .sectionTag {
   display: inline-block;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamilyMono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -160,12 +161,13 @@
 }
 
 .sectionTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 28px;
   color: #3F3131;
   margin: 0 0 14px 0;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
 
   @media (--viewportMedium) {
     font-size: 36px;
@@ -173,7 +175,7 @@
 }
 
 .sectionSubtitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #7C6350;
   line-height: 1.75;
@@ -308,19 +310,19 @@
 }
 
 .stepNumber {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 40px;
   /* Was rgba(255,255,255,0.15), which measured 1.6:1 and read as a smudge.
      Solid brand tan is both legible and a deliberate accent. */
   color: #F9F2E9;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   line-height: 1;
 }
 
 .stepTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 15px;
   color: #ffffff;
   letter-spacing: 0.08em;
@@ -340,7 +342,7 @@
 }
 
 .stepText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #EEDED1;
   line-height: 1.75;
@@ -361,7 +363,7 @@
   padding: 11px 28px;
   background-color: #2E2E2E;
   border-radius: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -451,8 +453,9 @@
 }
 
 .guaranteeTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 15px;
   color: #ffffff;
   letter-spacing: 0.08em;
@@ -461,7 +464,7 @@
 }
 
 .guaranteeText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #EEDED1;
   line-height: 1.75;
@@ -496,7 +499,7 @@
 }
 
 .faqQ {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: #3F3131;
@@ -504,7 +507,7 @@
 }
 
 .faqA {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #7C6350;
   line-height: 1.8;
@@ -517,7 +520,7 @@
 }
 
 .faqMoreLink a {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   color: #7C6350;
@@ -541,12 +544,13 @@
 }
 
 .ctaTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 28px;
   color: #3F3131;
   margin: 0 0 14px 0;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
 
   @media (--viewportMedium) {
     font-size: 36px;
@@ -554,7 +558,7 @@
 }
 
 .ctaText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #7C6350;
   margin: 0 0 36px 0;
@@ -577,7 +581,7 @@
   padding: 12px 32px;
   background-color: #2E2E2E;
   border-radius: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -601,7 +605,7 @@
   background-color: transparent;
   border: 2px solid #2E2E2E;
   border-radius: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;

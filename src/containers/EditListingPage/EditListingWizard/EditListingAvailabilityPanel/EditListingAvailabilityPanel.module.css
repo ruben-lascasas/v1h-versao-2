@@ -173,7 +173,7 @@
    ─────────────────────────────────────────────────────────────────────────── */
 .icalTitulo {
   margin: 24px 0 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: #2E2E2E;
@@ -182,7 +182,7 @@
 .icalIntro,
 .icalNota {
   margin: 0 0 10px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.5;
   color: #6b645c;
@@ -196,7 +196,7 @@
   border-left: 3px solid #BAA38A;
   background-color: #F9F6F2;
   border-radius: 0 4px 4px 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.5;
   color: #2E2E2E;
@@ -219,7 +219,7 @@
   padding: 10px 12px;
   border: 1px solid #E4D9CB;
   border-radius: 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #2E2E2E;
 }
@@ -233,7 +233,7 @@
   border: none;
   padding: 4px 6px;
   cursor: pointer;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #8B2F1D;
   text-decoration: underline;
@@ -251,7 +251,7 @@
   padding: 9px 11px;
   border: 1px solid #E4D9CB;
   border-radius: 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   background-color: #ffffff;
   color: #2E2E2E;
@@ -274,7 +274,7 @@
   border-radius: 6px;
   background-color: #2E2E2E;
   color: #ffffff;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -288,7 +288,7 @@
 .icalPassos {
   margin: 12px 0 10px;
   padding-left: 18px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.6;
   color: #2E2E2E;
@@ -312,7 +312,7 @@
 
 .icalErro {
   margin: 8px 0 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #8B2F1D;
 }

@@ -67,6 +67,7 @@
 .loginLink {
   flex-shrink: 0;
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
   font-weight: 500;
   color: #2E2E2E;
@@ -89,6 +90,7 @@
   position: relative;
   flex-shrink: 0;
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
   font-weight: 500;
   color: #2E2E2E;
@@ -196,6 +198,7 @@
 .topbarLink {
   flex-shrink: 0;
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
   font-weight: 500;
   color: #2E2E2E;
@@ -231,7 +234,7 @@
   color: #ffffff;
   font-family: var(--fontFamilyHeading);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: var(--fontWeightHeading);
   line-height: 18px;
   text-align: center;
   white-space: nowrap;
@@ -297,8 +300,7 @@
 .profileMenuContent {
   /* 190px e não 160: com 160 sobravam 128px de texto e "Pesquisas guardadas"
      (144px) e "Histórico de reservas" (139px) quebravam em duas linhas. Medido
-     nas fontes todas da pilha; a Century Gothic é a mais larga, portanto é ela
-     que manda. O ajuste exacto seria 176px — os restantes são folga. */
+     com a Century Gothic, mais larga do que a Inter atual; ficou a folga. O ajuste exacto seria 176px — os restantes são folga. */
   min-width: 190px;
   padding-top: 12px;
   border-radius: 8px;
@@ -392,10 +394,11 @@
 
 .langSwitcherText {
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: var(--fontWeightHeading);
   color: #2E2E2E;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
 }
 
 .langSwitcherArrow {
@@ -419,6 +422,7 @@
   width: 100%;
   padding: 8px 16px;
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
   font-weight: 500;
   color: #2E2E2E;
@@ -458,5 +462,36 @@
   &:hover {
     color: #7C6350;
     border-bottom-color: #BAA38A;
+  }
+}
+
+/* ── Portáteis pequenos (1024–1279px) ─────────────────────
+   A barra de PC aparece a partir dos 1024px, mas a essa largura o logótipo e
+   os links levavam quase tudo: a caixa de pesquisa ficava com 131px e o campo
+   de texto com 3px, e o texto rotativo ("Eventos & Festas"...) passava por
+   cima do seletor de idioma. Aqui as margens encolhem e a pesquisa nunca
+   desenha fora da sua caixa. */
+.searchLink {
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1279px) {
+  .logoLink {
+    padding-left: 20px;
+    padding-right: 16px;
+  }
+  .topbarSearchWithLeftPadding {
+    padding-left: 14px;
+    padding-right: 10px;
+  }
+  .loginLink {
+    padding: 0 12px;
+  }
+  .signupLink {
+    padding: 0 10px 0 12px;
+  }
+  .helpLink {
+    padding: 0 6px 0 12px;
   }
 }

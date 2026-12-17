@@ -10,49 +10,6 @@
 
 /* ================ Custom Fonts ================ */
 
-@font-face {
-  font-family: 'Red Hat Text';
-  src: url('../assets/fonts/Red_Hat_Text/static/RedHatText-LightItalic.ttf') format('truetype');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Britannic Bold';
-  src: url('../assets/fonts/britannic-bold-regular-font/britanic.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Century Gothic';
-  src: local('Century Gothic'), local('CenturyGothic'),
-       url('../assets/fonts/century-gothic-similar-fonts/century-gothic-similar-fonts/SansSerifFLF/SansSerifBookFLF.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Century Gothic';
-  src: local('Century Gothic'), local('CenturyGothic'),
-       url('../assets/fonts/century-gothic-similar-fonts/century-gothic-similar-fonts/SansSerifFLF/SansSerifFLF.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Century Gothic';
-  src: local('Century Gothic Bold'), local('CenturyGothic-Bold'),
-       url('../assets/fonts/century-gothic-similar-fonts/century-gothic-similar-fonts/SansSerifFLF/SansSerifBldFLF.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ================ Custom Properties aka CSS variables ================ */
 
 /**
@@ -135,8 +92,15 @@
   --colorStatusFinalState: var(--colorGrey600);
 
   /* ================ Font ================ */
-  --fontFamily: 'Century Gothic', 'CenturyGothic', 'AppleGothic', Trebuchet MS, 'Inter', Arial, sans-serif;
-  --fontFamilyHeading: 'Britannic Bold', 'Franklin Gothic Medium', 'Trebuchet MS', sans-serif;
+  /* Brand kit (dez. 2026), o mesmo das redes sociais: Sora nos títulos
+     (semibold 600), Inter no texto, JetBrains Mono nas etiquetas pequenas em
+     maiúsculas. As @font-face estão no public/index.html (Sora e Mono,
+     alojadas em /static/fonts; a Inter vem do CDN da Sharetribe). Não escrever
+     nomes de fontes nos componentes: usar sempre estas variáveis. */
+  --fontFamily: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --fontFamilyHeading: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --fontFamilyMono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fontWeightHeading: 600;
 
   --fontWeightRegular: 400;
   --fontWeightMedium: 500;
@@ -325,8 +289,11 @@ a:hover {
 h1 {
   font-family: var(--fontFamilyHeading);
   font-size: 24px;
-  line-height: 24px;
-  font-weight: var(--fontWeightBlack);
+  /* 30px e não 24px: a Sora é mais alta do que a Britannic e, a 24px, um
+     título em duas linhas tinha as linhas a tocar-se. 18 + 30 + 18 + 3 + 3
+     continua múltiplo de 6. */
+  line-height: 30px;
+  font-weight: var(--fontWeightHeading);
   padding: 3px 0 3px 0;
   /* margin-top + n * line-height + margin-bottom => x * 6px */
   margin-top: 18px;
@@ -334,7 +301,7 @@ h1 {
 
   @media (--viewportMedium) {
     font-size: 64px;
-    line-height: 64px;
+    line-height: 72px;
     padding: 0;
     /* margin-top + n * line-height + margin-bottom => x * 8px */
     margin-top: 24px;
@@ -697,7 +664,10 @@ textarea {
 .h1 {
   font-weight: var(--fontWeightBlack);
   font-size: 24px;
-  line-height: 24px;
+  /* 30px e não 24px: a Sora é mais alta do que a Britannic e, a 24px, um
+     título em duas linhas tinha as linhas a tocar-se. 18 + 30 + 18 + 3 + 3
+     continua múltiplo de 6. */
+  line-height: 30px;
 
   padding: 3px 0 3px 0;
   /* margin-top + n * line-height + margin-bottom => x * 6px */
@@ -706,7 +676,7 @@ textarea {
 
   @media (--viewportMedium) {
     font-size: 64px;
-    line-height: 64px;
+    line-height: 72px;
     padding: 0;
     /* margin-top + n * line-height + margin-bottom => x * 8px */
     margin-top: 24px;
@@ -1070,7 +1040,7 @@ textarea {
   /*
    * Font: most font styles are defined earlier in this file
    */
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1124,7 +1094,7 @@ textarea {
   /*
    * Font: most font styles are defined earlier in this file
    */
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;

@@ -68,8 +68,8 @@
 }
 
 .title {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 32px;
   color: #2E2E2E;
   margin: 0 0 12px 0;
@@ -77,7 +77,7 @@
 }
 
 .subtitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   color: #7C6350;
   margin: 0 0 24px 0;
@@ -97,7 +97,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #2E2E2E;
   line-height: 1.5;
@@ -118,7 +118,7 @@
 }
 
 .primaryBtn {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -138,7 +138,7 @@
 }
 
 .secondaryBtn {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;

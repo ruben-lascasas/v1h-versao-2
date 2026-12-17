@@ -65,7 +65,7 @@
 }
 
 .reviewAuthor {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   color: #2E2E2E;
@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #7C6350;
 }
@@ -85,7 +85,7 @@
 }
 
 .reviewContent {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #3F3131;
   margin: 0;
@@ -103,14 +103,14 @@
 }
 
 .listingImageTitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 600;
   color: #3F3131;
 }
 
 .reviewContentEmpty {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #BAA38A;
   font-style: italic;

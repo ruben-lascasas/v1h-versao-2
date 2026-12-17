@@ -14,7 +14,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #8a8178;
   text-decoration: none;
@@ -27,7 +27,8 @@
 
 .titulo {
   margin: 6px 0 14px;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 26px;
   line-height: 1.2;
   color: #2E2E2E;
@@ -40,7 +41,7 @@
 .intro,
 .texto {
   margin: 0 0 14px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   line-height: 1.65;
   color: #555;
@@ -56,7 +57,7 @@
   border: 1px solid #E8D5B8;
   border-left: 3px solid #C9982F;
   border-radius: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.6;
   color: #6B5320;
@@ -65,14 +66,14 @@
 .aviso {
   padding: 40px 0;
   text-align: center;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   color: #8a8178;
 }
 
 .erro {
   margin: 0 0 12px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #B3261E;
 }
@@ -90,7 +91,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   color: #2E2E2E;
@@ -103,7 +104,7 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: 11px 14px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
@@ -129,7 +130,7 @@
   color: #ffffff;
   border: none;
   border-radius: 6px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -155,7 +156,7 @@
 
 .estado {
   margin: 0 0 22px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #8a8178;
 }
@@ -164,7 +165,7 @@
    sobe mesmo para análise — e a página tem de dizer em que pé está. */
 .prazo {
   margin: 0 0 14px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.6;
   color: #6b645c;
@@ -172,7 +173,9 @@
 
 .seccao {
   margin: 26px 0 10px;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 17px;
   color: #2E2E2E;
 }
@@ -180,7 +183,7 @@
 .provas {
   margin: 0 0 14px;
   padding-left: 20px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.8;
 }

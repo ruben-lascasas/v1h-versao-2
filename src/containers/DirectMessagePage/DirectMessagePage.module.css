@@ -22,8 +22,9 @@
 
 /* App-page title scale, shared with the profile settings / cart pages. */
 .title {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 34px;
   color: var(--colorBlack);
   margin: 0 0 4px;
@@ -38,7 +39,7 @@
 }
 
 .subtitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #3F3131;
   margin: 0;
@@ -133,7 +134,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
   font-size: 16px;
   color: var(--colorBlack);
@@ -148,7 +149,7 @@
   display: none;
   align-items: center;
   gap: 3px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 400;
   color: #BAA38A;
@@ -166,7 +167,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #BAA38A;
   line-height: 1;
@@ -191,7 +192,7 @@
   background: none;
   border: none;
   padding: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 600;
   color: #7C6350;
@@ -224,7 +225,7 @@
   box-sizing: border-box;
   width: 130px;
   padding: 12px 16px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -306,7 +307,7 @@
 }
 
 .emptyText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 600;
   color: var(--colorGrey700);
@@ -315,7 +316,7 @@
 }
 
 .emptySubText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: var(--colorGrey500);
   margin: 0;
@@ -338,7 +339,7 @@
   }
 
   & span {
-    font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+    font-family: var(--fontFamily);
     font-size: 11px;
     color: #BAA38A;
     white-space: nowrap;
@@ -408,7 +409,7 @@
 }
 
 .bubbleText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.5;
   margin: 0 0 4px;
@@ -503,7 +504,7 @@
 }
 
 .bubbleCaption {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.5;
   margin: 6px 4px 4px;
@@ -604,7 +605,7 @@
   left: 50%;
   transform: translateX(-50%);
   color: #ffffff;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   background: rgba(0, 0, 0, 0.4);
   padding: 6px 14px;
@@ -636,7 +637,7 @@
 }
 
 .sendError {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: var(--colorFail);
   margin: 0 0 6px;

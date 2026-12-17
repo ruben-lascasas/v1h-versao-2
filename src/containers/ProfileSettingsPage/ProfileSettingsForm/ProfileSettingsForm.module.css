@@ -23,7 +23,7 @@
 }
 
 .sectionTitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+  font-family: var(--fontFamily)!important;
   font-weight: 700 !important;
   font-size: 20px !important;
   color: var(--colorBlack) !important;
@@ -82,7 +82,7 @@
 }
 
 .avatarPlaceholderText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: var(--colorGrey400);
   text-align: center;
@@ -95,7 +95,7 @@
 }
 
 .avatarPlaceholderTextMobile {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: var(--colorGrey400);
   text-align: center;
@@ -110,7 +110,7 @@
 }
 
 .error {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: var(--colorFail);
   margin-top: 10px;
@@ -130,7 +130,7 @@
   right: 0;
   background-color: rgba(0, 0, 0, 0.52);
   color: #fff;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 10px;
   font-weight: 700;
   text-align: center;
@@ -167,14 +167,14 @@
 }
 
 .tip {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: var(--colorGrey500);
   margin: 8px 0 2px 0;
 }
 
 .fileInfo {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: var(--colorGrey400);
   margin: 0;
@@ -204,7 +204,7 @@
 }
 
 .extraInfo {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: var(--colorGrey500);
   margin-top: 8px;
@@ -217,7 +217,7 @@
   padding: 13px 32px;
   background-color: #2E2E2E;
   color: #ffffff;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.04em;

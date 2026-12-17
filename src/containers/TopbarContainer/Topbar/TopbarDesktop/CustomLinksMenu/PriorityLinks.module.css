@@ -11,6 +11,7 @@
 
 .priorityLink {
   font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   font-size: 14px;
   font-weight: 500;
   color: #2E2E2E;
@@ -50,4 +51,11 @@
   display: inline-block;
   text-decoration: inherit;
   text-wrap: nowrap;
+}
+
+/* Portáteis pequenos: ver a nota no fim do TopbarDesktop.module.css. */
+@media (max-width: 1279px) {
+  .priorityLink {
+    padding: 0 10px;
+  }
 }

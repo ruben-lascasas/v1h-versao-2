@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 14px;
   margin: 0 0 24px 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #2E2E2E;
 
   /* Na coluna do telemóvel o painel não tem margem própria: o resto do

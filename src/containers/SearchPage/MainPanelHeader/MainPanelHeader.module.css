@@ -17,6 +17,7 @@
   composes: textSmall from global;
   /* Vinha do elemento h1, quando o h1 era este contentor. */
   font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
 
   font-size: 16px;
   line-height: 20px;

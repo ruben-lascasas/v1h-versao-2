@@ -102,7 +102,7 @@
 .text {
 }
 .textRoot {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 400;
   font-size: 13px;
   color: var(--colorGrey700);

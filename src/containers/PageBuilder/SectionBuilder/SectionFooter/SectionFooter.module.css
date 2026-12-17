@@ -19,8 +19,11 @@
   grid-template-columns: 1fr;
   gap: 32px;
 
+  /* A marca pode encolher, as três colunas de links (3 × 120px) não. Com
+     "520px 1fr" o total passava os 880px e, num iPad ao alto (810px), a coluna
+     "Jurídico" ficava inteira fora do ecrã. */
   @media (--viewportMedium) {
-    grid-template-columns: 520px 1fr;
+    grid-template-columns: minmax(0, 520px) minmax(360px, 1fr);
     gap: 64px;
     align-items: stretch;
   }

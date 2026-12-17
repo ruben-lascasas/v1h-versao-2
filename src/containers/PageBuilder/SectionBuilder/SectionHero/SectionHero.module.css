@@ -146,7 +146,7 @@
   text-decoration: none;
   display: inline-block;
   box-shadow: none;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   box-sizing: border-box;
 }
 
@@ -164,14 +164,14 @@
 .slideContent h4,
 .slideContent h5,
 .slideContent h6 {
-  font-family: 'Britannic Bold', 'Georgia', serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
 }
 
 .slideContent p,
 .slideContent [class*="ingress"],
 .slideContent [class*="description"] {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
 }
 

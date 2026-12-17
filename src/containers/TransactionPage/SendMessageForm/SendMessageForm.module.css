@@ -24,7 +24,7 @@
 }
 
 .error {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: var(--colorFail);
   margin: 0 0 8px 0;
@@ -81,7 +81,7 @@
   min-height: 36px !important;
   max-height: 120px;
   resize: none !important;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 20px;
   color: #2E2E2E;
@@ -168,7 +168,7 @@
 
 .charCounter,
 .charCounterOver {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   margin: 4px 12px 0 auto;
   text-align: right;

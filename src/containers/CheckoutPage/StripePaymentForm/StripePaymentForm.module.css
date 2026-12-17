@@ -17,7 +17,7 @@
 
 .heading {
   composes: p from global;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: bold;
   color: #3F3131;
   padding: 0;
@@ -27,7 +27,7 @@
 .locationDetails {
   padding: 0;
   margin: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #2E2E2E;
 }
 
@@ -87,7 +87,7 @@
 
 .saveForLaterUseLabel {
   composes: h5 from global;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #2E2E2E;
   margin-top: 3px;
   margin-bottom: 0px;
@@ -96,7 +96,7 @@
 
 .saveForLaterUseLegalInfo {
   composes: h5 from global;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #7C6350;
   display: inline-block;
   padding: 0px 0 0px 26px;
@@ -120,7 +120,7 @@
 
 .messageLabel {
   margin: 0 0 5px 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #3F3131;
 
   @media (--viewportMedium) {
@@ -130,7 +130,7 @@
 
 .messageOptional {
   color: #BAA38A;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
 }
 
 .message {
@@ -166,7 +166,7 @@
 
 .paymentInfo {
   composes: h5 from global;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #7C6350;
   text-align: center;
   margin: 28px 0 0 0;

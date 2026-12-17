@@ -275,7 +275,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 14px 24px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -356,7 +356,7 @@
 }
 
 .founderBadge {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamilyMono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -366,7 +366,7 @@
 
 .founderText {
   margin: 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.5;
   color: #5C4A3A;

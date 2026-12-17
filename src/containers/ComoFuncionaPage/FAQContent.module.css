@@ -11,12 +11,13 @@
 
 .categoryTitle {
   font-size: 20px;
-  font-weight: 700;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-weight: var(--fontWeightHeading);
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   color: var(--colorBlack);
   margin: 0 0 4px 0;
   padding-top: 32px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 
   @media (--viewportMedium) {
     font-size: 24px;
@@ -43,7 +44,7 @@
   border: none;
   text-align: left;
   cursor: pointer;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   font-weight: 700;
   color: var(--colorBlack);
@@ -143,7 +144,7 @@
 .contactBox h3 {
   font-size: 16px;
   font-weight: 700;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: var(--colorBlack);
   margin: 0 0 8px 0;
 }

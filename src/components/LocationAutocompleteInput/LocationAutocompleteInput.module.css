@@ -101,7 +101,7 @@ bottom of the container.
 }
 
 .predictionsLabel {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamilyMono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -182,7 +182,7 @@ bottom of the container.
 }
 
 .categoryLabel {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamilyMono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -210,7 +210,7 @@ bottom of the container.
 
 .historySection .historyLabel,
 .historyLabel {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamilyMono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -278,7 +278,7 @@ bottom of the container.
   padding: 0;
   pointer-events: none;
   z-index: 2;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   letter-spacing: 0.02em;
 }
 

@@ -122,8 +122,8 @@
 
 .title {
   flex: 1;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   font-size: 26px;
   color: #2E2E2E;
   margin: 0;
@@ -131,7 +131,7 @@
 }
 
 .subtitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #7C6350;
   line-height: 1.5;
@@ -139,7 +139,7 @@
 }
 
 .label {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   color: #2E2E2E;
@@ -186,7 +186,7 @@
 }
 
 .faceLabel {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 10px;
   color: #7C6350;
   text-align: center;
@@ -235,7 +235,7 @@
 
 .starNote {
   margin-left: 10px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #7C6350;
   font-style: italic;
@@ -245,7 +245,7 @@
 .textarea {
   width: 100%;
   box-sizing: border-box;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #2E2E2E;
   background: #ffffff;
@@ -278,14 +278,14 @@
   background-color: #fff5f5;
   border: 1px solid #fca5a5;
   border-radius: 4px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #cc0000;
 }
 
 .submitBtn {
   width: 100%;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -317,7 +317,7 @@
 }
 
 .fullLink {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   color: #7C6350;
   text-decoration: none;
@@ -338,15 +338,16 @@
 }
 
 .successTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 24px;
   color: #2E2E2E;
   margin: 0 0 10px 0;
 }
 
 .successText {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   color: #7C6350;
   margin: 0 auto 20px;
@@ -355,7 +356,7 @@
 }
 
 .successCloseBtn {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;

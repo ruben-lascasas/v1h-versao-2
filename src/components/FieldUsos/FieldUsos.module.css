@@ -32,7 +32,7 @@
   border-radius: 10px;
   cursor: pointer;
   text-align: left;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   line-height: 1.5;
   color: #4a443e;
@@ -84,7 +84,7 @@
   border: 1px solid #e4dbce;
   border-top: none;
   background: #f9f6f2;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   line-height: 1.6;
   color: #6b645c;
@@ -121,7 +121,7 @@
   border: none;
   cursor: pointer;
   text-align: left;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 15px;
   color: #2e2e2e;
   transition: background-color 0.15s ease;
@@ -195,7 +195,7 @@
 
 .resumo {
   margin: 10px 0 0;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   color: #8a8178;
 }

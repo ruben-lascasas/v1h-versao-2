@@ -14,7 +14,7 @@
 }
 
 /* A fonte de display da marca, a mesma dos títulos do Sobre Nós e do Como
-   Funciona. Estava a herdar a Century Gothic do corpo, que é bem mais leve do
+   Funciona. Estava a herdar a fonte do corpo, que é bem mais leve do
    que o título da maqueta. */
 /* A classe vem no próprio heading, não num pai: com ".titleField h2" o seletor
    nunca correspondia, e nem a fonte nem o tamanho aqui definidos aplicavam. */
@@ -22,9 +22,9 @@
 .titleField h1,
 .titleField h2,
 .titleField h3 {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-family: var(--fontFamilyHeading);
   font-size: 2.6rem;
-  font-weight: 400;
+  font-weight: var(--fontWeightHeading);
   color: #3F3131;
   line-height: 1.1;
   margin: 0;

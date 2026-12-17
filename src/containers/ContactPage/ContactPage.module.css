@@ -22,8 +22,9 @@
 
 /* Same page-title scale as the app pages (cart, profile, account). */
 .pageTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 34px;
   color: var(--colorBlack);
   margin: 0 0 16px 0;
@@ -34,7 +35,7 @@
 }
 
 .pageSubtitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
   font-size: 13px;
   color: var(--colorGrey500);
@@ -112,8 +113,9 @@
 }
 
 .infoTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 24px;
   color: var(--colorBlack);
   margin: 0 0 12px 0;
@@ -197,7 +199,7 @@
 }
 
 .infoLabel {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 12px;
   font-weight: 700;
   color: var(--colorBlack);
@@ -214,7 +216,7 @@
 }
 
 .infoValue {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 11px;
   color: #2E2E2E;
   line-height: 1.4;
@@ -258,7 +260,7 @@
 }
 
 .formTitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-weight: 700;
   font-size: 20px;
   color: var(--colorBlack);
@@ -511,8 +513,9 @@
 }
 
 .successTitle {
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
-  font-weight: 400;
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
+  font-weight: var(--fontWeightHeading);
   font-size: 28px;
   color: var(--colorBlack);
   margin: 0 0 12px 0;

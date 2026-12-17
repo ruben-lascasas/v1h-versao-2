@@ -21,8 +21,9 @@
 /* Same page-title scale as the app pages (cart, profile, account). */
 .title {
   font-size: 34px;
-  font-weight: 400;
-  font-family: 'Britannic Bold', 'Impact', sans-serif;
+  font-weight: var(--fontWeightHeading);
+  font-family: var(--fontFamilyHeading);
+  line-height: 1.2;
   color: var(--colorBlack);
   margin: 0 0 40px 0;
   text-align: center;
@@ -39,7 +40,7 @@
 .sectionTitle {
   font-size: 16px;
   font-weight: 700;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: var(--colorBlack);
   margin: 0 0 8px 0;
 }
@@ -87,7 +88,7 @@
   max-width: 320px;
   box-sizing: border-box;
   padding: 14px 24px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;

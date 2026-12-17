@@ -81,15 +81,15 @@
 }
 
 .orderTitle {
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   color: #7C6350;
   margin-top: 0;
   margin-bottom: 1px;
 }
 
 .orderPanelTitle {
-  font-family: 'Britannic Bold', 'Georgia', serif;
-  font-weight: var(--fontWeightBold);
+  font-family: var(--fontFamilyHeading);
+  font-weight: var(--fontWeightHeading);
   color: #3F3131;
   width: 100%;
   margin-top: 0;
@@ -121,7 +121,7 @@
   background: #F9F6F2;
   border: 1px solid #EDE4D8;
   border-radius: 8px;
-  font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+  font-family: var(--fontFamily);
   font-size: 13px;
   font-weight: 700;
   color: #5C3317;
